@@ -1,3 +1,6 @@
+#ifdef SHINKI
+#include "hooks.h"
+#endif
 /*
 	ALICE SOFT SYSTEM 3 for Win32
 
@@ -12,7 +15,7 @@
 #ifndef _WIN32
 #include <dirent.h>
 #endif
-#ifdef __EMSCRIPTEN__
+#if defined(__EMSCRIPTEN__) && !defined(SHINKI)
 #include <emscripten.h>
 #endif
 
@@ -55,13 +58,21 @@ void FILEIO::set_savedir(const std::string& dir)
 
 int FILEIO::stat_save(int index, struct stat* buf)
 {
-	return stat(FindFile(savedir, savefile_name(index).c_str()).c_str(), buf);
+	#if defined(SHINKI) && defined(_WIN32)
+    auto file=core_file(savefile_name(index).c_str(),"rb",true);
+    if(!file)return -1;
+    auto result=fstat(_fileno(file),buf);
+    fclose(file);
+    return result;
+#else
+    return stat(FindFile(savedir, savefile_name(index).c_str()).c_str(), buf);
+#endif
 }
 
 FILEIO::~FILEIO(void)
 {
 	fclose(fp);
-#ifdef __EMSCRIPTEN__
+#if defined(__EMSCRIPTEN__) && !defined(SHINKI)
 	if (mode_ & FILEIO_WRITE_BINARY)
 		EM_ASM( xsystem35.shell.syncfs(); );
 #endif
@@ -70,6 +81,11 @@ FILEIO::~FILEIO(void)
 // static
 std::unique_ptr<FILEIO> FILEIO::open(const char *file_name, int mode)
 {
+#ifdef SHINKI
+    bool save = mode & FILEIO_SAVEDATA;
+    mode &= ~FILEIO_SAVEDATA;
+    FILE* fp = core_file(file_name, mode == FILEIO_READ_BINARY ? "rb" : "wb", save);
+#else
 	std::string path =
 		FindFile((mode & FILEIO_SAVEDATA) ? savedir : ".", file_name);
 
@@ -81,6 +97,8 @@ std::unique_ptr<FILEIO> FILEIO::open(const char *file_name, int mode)
 	} else if(mode == FILEIO_WRITE_BINARY) {
 		fp = fopen(path.c_str(), "wb");
 	}
+
+#endif
 	return fp ? std::unique_ptr<FILEIO>(new FILEIO(fp, mode)) : nullptr;
 }
 

@@ -1,3 +1,6 @@
+#ifdef SHINKI
+#include "hooks.h"
+#endif
 /*
 	ALICE SOFT SYSTEM 3 for Win32
 
@@ -79,7 +82,12 @@ NACT::NACT(const Config& config, const GameId& game_id)
 	init_windows();
 	init_text();
 
+#ifdef SHINKI
+
+#else
 	SDL_Init(sdl::INIT_GAMEPAD);
+#endif
+
 #if SYSTEM3_SDL_VERSION == 2
 	for (int i = 0; i < SDL_NumJoysticks(); ++i) {
 		if (SDL_IsGameController(i)) {
@@ -143,7 +151,7 @@ int NACT::mainloop()
 
 void NACT::quit(int code)
 {
-#ifdef __EMSCRIPTEN__
+#if defined(__EMSCRIPTEN__) && !defined(SHINKI)
 	code = EM_ASM_INT({ return xsystem35.shell.onExit($0); }, code);
 #endif
 	exit_code = code;
@@ -782,10 +790,15 @@ void NACT::sys_sleep(int ms) {
 	if (g_debugger)
 		g_debugger->on_sleep();
 #endif
-#ifdef __EMSCRIPTEN__
+#if defined(__EMSCRIPTEN__) && !defined(SHINKI)
 	emscripten_sleep(ms);
 #else
+#ifdef SHINKI
+	core_wait(ms);
+#else
 	SDL_Delay(ms);
+#endif
+
 #endif
 }
 
@@ -800,7 +813,7 @@ NACT* NACT::create(const Config& config, const GameId& game_id) {
 	}
 }
 
-#ifdef __EMSCRIPTEN__
+#if defined(__EMSCRIPTEN__) && !defined(SHINKI)
 extern "C" {
 
 bool EMSCRIPTEN_KEEPALIVE save_screenshot(const char* path) {

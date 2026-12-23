@@ -252,3 +252,11 @@ GameId::GameId(const Config& config)
 	if (!config.encoding.empty())
 		encoding = config.encoding.c_str();
 }
+#ifdef SHINKI
+const char* core_match(unsigned a,unsigned b,int* game) {
+    auto t=lookup(a,b);
+    if (!t) return nullptr;
+    *game=t->game;
+    return t->id;
+}
+#endif

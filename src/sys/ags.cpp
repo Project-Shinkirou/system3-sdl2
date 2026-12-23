@@ -1,3 +1,6 @@
+#ifdef SHINKI
+#include "hooks.h"
+#endif
 /*
 	ALICE SOFT SYSTEM 3 for Win32
 
@@ -49,7 +52,12 @@ AGS::AGS(const Config& config, const GameId& game_id) : game_id(game_id)
 		window_height = screen_height = 400;
 	}
 
+#ifdef SHINKI
+
+#else
 	sdl::SetWindowContentSize(g_window, window_width, window_height);
+#endif
+
 	sdl::SetRenderLogicalPresentation(g_renderer, window_width, window_height);
 	sdlTexture = SDL_CreateTexture(g_renderer, SDL_PIXELFORMAT_ARGB8888, SDL_TEXTUREACCESS_STREAMING, screen_width, screen_height);
 	scanline_texture = NULL;
@@ -310,7 +318,12 @@ void AGS::update_screen()
 	}
 	if (scanline_texture)
 		sdl::RenderTexture(g_renderer, scanline_texture, NULL, NULL);
+#ifdef SHINKI
+	core_present();
+#else
 	SDL_RenderPresent(g_renderer);
+#endif
+
 }
 
 void AGS::set_scanline_mode(bool enable)
@@ -353,7 +366,12 @@ void AGS::load_censor_list(const char* fname)
 	if (!fname || !*fname)
 		return;
 
+#ifdef SHINKI
+	FILE *fp = core_file(fname,"r");
+#else
 	FILE *fp = fopen(fname, "r");
+#endif
+
 	if (!fp) {
 		ERROR("failed to open %s", fname);
 		return;

@@ -1,3 +1,9 @@
+#ifdef SHINKI
+#include "hooks.h"
+#define GAME_MOUSE() core_mouse()
+#else
+#define GAME_MOUSE() SDL_GetMouseState(NULL, NULL)
+#endif
 /*
 	ALICE SOFT SYSTEM 3 for Win32
 
@@ -97,17 +103,27 @@ void NACT::handle_event(SDL_Event e)
 
 void NACT::pump_events()
 {
+#ifdef SHINKI
+	core_input(mousex,mousey,wheel);
+#else
 	SDL_Event e;
 	while (SDL_PollEvent(&e)) {
 		handle_event(std::move(e));
 	}
+#endif
+
 }
 
 void NACT::process_next_event()
 {
+#ifdef SHINKI
+	core_wait(16); pump_events();
+#else
 	SDL_Event e;
 	SDL_WaitEvent(&e);
 	handle_event(std::move(e));
+#endif
+
 }
 
 uint8 NACT::get_key(bool notify_texthook)
@@ -120,8 +136,13 @@ uint8 NACT::get_key(bool notify_texthook)
 	pump_events();
 
 	// キーボード＆マウス
+#ifdef SHINKI
+	const auto* key = core_keys();
+#else
 	const auto* key = SDL_GetKeyboardState(NULL);
-	Uint32 mouse = SDL_GetMouseState(NULL, NULL);
+#endif
+
+	Uint32 mouse = GAME_MOUSE();
 
 	if(key[SDL_SCANCODE_UP    ] || key[SDL_SCANCODE_KP_8 ] ) val |= 0x01;
 	if(key[SDL_SCANCODE_DOWN  ] || key[SDL_SCANCODE_KP_2 ] ) val |= 0x02;
@@ -164,8 +185,12 @@ void NACT::set_cursor(int x, int y)
 {
 	if (!mouse_move_enabled)
 		return;
-	sdl::RenderCoordinatesToWindow(g_renderer, g_window, &x, &y);
-	SDL_WarpMouseInWindow(g_window, x, y);
+	#ifdef SHINKI
+    core_cursor(x,y);
+#else
+    sdl::RenderCoordinatesToWindow(g_renderer, g_window, &x, &y);
+    SDL_WarpMouseInWindow(g_window, x, y);
+#endif
 }
 
 int NACT::get_wheel()
@@ -199,7 +224,7 @@ void NACT::show_quit_dialog()
 	}
 }
 
-#ifdef __EMSCRIPTEN__
+#if defined(__EMSCRIPTEN__) && !defined(SHINKI)
 extern "C" {
 
 EMSCRIPTEN_KEEPALIVE

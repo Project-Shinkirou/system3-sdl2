@@ -6,13 +6,16 @@
 #include "sdl_compat.h"
 #include "common.h"
 #include "texthook.h"
-#ifdef __EMSCRIPTEN__
+#if defined(__EMSCRIPTEN__) && !defined(SHINKI)
 #include <emscripten.h>
 #endif
 
+#ifdef SHINKI
+void core_caption(int);
+#endif
 namespace {
 
-#ifdef __EMSCRIPTEN__
+#if defined(__EMSCRIPTEN__) && !defined(SHINKI)
 
 class EmscriptenTextHookHandler {
 public:
@@ -145,7 +148,7 @@ enum {
 }  // namespace
 
 void texthook_set_mode(TexthookMode mode) {
-#ifndef __EMSCRIPTEN__
+#if !defined(__EMSCRIPTEN__) || defined(SHINKI)
 	switch (mode) {
 	case TexthookMode::NONE:
 		handler = &none;
@@ -163,6 +166,9 @@ void texthook_set_mode(TexthookMode mode) {
 // suppressions is a comma-separated list of page numbers to suppress.
 EMSCRIPTEN_KEEPALIVE
 void texthook_set_suppression_list(const char *suppressions) {
+	#ifdef SHINKI
+	suppression_state = INIT;
+#endif
 	suppression_set.clear();
 	if (!suppressions || !*suppressions)
 		return;
@@ -181,20 +187,36 @@ void texthook_character(int page, int c) {
 		suppression_state = suppression_set.count(page) ? SUPPRESSING : EMITTING;
 	if (suppression_state == SUPPRESSING)
 		return;
+	#ifdef SHINKI
+	core_caption(c);
+#else
 	handler->character(page, c);
+#endif
 }
 
 void texthook_newline(void) {
+	#ifdef SHINKI
+	core_caption(10);
+#else
 	handler->newline();
+#endif
 	suppression_state = INIT;
 }
 
 void texthook_nextpage(void) {
+	#ifdef SHINKI
+	core_caption(-1);
+#else
 	handler->nextpage();
+#endif
 	suppression_state = INIT;
 }
 
 void texthook_keywait(void) {
+	#ifdef SHINKI
+	core_caption(-1);
+#else
 	handler->keywait();
+#endif
 	suppression_state = INIT;
 }

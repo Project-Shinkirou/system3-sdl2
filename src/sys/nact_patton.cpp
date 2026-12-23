@@ -1,3 +1,9 @@
+#ifdef SHINKI
+#include "hooks.h"
+#define GAME_MOUSE() core_mouse()
+#else
+#define GAME_MOUSE() SDL_GetMouseState(NULL, NULL)
+#endif
 #include <algorithm>
 #include <array>
 #include <optional>
@@ -776,7 +782,7 @@ private:
 			}
 			if (key & 0x20) {
 				D01 = 0x20;
-				key_menu_from_click = (SDL_GetMouseState(NULL, NULL) & SDL_BUTTON_RMASK) != 0;
+				key_menu_from_click = (GAME_MOUSE() & SDL_BUTTON_RMASK) != 0;
 				return;
 			}
 			// A left click inside the map view returns the direction toward
@@ -785,7 +791,7 @@ private:
 				int x, y;
 				get_cursor(&x, &y);
 				uint8_t dir = key_facing;
-				if ((SDL_GetMouseState(NULL, NULL) & SDL_BUTTON_LMASK) && in_map_view(x, y))
+				if ((GAME_MOUSE() & SDL_BUTTON_LMASK) && in_map_view(x, y))
 					dir = map_view_direction(x, y);
 				if (dir) {
 					take_step(dir);

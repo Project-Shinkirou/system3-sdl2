@@ -1,3 +1,9 @@
+#ifdef SHINKI
+#include "hooks.h"
+#define GAME_MOUSE() core_mouse()
+#else
+#define GAME_MOUSE() SDL_GetMouseState(NULL, NULL)
+#endif
 #include <algorithm>
 #include <array>
 #include <optional>
@@ -890,7 +896,7 @@ private:
 			if (key & 0x30) {
 				int x, y;
 				get_cursor(&x, &y);  // pumps the events SDL_GetMouseState needs
-				uint32_t buttons = SDL_GetMouseState(NULL, NULL);
+				uint32_t buttons = GAME_MOUSE();
 				if (!buttons)
 					D01 = (key & 0x10) ? 0x10 : 0x20;  // Enter or the cancel key
 				else

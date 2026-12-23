@@ -1,3 +1,6 @@
+#ifdef SHINKI
+#include "hooks.h"
+#endif
 #include "config.h"
 
 #include "common.h"
@@ -171,7 +174,12 @@ Config::Config(int argc, char *argv[])
 
 void Config::load_ini()
 {
+#ifdef SHINKI
+	FILE *fp = core_file(INIFILENAME,"r");
+#else
 	FILE *fp = fopen(INIFILENAME, "r");
+#endif
+
 	if (!fp)
 		return;
 

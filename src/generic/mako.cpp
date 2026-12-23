@@ -1,3 +1,6 @@
+#ifdef SHINKI
+#include "hooks.h"
+#endif
 /*
 	ALICE SOFT SYSTEM 3 for Win32
 
@@ -18,6 +21,12 @@
 #include "dri.h"
 #include "game_id.h"
 
+#ifdef SHINKI
+// The VM clock drives mixing synchronously on the owner thread.
+#define SDL_LockAudioDevice(x) ((void)0)
+#define SDL_UnlockAudioDevice(x) ((void)0)
+#define SDL_CloseAudioDevice(x) ((void)0)
+#endif
 namespace {
 
 // Plays a single BGM file (MP3, OGG, or WAV, chosen by file extension),
@@ -266,6 +275,13 @@ MAKO::MAKO(const Config& config, const GameId& game_id) :
 	for (int i = 1; i <= 99; i++)
 		cd_track[i] = 0;
 
+#ifdef SHINKI
+    g_device_spec = {};
+    g_device_spec.freq = SAMPLE_RATE;
+    g_device_spec.channels = 2;
+    g_device_spec.format = AUDIO_S16SYS;
+    g_device = 1;
+#else
 	SDL_InitSubSystem(SDL_INIT_AUDIO);
 	SDL_AudioSpec want;
 	SDL_zero(want);
@@ -282,6 +298,8 @@ MAKO::MAKO(const Config& config, const GameId& game_id) :
 		SDL_PauseAudioDevice(g_device, 0);
 	}
 
+
+#endif
 	midi = std::make_unique<MAKOMidi>(config.midi_device);
 	if (!midi->is_available())
 		use_fm = true;
@@ -295,12 +313,22 @@ MAKO::~MAKO()
 
 	if (g_device)
 		SDL_CloseAudioDevice(g_device);
+#ifdef SHINKI
+
+#else
 	SDL_QuitSubSystem(SDL_INIT_AUDIO);
+#endif
+
 }
 
 bool MAKO::load_playlist(const char* path)
 {
+#ifdef SHINKI
+	FILE* fp = core_file(path,"r");
+#else
 	FILE* fp = fopen(path, "r");
+#endif
+
 	if (!fp) {
 		WARNING("Cannot open %s", path);
 		return false;
@@ -330,7 +358,12 @@ void MAKO::play_music(int page)
 	if (track && is_cd_available()) {
 		if (track >= playlist.size() || !playlist[track])
 			return;
+#ifdef SHINKI
+		auto resolved = core_path(playlist[track]); const char* file = resolved.c_str();
+#else
 		const char* file = playlist[track];
+#endif
+
 #ifdef __ANDROID__
 		// dr_mp3/stb_vorbis open the file via fopen, which requires an absolute
 		// path on Android.
@@ -512,3 +545,7 @@ bool MAKO::is_cd_available() const
 {
 	return !playlist.empty();
 }
+
+#ifdef SHINKI
+void core_mix(unsigned char* p,int n) { audio_callback(nullptr,p,n); }
+#endif

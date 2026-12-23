@@ -1,0 +1,1591 @@
+file	upstream_line	function	branch_or_dispatch	source	game_validation
+nact.cpp	53	NACT::NACT	if (fio) {	upstream	untested
+nact.cpp	56	NACT::NACT	"if (sscanf_s(line.c_str(), ""%d,%d,%d,%d"", &d0, &d1, &d2, &d3) != 4)"	upstream	untested
+nact.cpp	58	NACT::NACT	for (int i = 0; i < d1; i++) {	upstream	untested
+nact.cpp	61	NACT::NACT	for (int i = 0; i < d2; i++) {	upstream	untested
+nact.cpp	70	NACT::NACT	if (!sco.loaded())	upstream	untested
+nact.cpp	84	NACT::NACT	for (int i = 0; i < SDL_NumJoysticks(); ++i) {	upstream	untested
+nact.cpp	85	NACT::NACT	if (SDL_IsGameController(i)) {	upstream	untested
+nact.cpp	87	NACT::NACT	if (sdl_gamecontroller) {	upstream	untested
+nact.cpp	97	NACT::NACT	for (int i = 0; i < count; ++i) {	upstream	untested
+nact.cpp	98	NACT::NACT	if (SDL_IsGamepad(ids[i])) {	upstream	untested
+nact.cpp	100	NACT::NACT	if (sdl_gamecontroller)	upstream	untested
+nact.cpp	123	int NACT::mainloop	while(!terminate) {	upstream	untested
+nact.cpp	125	int NACT::mainloop	if (g_debugger && g_debugger->trapped()) {	upstream	untested
+nact.cpp	133	int NACT::mainloop	if(!(sleep_cnt = (sleep_cnt + 1) & 0x1ff)) {	upstream	untested
+nact.cpp	137	int NACT::mainloop	while (exit_code == NACT_HALT) {	upstream	untested
+nact.cpp	158	void NACT::execute	if (game_id.sys_ver == 1 && sco.page() == 0 && sco.current_addr() == 2) {	upstream	untested
+nact.cpp	165	void NACT::execute	if(verb_obj && cmd != '[' && cmd != ':') {	upstream	untested
+nact.cpp	173	void NACT::execute	if (cmd == debugger::BREAKPOINT_INSTRUCTION) {	upstream	untested
+nact.cpp	174	void NACT::execute	if (!g_debugger)	upstream	untested
+nact.cpp	181	void NACT::execute	switch(cmd) {	upstream	untested
+nact.cpp	182	void NACT::execute	case '!':	upstream	untested
+nact.cpp	185	void NACT::execute	case '{':	upstream	untested
+nact.cpp	188	void NACT::execute	case '}':	upstream	untested
+nact.cpp	190	void NACT::execute	case '@':	upstream	untested
+nact.cpp	193	void NACT::execute	case '\\':	upstream	untested
+nact.cpp	196	void NACT::execute	case '&':	upstream	untested
+nact.cpp	199	void NACT::execute	case '%':	upstream	untested
+nact.cpp	202	void NACT::execute	case '$':	upstream	untested
+nact.cpp	205	void NACT::execute	case '[':	upstream	untested
+nact.cpp	208	void NACT::execute	case ':':	upstream	untested
+nact.cpp	211	void NACT::execute	case ']':	upstream	untested
+nact.cpp	214	void NACT::execute	case 'A':	upstream	untested
+nact.cpp	217	void NACT::execute	case 'B':	upstream	untested
+nact.cpp	220	void NACT::execute	case 'D':	upstream	untested
+nact.cpp	223	void NACT::execute	case 'E':	upstream	untested
+nact.cpp	226	void NACT::execute	case 'F':	upstream	untested
+nact.cpp	229	void NACT::execute	case 'G':	upstream	untested
+nact.cpp	232	void NACT::execute	case 'H':	upstream	untested
+nact.cpp	235	void NACT::execute	case 'I':	upstream	untested
+nact.cpp	238	void NACT::execute	case 'J':	upstream	untested
+nact.cpp	241	void NACT::execute	case 'K':	upstream	untested
+nact.cpp	244	void NACT::execute	case 'L':	upstream	untested
+nact.cpp	247	void NACT::execute	case 'M':	upstream	untested
+nact.cpp	250	void NACT::execute	case 'N':	upstream	untested
+nact.cpp	253	void NACT::execute	case 'O':	upstream	untested
+nact.cpp	256	void NACT::execute	case 'P':	upstream	untested
+nact.cpp	259	void NACT::execute	case 'Q':	upstream	untested
+nact.cpp	262	void NACT::execute	case 'R':	upstream	untested
+nact.cpp	265	void NACT::execute	case 'S':	upstream	untested
+nact.cpp	268	void NACT::execute	case 'T':	upstream	untested
+nact.cpp	271	void NACT::execute	case 'U':	upstream	untested
+nact.cpp	274	void NACT::execute	case 'V':	upstream	untested
+nact.cpp	277	void NACT::execute	case 'W':	upstream	untested
+nact.cpp	280	void NACT::execute	case 'X':	upstream	untested
+nact.cpp	283	void NACT::execute	case 'Y':	upstream	untested
+nact.cpp	286	void NACT::execute	case 'Z':	upstream	untested
+nact.cpp	289	void NACT::execute	"case '\'': case '""':"	upstream	untested
+nact.cpp	292	void NACT::execute	default:	upstream	untested
+nact.cpp	293	void NACT::execute	if (is_message(cmd)) {	upstream	untested
+nact.cpp	305	void NACT::cmd_calc	if (0x80 <= index && index <= 0xbf) {	upstream	untested
+nact.cpp	349	void NACT::cmd_set_menu	if (defining_menu_item()) {	upstream	untested
+nact.cpp	355	void NACT::cmd_set_menu	if (menu_items.empty()) {	upstream	untested
+nact.cpp	361	void NACT::cmd_set_menu	if (game_id.is(GameId::GAKUEN_SENKI))	upstream	untested
+nact.cpp	372	void NACT::cmd_open_menu	if (menu_items.empty()) {	upstream	untested
+nact.cpp	377	void NACT::cmd_open_menu	if (game_id.is_system1_dps()) {	upstream	untested
+nact.cpp	378	void NACT::cmd_open_menu	if (!text_refresh) {	upstream	untested
+nact.cpp	384	void NACT::cmd_open_menu	if (terminate)	upstream	untested
+nact.cpp	387	void NACT::cmd_open_menu	if (selection != -1) {	upstream	untested
+nact.cpp	414	void NACT::cmd_set_verbobj2	if (condition) {	upstream	untested
+nact.cpp	430	void NACT::cmd_a	if (msgskip->skipping()) {	upstream	untested
+nact.cpp	431	void NACT::cmd_a	if (msgskip->get_flags() & MSGSKIP_STOP_ON_CLICK && get_key())	upstream	untested
+nact.cpp	440	void NACT::cmd_a	while (!msgskip->skipping()) {	upstream	untested
+nact.cpp	441	void NACT::cmd_a	if(terminate) {	upstream	untested
+nact.cpp	444	void NACT::cmd_a	if (get_key() || get_wheel() < 0) {	upstream	untested
+nact.cpp	450	void NACT::cmd_a	if (!msgskip->skipping()) {	upstream	untested
+nact.cpp	457	void NACT::cmd_a	if (game_id.is_system1_dps()) {	upstream	untested
+nact.cpp	476	void NACT::cmd_r	if (return_text_line(text_window)) {	upstream	untested
+nact.cpp	487	void NACT::cmd_s	if(page) {	upstream	untested
+nact.cpp	500	void NACT::cmd_x	if(1 <= index && index <= 10) {	upstream	untested
+nact.cpp	508	void NACT::message	"if (first_byte == '\'' || first_byte == '""') {"	upstream	untested
+nact.cpp	513	void NACT::message	while (is_message(c)) {	upstream	untested
+nact.cpp	516	void NACT::message	for (int j = 1; j < len; ++j)	upstream	untested
+nact.cpp	526	void NACT::message	if (game_id.is_system1_dps()) {	upstream	untested
+nact.cpp	527	void NACT::message	if (!defining_menu_item()) {	upstream	untested
+nact.cpp	531	void NACT::message	if (!defining_menu_item())	upstream	untested
+nact.cpp	540	void NACT::text_wait	if (msgskip->skipping())	upstream	untested
+nact.cpp	544	void NACT::text_wait	while (!terminate) {	upstream	untested
+nact.cpp	545	void NACT::text_wait	if (get_key(false) && wait_keydown)	upstream	untested
+nact.cpp	547	void NACT::text_wait	if (dwTime <= SDL_GetTicks())	upstream	untested
+nact.cpp	558	bool NACT::load	if (!fio)	upstream	untested
+nact.cpp	570	bool NACT::load	for (int i = 0; i < 512; i++) {	upstream	untested
+nact.cpp	574	bool NACT::load	for (int i = 0; i < 10; i++) {	upstream	untested
+nact.cpp	577	bool NACT::load	for (int i = 0; i < 30; i++) {	upstream	untested
+nact.cpp	578	bool NACT::load	for (int j = 0; j < 10; j++) {	upstream	untested
+nact.cpp	582	bool NACT::load	for (int i = 0; i < 30; i++) {	upstream	untested
+nact.cpp	583	bool NACT::load	for (int j = 0; j < 20; j++) {	upstream	untested
+nact.cpp	598	bool NACT::save	if (!fio)	upstream	untested
+nact.cpp	610	bool NACT::save	for (int i = 0; i < 512; i++) {	upstream	untested
+nact.cpp	614	bool NACT::save	for (int i = 0; i < 10; i++) {	upstream	untested
+nact.cpp	617	bool NACT::save	for (int i = 0; i < 30; i++) {	upstream	untested
+nact.cpp	618	bool NACT::save	for (int j = 0; j < 10; j++) {	upstream	untested
+nact.cpp	622	bool NACT::save	for (int i = 0; i < 30; i++) {	upstream	untested
+nact.cpp	623	bool NACT::save	for (int j = 0; j < 20; j++) {	upstream	untested
+nact.cpp	636	int NACT::menu_select	if (msgskip->get_flags() & MSGSKIP_STOP_ON_MENU)	upstream	untested
+nact.cpp	654	int NACT::menu_select	for(bool selectable = true;;) {	upstream	untested
+nact.cpp	657	int NACT::menu_select	for(;;) {	upstream	untested
+nact.cpp	658	int NACT::menu_select	if(terminate) {	upstream	untested
+nact.cpp	664	int NACT::menu_select	if (dx*dx + dy*dy > 10)	upstream	untested
+nact.cpp	666	int NACT::menu_select	if((val = get_key()) != 0) {	upstream	untested
+nact.cpp	672	int NACT::menu_select	if(val) {	upstream	untested
+nact.cpp	676	int NACT::menu_select	if(val == 0) {	upstream	untested
+nact.cpp	680	int NACT::menu_select	if(sx <= mx && mx <= ex && 0 <= index && index < num_items) {	upstream	untested
+nact.cpp	688	int NACT::menu_select	if(val == 1) {	upstream	untested
+nact.cpp	709	int NACT::menu_select	if(clear_text) {	upstream	untested
+nact.cpp	727	void NACT::wait_after_open_menu	if (mouse_move_enabled) {	upstream	untested
+nact.cpp	732	void NACT::wait_after_open_menu	while(dwTime < dwWait) {	upstream	untested
+nact.cpp	733	void NACT::wait_after_open_menu	if(terminate) {	upstream	untested
+nact.cpp	746	void NACT::fade_out	if (ags->is_faded())	upstream	untested
+nact.cpp	753	void NACT::fade_out	while (level < 255) {	upstream	untested
+nact.cpp	764	void NACT::fade_in	if (!ags->is_faded())	upstream	untested
+nact.cpp	769	void NACT::fade_in	while (level > 0) {	upstream	untested
+nact.cpp	782	void NACT::sys_sleep	if (g_debugger)	upstream	untested
+nact.cpp	793	NACT* NACT::create	switch (game_id.sys_ver) {	upstream	untested
+nact.cpp	794	NACT* NACT::create	case 1:	upstream	untested
+nact.cpp	796	NACT* NACT::create	case 2:	upstream	untested
+nact.cpp	798	NACT* NACT::create	default:	upstream	untested
+nact_gakuenking.cpp	55		for (auto& record : map_explored)	upstream	untested
+nact_gakuenking.cpp	75		switch (cmd) {	upstream	untested
+nact_gakuenking.cpp	77		case 5:	upstream	untested
+nact_gakuenking.cpp	78		case 6:	upstream	untested
+nact_gakuenking.cpp	80		case 9:	upstream	untested
+nact_gakuenking.cpp	81		for (int page = 1; page <= 99; page++)	upstream	untested
+nact_gakuenking.cpp	84		case 11:	upstream	untested
+nact_gakuenking.cpp	87		case 12:	upstream	untested
+nact_gakuenking.cpp	90		case 13:	upstream	untested
+nact_gakuenking.cpp	93		case 14:	upstream	untested
+nact_gakuenking.cpp	96		case 20:	upstream	untested
+nact_gakuenking.cpp	99		case 25:	upstream	untested
+nact_gakuenking.cpp	101		if (0 <= param && param <= 4) {	upstream	untested
+nact_gakuenking.cpp	108		case 26:	upstream	untested
+nact_gakuenking.cpp	109		if (0 <= param && param <= 4)	upstream	untested
+nact_gakuenking.cpp	113		case 50:	upstream	untested
+nact_gakuenking.cpp	118		case 51:	upstream	untested
+nact_gakuenking.cpp	119		case 52:	upstream	untested
+nact_gakuenking.cpp	120		case 53:	upstream	untested
+nact_gakuenking.cpp	128		case 55:	upstream	untested
+nact_gakuenking.cpp	131		case 56:	upstream	untested
+nact_gakuenking.cpp	134		case 57:	upstream	untested
+nact_gakuenking.cpp	138		case 58:	upstream	untested
+nact_gakuenking.cpp	141		case 59:	upstream	untested
+nact_gakuenking.cpp	144		case 80:	upstream	untested
+nact_gakuenking.cpp	147		case 81:	upstream	untested
+nact_gakuenking.cpp	150		case 82:	upstream	untested
+nact_gakuenking.cpp	153		case 83:	upstream	untested
+nact_gakuenking.cpp	157		case 84:	upstream	untested
+nact_gakuenking.cpp	160		case 111:	upstream	untested
+nact_gakuenking.cpp	163		case 112:	upstream	untested
+nact_gakuenking.cpp	166		case 118:	upstream	untested
+nact_gakuenking.cpp	169		case 119:	upstream	untested
+nact_gakuenking.cpp	174		case 1:	upstream	untested
+nact_gakuenking.cpp	175		case 2:	upstream	untested
+nact_gakuenking.cpp	176		case 3:	upstream	untested
+nact_gakuenking.cpp	177		case 4:	upstream	untested
+nact_gakuenking.cpp	178		case 7:	upstream	untested
+nact_gakuenking.cpp	179		case 8:	upstream	untested
+nact_gakuenking.cpp	180		case 16:	upstream	untested
+nact_gakuenking.cpp	181		case 31:	upstream	untested
+nact_gakuenking.cpp	182		case 40:	upstream	untested
+nact_gakuenking.cpp	183		case 41:	upstream	untested
+nact_gakuenking.cpp	184		case 42:	upstream	untested
+nact_gakuenking.cpp	185		case 43:	upstream	untested
+nact_gakuenking.cpp	186		case 46:	upstream	untested
+nact_gakuenking.cpp	187		case 60:	upstream	untested
+nact_gakuenking.cpp	188		case 101:	upstream	untested
+nact_gakuenking.cpp	189		case 102:	upstream	untested
+nact_gakuenking.cpp	190		case 103:	upstream	untested
+nact_gakuenking.cpp	191		case 239:	upstream	untested
+nact_gakuenking.cpp	192		case 240:	upstream	untested
+nact_gakuenking.cpp	193		case 253:	upstream	untested
+nact_gakuenking.cpp	194		case 255:	upstream	untested
+nact_gakuenking.cpp	198		default:	upstream	untested
+nact_gakuenking.cpp	210		if (!fio) {	upstream	untested
+nact_gakuenking.cpp	215		if (!fio->read(exe.data(), exe.size())) {	upstream	untested
+nact_gakuenking.cpp	231		while (!terminate && SDL_GetTicks() < deadline)	upstream	untested
+nact_gakuenking.cpp	295		if (index < 0)	upstream	untested
+nact_gakuenking.cpp	309		if (index < 0)	upstream	untested
+nact_gakuenking.cpp	311		if (map_layer_w[index] != CELL_EMPTY) {	upstream	untested
+nact_gakuenking.cpp	348		if (index >= MAP_CELLS) {	upstream	untested
+nact_gakuenking.cpp	358		if (index < 0)	upstream	untested
+nact_gakuenking.cpp	360		if (map_layer_w[index] != CELL_EMPTY || map_layer_z[index] != CELL_EMPTY)	upstream	untested
+nact_gakuenking.cpp	367		if (value == 254) {	upstream	untested
+nact_gakuenking.cpp	372		if (index < 0)	upstream	untested
+nact_gakuenking.cpp	384		if (data.size() < MAP_CELLS * 2)	upstream	untested
+nact_gakuenking.cpp	386		for (int i = 0; i < MAP_CELLS; i++)	upstream	untested
+nact_gakuenking.cpp	393		if (record < 0 || record >= NR_EXPLORED_RECORDS)	upstream	untested
+nact_gakuenking.cpp	412		if (map_id == 0) {	upstream	untested
+nact_gakuenking.cpp	417		for (auto& record : map_explored)	upstream	untested
+nact_gakuenking.cpp	420		if (map_id != amap_loaded_page)	upstream	untested
+nact_gakuenking.cpp	498		if (direction == 0 || direction == 255) {	upstream	untested
+nact_gakuenking.cpp	504		if ((map_sprite_frame & 1) == 0)	upstream	untested
+nact_gakuenking.cpp	511		if (map_overview_rebuild_pending)	upstream	untested
+nact_gakuenking.cpp	518		if (map_sprite_frame == SPRITE_HIDDEN || !map_sprite_drawn)	upstream	untested
+nact_gakuenking.cpp	520		if (!can_animate(view_step_x, view_step_y, sprite_step_x, sprite_step_y))	upstream	untested
+nact_gakuenking.cpp	554		for (int row = 0; row < rows; row++) {	upstream	untested
+nact_gakuenking.cpp	555		for (int col = 0; col < cols; col++) {	upstream	untested
+nact_gakuenking.cpp	568		if (!map_base_visible_view)	upstream	untested
+nact_gakuenking.cpp	570		if (base == CELL_EMPTY) {	upstream	untested
+nact_gakuenking.cpp	576		if (layer_z != CELL_EMPTY)	upstream	untested
+nact_gakuenking.cpp	578		if (layer_w != CELL_EMPTY)	upstream	untested
+nact_gakuenking.cpp	606		for (int frame = 1; frame <= frames && !terminate; frame++) {	upstream	untested
+nact_gakuenking.cpp	611		if (map_sprite_frame != SPRITE_HIDDEN) {	upstream	untested
+nact_gakuenking.cpp	618		if (now < deadline)	upstream	untested
+nact_gakuenking.cpp	624		if (page == 0)	upstream	untested
+nact_gakuenking.cpp	627		if (!cg)	upstream	untested
+nact_gakuenking.cpp	634		if (bank >= NR_TILE_BANKS || !map_tile_cg[bank]) {	upstream	untested
+nact_gakuenking.cpp	647		if (frame >= NR_SPRITE_FRAMES || !map_sprite_cg) {	upstream	untested
+nact_gakuenking.cpp	655		if (left >= right || top >= bottom)	upstream	untested
+nact_gakuenking.cpp	665		if (sheet_x + width > cg.width() || sheet_y + height > cg.height()) {	upstream	untested
+nact_gakuenking.cpp	676		if (auto src = sheet_cell(cg, sheet_x, sheet_y, width, height, transparent))	upstream	untested
+nact_gakuenking.cpp	682		if (auto src = sheet_cell(cg, sheet_x, sheet_y, width, height, transparent))	upstream	untested
+nact_gakuenking.cpp	719		if (!map_overview_visible)	upstream	untested
+nact_gakuenking.cpp	721		if (map_overview_rebuild_pending)	upstream	untested
+nact_gakuenking.cpp	727		for (int row = 0; row < VIEW_ROWS; row++) {	upstream	untested
+nact_gakuenking.cpp	729		if (cell_y >= MAP_HEIGHT)	upstream	untested
+nact_gakuenking.cpp	731		for (int col = 0; col < VIEW_COLS; col++) {	upstream	untested
+nact_gakuenking.cpp	733		if (cell_x >= MAP_WIDTH)	upstream	untested
+nact_gakuenking.cpp	737		if (tile == CELL_EMPTY) {	upstream	untested
+nact_gakuenking.cpp	740		if (!map_base_visible_overview)	upstream	untested
+nact_gakuenking.cpp	743		if (tile == CELL_EMPTY)	upstream	untested
+nact_gakuenking.cpp	754		for (int y = 0; y < MAP_HEIGHT; y++) {	upstream	untested
+nact_gakuenking.cpp	755		for (int x = 0; x < MAP_WIDTH; x++) {	upstream	untested
+nact_gakuenking.cpp	756		if (!is_explored(x, y))	upstream	untested
+nact_gakuenking.cpp	762		if (tile == CELL_EMPTY)	upstream	untested
+nact_gakuenking.cpp	764		if (tile == CELL_EMPTY)	upstream	untested
+nact_gakuenking.cpp	774		if (bank >= NR_TILE_BANKS || !map_tile_cg[bank])	upstream	untested
+nact_gakuenking.cpp	785		if (!map_marker_visible)	upstream	untested
+nact_gakuenking.cpp	787		if (map_marker_x >= MAP_WIDTH || map_marker_y >= MAP_HEIGHT)	upstream	untested
+nact_gakuenking.cpp	792		if (map_marker_prev_x != map_marker_x || map_marker_prev_y != map_marker_y) {	upstream	untested
+nact_gakuenking.cpp	793		if (!map_marker_saved_color_stale) {	upstream	untested
+nact_gakuenking.cpp	806		if (now >= map_marker_blink_deadline) {	upstream	untested
+nact_gakuenking.cpp	843		if (mode != 1 && mode != 2)	upstream	untested
+nact_gakuenking.cpp	849		if (mode != key_last_mode) {	upstream	untested
+nact_gakuenking.cpp	858		if (menu)	upstream	untested
+nact_gakuenking.cpp	861		if (!key_from_mouse)	upstream	untested
+nact_gakuenking.cpp	865		if (menu)	upstream	untested
+nact_gakuenking.cpp	870		if (!key_from_mouse)	upstream	untested
+nact_gakuenking.cpp	875		if (uint8_t dir = next_path_step()) {	upstream	untested
+nact_gakuenking.cpp	880		while (!terminate) {	upstream	untested
+nact_gakuenking.cpp	882		if (key & 0x0f) {	upstream	untested
+nact_gakuenking.cpp	886		if (key & 0xc0) {	upstream	untested
+nact_gakuenking.cpp	890		if (key & 0x30) {	upstream	untested
+nact_gakuenking.cpp	894		if (!buttons)	upstream	untested
+nact_gakuenking.cpp	911		if (in_key_panel(x, y)) {	upstream	untested
+nact_gakuenking.cpp	926		if (abs(dx) > abs(dy))	upstream	untested
+nact_gakuenking.cpp	943		if (key_menu_from_click) {	upstream	untested
+nact_gakuenking.cpp	948		while (!terminate) {	upstream	untested
+nact_gakuenking.cpp	949		if (uint8_t hover = key_panel_hover_direction())	upstream	untested
+nact_gakuenking.cpp	952		if (key & 0x20) {	upstream	untested
+nact_gakuenking.cpp	956		if (key & 0x10) {	upstream	untested
+nact_gakuenking.cpp	963		if (saved_x >= 0)	upstream	untested
+nact_gakuenking.cpp	972		if (target < 0 || start < 0)	upstream	untested
+nact_gakuenking.cpp	979		for (size_t i = 0; i < queue.size() && !dist[target]; i++) {	upstream	untested
+nact_gakuenking.cpp	980		if (dist[queue[i]] > PATH_MAX_STEPS)	upstream	untested
+nact_gakuenking.cpp	982		for (auto& n : neighbor_offsets) {	upstream	untested
+nact_gakuenking.cpp	986		if (index < 0 || dist[index] || !cell_is_passable(nx, ny))	upstream	untested
+nact_gakuenking.cpp	993		if (dist[target] < 2)	upstream	untested
+nact_gakuenking.cpp	995		for (int d = dist[target]; d > 1; d--) {	upstream	untested
+nact_gakuenking.cpp	997		for (auto& n : neighbor_offsets) {	upstream	untested
+nact_gakuenking.cpp	999		if (prev >= 0 && dist[prev] == d - 1) {	upstream	untested
+nact_gakuenking.cpp	1011		if (x < 0 || x >= MAP_WIDTH || y < 0 || y >= MAP_HEIGHT)	upstream	untested
+nact_gakuenking.cpp	1017		if (path.empty())	upstream	untested
+nact_gakuenking.cpp	1022		for (auto& n : neighbor_offsets) {	upstream	untested
+nact_gakuenking.cpp	1023		if (n.dx == dx && n.dy == dy)	upstream	untested
+nact_gakuenking.cpp	1034		if (!dir)	upstream	untested
+nact_gakuenking.cpp	1036		if (dir == 1 || dir == 2 || dir == 4 || dir == 8) {	upstream	untested
+nact_gakuenking.cpp	1044		switch (other) {	upstream	untested
+nact_gakuenking.cpp	1045		case 1: y--; break;	upstream	untested
+nact_gakuenking.cpp	1046		case 2: y++; break;	upstream	untested
+nact_gakuenking.cpp	1047		case 4: x--; break;	upstream	untested
+nact_gakuenking.cpp	1048		case 8: x++; break;	upstream	untested
+nact_gakuenking.cpp	1049		default: other = 0; break;	upstream	untested
+nact_gakuenking.cpp	1054		if (dir != key_panel_direction) {	upstream	untested
+nact_gakuenking.cpp	1066		switch (key_panel_direction) {	upstream	untested
+nact_gakuenking.cpp	1067		case 1:	upstream	untested
+nact_gakuenking.cpp	1070		case 2:	upstream	untested
+nact_gakuenking.cpp	1073		case 4:	upstream	untested
+nact_gakuenking.cpp	1076		case 8:	upstream	untested
+nact_gakuenking.cpp	1079		default:	upstream	untested
+nact_gakuenking.cpp	1095		if (!in_key_panel(x, y))	upstream	untested
+nact_gakuenking.cpp	1099		if (u >= v)	upstream	untested
+nact_gakuenking.cpp	1120		for (int row = 0; row < DIGIT_HEIGHT; row++) {	upstream	untested
+nact_gakuenking.cpp	1122		for (int col = 0; col < DIGIT_WIDTH; col++) {	upstream	untested
+nact_gakuenking.cpp	1123		if (bits & (0x80 >> col))	upstream	untested
+nact_gakuenking.cpp	1130		if (digits == 3 && value > 999)	upstream	untested
+nact_gakuenking.cpp	1141		while (i < digits && d[i] == 0) {	upstream	untested
+nact_gakuenking.cpp	1148		if (i == digits) {	upstream	untested
+nact_gakuenking.cpp	1153		for (; i < digits; i++)	upstream	untested
+nact_gakuenking.cpp	1160		if (mode == 0) {	upstream	untested
+nact_gakuenking.cpp	1169		if (VAR_LOYALTY != 1000)	upstream	untested
+nact_gakuenking.cpp	1225		while (!terminate) {	upstream	untested
+nact_gakuenking.cpp	1231		if (under_cursor != hover) {	upstream	untested
+nact_gakuenking.cpp	1232		if (hover)	upstream	untested
+nact_gakuenking.cpp	1234		if (under_cursor)	upstream	untested
+nact_gakuenking.cpp	1239		if (!key) {	upstream	untested
+nact_gakuenking.cpp	1243		if (key & 0x20) {	upstream	untested
+nact_gakuenking.cpp	1247		if (!(key & 0x10)) {	upstream	untested
+nact_gakuenking.cpp	1249		if (key & 1) my -= 48;	upstream	untested
+nact_gakuenking.cpp	1250		if (key & 2) my += 48;	upstream	untested
+nact_gakuenking.cpp	1251		if (key & 4) mx -= 32;	upstream	untested
+nact_gakuenking.cpp	1252		if (key & 8) mx += 32;	upstream	untested
+nact_gakuenking.cpp	1258		if (!hover)	upstream	untested
+nact_gakuenking.cpp	1273		for (const TroopButton& b : troop_buttons) {	upstream	untested
+nact_gakuenking.cpp	1274		if (b.contains(x, y))	upstream	untested
+nact_gakuenking.cpp	1299		for (int i = 0; i < 5; i++) {	upstream	untested
+nact_gakuenking.cpp	1310		if (b.step > 0) {	upstream	untested
+nact_gakuenking.cpp	1311		if (VAR_UNASSIGNED_TROOPS < step)	upstream	untested
+nact_gakuenking.cpp	1313		if (static_cast<uint16_t>(VAR_TROOP_COUNT_FULL + step) >= VAR_TROOP_LIMIT)	upstream	untested
+nact_gakuenking.cpp	1318		if (VAR_TROOP_COUNT_FULL < step)	upstream	untested
+nact_gakuenking.cpp	1324		if (VAR_TROOP_COUNT_FULL == 0) {	upstream	untested
+nact_gakuenking.cpp	1350		for (MouseCursor& cursor : mouse_cursor) {	upstream	untested
+nact_gakuenking.cpp	1351		for (uint16_t* plane : {cursor.body, cursor.silhouette}) {	upstream	untested
+nact_gakuenking.cpp	1352		for (int row = 0; row < MOUSE_CURSOR_SIZE; row++, p += 2)	upstream	untested
+nact_gakuenking.cpp	1359		if (fixed_shapes)	upstream	untested
+nact_gakuenking.cpp	1367		for (int row = 0; row < MOUSE_CURSOR_SIZE; row++) {	upstream	untested
+nact_gakuenking.cpp	1368		for (int col = 0; col < MOUSE_CURSOR_SIZE; col++) {	upstream	untested
+nact_gakuenking.cpp	1370		if (!(cursor.silhouette[row] & bit))	upstream	untested
+nact_gakuenking.cpp	1418		switch (p1) {	upstream	untested
+nact_gakuenking.cpp	1419		case 1:	upstream	untested
+nact_gakuenking.cpp	1420		if (p3 == 255) {	upstream	untested
+nact_gakuenking.cpp	1421		for (int i = 0; i < NR_GRID_ITEMS; i++)	upstream	untested
+nact_gakuenking.cpp	1427		case 2:	upstream	untested
+nact_gakuenking.cpp	1430		default:	upstream	untested
+nact_gakuenking.cpp	1443		for (int i = 0; i < nr_items; i++) {	upstream	untested
+nact_gakuenking.cpp	1445		if (state & 0xfd)	upstream	untested
+nact_gakuenking.cpp	1451		if (state == 0) {	upstream	untested
+nact_gakuenking.cpp	1454		for (int n = 0; n < 3; n++)	upstream	untested
+nact_gakuenking.cpp	1482		if (!cursor_drawn)	upstream	untested
+nact_gakuenking.cpp	1492		while (!terminate) {	upstream	untested
+nact_gakuenking.cpp	1499		if ((mx != seen_x || my != seen_y) &&	upstream	untested
+nact_gakuenking.cpp	1504		if (!key) {	upstream	untested
+nact_gakuenking.cpp	1508		if (!(key & 0xb0)) {	upstream	untested
+nact_gakuenking.cpp	1510		if (key & 1 && cy >= (wide ? 54 : 55)) cy -= 32;	upstream	untested
+nact_gakuenking.cpp	1511		if (key & 2 && cy < (wide ? 247 : 248)) cy += 32;	upstream	untested
+nact_gakuenking.cpp	1512		if (key & 4 && cx >= (wide ? 544 : 424)) cx -= cell_w;	upstream	untested
+nact_gakuenking.cpp	1513		if (key & 8 && cx < (wide ? 433 : 553)) cx += cell_w;	upstream	untested
+nact_gakuenking.cpp	1519		if (key & 0xa0) {	upstream	untested
+nact_gakuenking.cpp	1525		if (cursor_drawn) {	upstream	untested
+nact_gakuenking.cpp	1529		if (mx < GRID_X || mx >= GRID_X + cols * cell_w ||	upstream	untested
+nact_gakuenking.cpp	1572		if (mode >= 3)	upstream	untested
+nact_gakuenking.cpp	1577		switch (mode) {	upstream	untested
+nact_gakuenking.cpp	1578		case 0:	upstream	untested
+nact_gakuenking.cpp	1582		case 1:	upstream	untested
+nact_gakuenking.cpp	1586		case 2:	upstream	untested
+nact_gakuenking.cpp	1592		if (row)	upstream	untested
+nact_gakuenking.cpp	1601		case 3:	upstream	untested
+nact_gakuenking.cpp	1602		case 4:	upstream	untested
+nact_gakuenking.cpp	1603		case 5:	upstream	untested
+nact_gakuenking.cpp	1604		case 6:	upstream	untested
+nact_gakuenking.cpp	1613		case 7:	upstream	untested
+nact_gakuenking.cpp	1614		case 8:	upstream	untested
+nact_gakuenking.cpp	1617		default:	upstream	untested
+nact_gakuenking.cpp	1626		for (int half = 0; half < 2; half++) {	upstream	untested
+nact_gakuenking.cpp	1628		for (int frame = 0; frame < 2; frame++) {	upstream	untested
+nact_gakuenking.cpp	1667		if (static_cast<int>(table.size()) < DISSOLVE_TABLE_OFFSET + NR_DISSOLVE_POINTS * 2) {	upstream	untested
+nact_gakuenking.cpp	1673		for (int i = 0; i < NR_DISSOLVE_POINTS && !terminate; i++) {	upstream	untested
+nact_gakuenking.cpp	1679		if ((i & 0x2f) == 0x2f)	upstream	untested
+nact_gakuenking.cpp	1721		while (pos < exe.size() && exe[pos])	upstream	untested
+nact_gakuenking.cpp	1723		if (pos == exe.size()) {	upstream	untested
+nact_gakuenking.cpp	1732		for (const CreditGroup& group : credit_groups) {	upstream	untested
+nact_gakuenking.cpp	1733		for (int i = 0; i < group.nr_entries && !truncated; i++) {	upstream	untested
+nact_gakuenking.cpp	1734		if (pos == exe.size()) {	upstream	untested
+nact_gakuenking.cpp	1744		if (truncated || pos != exe.size()) {	upstream	untested
+nact_gakuenking.cpp	1758		if (credit_entries.empty())	upstream	untested
+nact_gakuenking.cpp	1771		for (const CreditGroup& group : credit_groups) {	upstream	untested
+nact_gakuenking.cpp	1774		for (int i = 0; i < group.nr_entries; i++) {	upstream	untested
+nact_gakuenking.cpp	1776		if (entry.control == 1) {	upstream	untested
+nact_gakuenking.cpp	1780		if (entry.control >= 2)	upstream	untested
+nact_gakuenking.cpp	1785		if (terminate)	upstream	untested
+nact_gakuenking.cpp	1812		for (int step = 0; step < steps && !terminate; step++) {	upstream	untested
+nact_gakuenking.cpp	1815		for (int row : band_rows)	upstream	untested
+nact_gakuenking.cpp	1881		if (index < 1 || index > 26 || !load_game(index))	upstream	untested
+nact_gakuenking.cpp	1900		for (int i = 0; i < NR_TILE_BANKS; i++)	upstream	untested
+nact_gakuenking.cpp	1902		for (int i = 0; i < NR_SAVED_VARS; i++)	upstream	untested
+nact_gakuenking.cpp	1913		for (int i = 0; i < MAX_STRVAR; i++) {	upstream	untested
+nact_gakuenking.cpp	1919		if (!fio) {	upstream	untested
+nact_gakuenking.cpp	1923		if (!fio->write(block.data(), block.size()))	upstream	untested
+nact_gakuenking.cpp	1925		for (int i = 0; i < NR_EXPLORED_RECORDS; i++) {	upstream	untested
+nact_gakuenking.cpp	1926		if (!fio->write(map_explored[i].data(), EXPLORED_RECORD_BYTES))	upstream	untested
+nact_gakuenking.cpp	1934		if (!fio)	upstream	untested
+nact_gakuenking.cpp	1937		if (!fio->read(data.data(), data.size())) {	upstream	untested
+nact_gakuenking.cpp	1943		for (int i = 0; i < NR_SAVED_VARS; i++)	upstream	untested
+nact_gakuenking.cpp	1947		for (int i = 0; i < NR_TILE_BANKS; i++)	upstream	untested
+nact_gakuenking.cpp	1952		for (int i = 0; i < NR_EXPLORED_RECORDS; i++) {	upstream	untested
+nact_gakuenking.cpp	1961		for (int i = 0; i < MAX_STRVAR; i++) {	upstream	untested
+nact_gakuenking.cpp	1971		for (int i = 0; i < NR_TILE_BANKS; i++)	upstream	untested
+nact_gakuenking.cpp	1973		if (map_current_area >= 1 && map_current_area != amap_loaded_page)	upstream	untested
+nact_gakuenking.cpp	2015		for (const auto& frame : sco.get_call_stack()) {	upstream	untested
+nact_gakuenking.cpp	2016		if (frame.is_page_call) {	upstream	untested
+nact_gakuenking.cpp	2017		if (pages >= NR_PAGE_FRAMES)	upstream	untested
+nact_gakuenking.cpp	2024		if (labels >= NR_LABEL_FRAMES)	upstream	untested
+nact_gakuenking.cpp	2040		for (int i = 0; i < pages; i++) {	upstream	untested
+nact_gakuenking.cpp	2046		for (int i = 0; i < labels; i++) {	upstream	untested
+nact_gakuenking.cpp	2056		if (index < 0 || index >= NR_SAVED_VARS) {	upstream	untested
+nact_gakuenking.cpp	2062		if (!fio) {	upstream	untested
+nact_gakuenking.cpp	2067		if (fio->seek(SAVE_OFF_VAR + index * 2, SEEK_SET) == 0 && fio->read(buf, 2))	upstream	untested
+nact_input.cpp	29	void NACT::handle_event	if (handle_platform_event(e))	upstream	untested
+nact_input.cpp	32	void NACT::handle_event	switch (e.type) {	upstream	untested
+nact_input.cpp	33	void NACT::handle_event	case sdl::EVENT_QUIT:	upstream	untested
+nact_input.cpp	38	void NACT::handle_event	case sdl::EVENT_KEY_UP:	upstream	untested
+nact_input.cpp	39	void NACT::handle_event	if (sdl::GetKeyScancode(e.key) == SDL_SCANCODE_AC_BACK) {	upstream	untested
+nact_input.cpp	45	void NACT::handle_event	case sdl::EVENT_MOUSE_MOTION: {	upstream	untested
+nact_input.cpp	54	void NACT::handle_event	case sdl::EVENT_MOUSE_WHEEL:	upstream	untested
+nact_input.cpp	58	void NACT::handle_event	case sdl::EVENT_FINGER_DOWN:	upstream	untested
+nact_input.cpp	59	void NACT::handle_event	case sdl::EVENT_FINGER_UP:	upstream	untested
+nact_input.cpp	60	void NACT::handle_event	case sdl::EVENT_FINGER_MOTION:	upstream	untested
+nact_input.cpp	63	void NACT::handle_event	switch (sdl::GetNumTouchFingers(sdl::GetTouchID(e.tfinger))) {	upstream	untested
+nact_input.cpp	64	void NACT::handle_event	case 0:	upstream	untested
+nact_input.cpp	67	void NACT::handle_event	case 1:	upstream	untested
+nact_input.cpp	70	void NACT::handle_event	if (e.tfinger.x == 0.0f || e.tfinger.x == 1.0f ||	upstream	untested
+nact_input.cpp	77	void NACT::handle_event	case 2:	upstream	untested
+nact_input.cpp	84	void NACT::handle_event	default:	upstream	untested
+nact_input.cpp	86	void NACT::handle_event	if (e.type == sdl_custom_event_type) {	upstream	untested
+nact_input.cpp	87	void NACT::handle_event	switch (e.user.code) {	upstream	untested
+nact_input.cpp	88	void NACT::handle_event	case DEBUGGER_COMMAND:	upstream	untested
+nact_input.cpp	101	void NACT::pump_events	while (SDL_PollEvent(&e)) {	upstream	untested
+nact_input.cpp	117	uint8 NACT::get_key	if (notify_texthook)	upstream	untested
+nact_input.cpp	126	uint8 NACT::get_key	if(key[SDL_SCANCODE_UP    ] || key[SDL_SCANCODE_KP_8 ] ) val |= 0x01;	upstream	untested
+nact_input.cpp	127	uint8 NACT::get_key	if(key[SDL_SCANCODE_DOWN  ] || key[SDL_SCANCODE_KP_2 ] ) val |= 0x02;	upstream	untested
+nact_input.cpp	128	uint8 NACT::get_key	if(key[SDL_SCANCODE_LEFT  ] || key[SDL_SCANCODE_KP_4 ] ) val |= 0x04;	upstream	untested
+nact_input.cpp	129	uint8 NACT::get_key	if(key[SDL_SCANCODE_RIGHT ] || key[SDL_SCANCODE_KP_6 ] ) val |= 0x08;	upstream	untested
+nact_input.cpp	130	uint8 NACT::get_key	if(key[SDL_SCANCODE_RETURN] || mouse & SDL_BUTTON_LMASK || touch_state == TOUCH_LBUTTON) val |= 0x10;	upstream	untested
+nact_input.cpp	131	uint8 NACT::get_key	if(key[SDL_SCANCODE_SPACE ] || mouse & SDL_BUTTON_RMASK || touch_state == TOUCH_RBUTTON) val |= 0x20;	upstream	untested
+nact_input.cpp	132	uint8 NACT::get_key	if(key[SDL_SCANCODE_ESCAPE]                            ) val |= 0x40;	upstream	untested
+nact_input.cpp	133	uint8 NACT::get_key	if(key[SDL_SCANCODE_TAB   ]                            ) val |= 0x80;	upstream	untested
+nact_input.cpp	137	uint8 NACT::get_key	if(sdl_gamecontroller) {	upstream	untested
+nact_input.cpp	138	uint8 NACT::get_key	if(sdl::GetGamepadButton(sdl_gamecontroller, sdl::GAMEPAD_BUTTON_DPAD_UP) || sdl::GetGamepadAxis(sdl_gamecontroller, sdl::GAMEPAD_AXIS_LEFTY) <= -8000) val |= 0x01;	upstream	untested
+nact_input.cpp	139	uint8 NACT::get_key	if(sdl::GetGamepadButton(sdl_gamecontroller, sdl::GAMEPAD_BUTTON_DPAD_DOWN) || sdl::GetGamepadAxis(sdl_gamecontroller, sdl::GAMEPAD_AXIS_LEFTY) >= 8000) val |= 0x02;	upstream	untested
+nact_input.cpp	140	uint8 NACT::get_key	if(sdl::GetGamepadButton(sdl_gamecontroller, sdl::GAMEPAD_BUTTON_DPAD_LEFT) || sdl::GetGamepadAxis(sdl_gamecontroller, sdl::GAMEPAD_AXIS_LEFTX) <= -8000) val |= 0x04;	upstream	untested
+nact_input.cpp	141	uint8 NACT::get_key	if(sdl::GetGamepadButton(sdl_gamecontroller, sdl::GAMEPAD_BUTTON_DPAD_RIGHT) || sdl::GetGamepadAxis(sdl_gamecontroller, sdl::GAMEPAD_AXIS_LEFTX) >= 8000) val |= 0x08;	upstream	untested
+nact_input.cpp	142	uint8 NACT::get_key	if(sdl::GetGamepadButton(sdl_gamecontroller, sdl::GAMEPAD_BUTTON_SOUTH)) val |= 0x10;	upstream	untested
+nact_input.cpp	143	uint8 NACT::get_key	if(sdl::GetGamepadButton(sdl_gamecontroller, sdl::GAMEPAD_BUTTON_EAST)) val |= 0x20;	upstream	untested
+nact_input.cpp	144	uint8 NACT::get_key	if(sdl::GetGamepadButton(sdl_gamecontroller, sdl::GAMEPAD_BUTTON_WEST)) val |= 0x40;	upstream	untested
+nact_input.cpp	145	uint8 NACT::get_key	if(sdl::GetGamepadButton(sdl_gamecontroller, sdl::GAMEPAD_BUTTON_NORTH)) val |= 0x80;	upstream	untested
+nact_input.cpp	152	void NACT::wait_key_release	while (!terminate && (get_key() & mask))	upstream	untested
+nact_input.cpp	165	void NACT::set_cursor	if (!mouse_move_enabled)	upstream	untested
+nact_input.cpp	193	void NACT::show_quit_dialog	if (!sdl::ShowMessageBox(&messagebox_data, &buttonid)) {	upstream	untested
+nact_input.cpp	197	void NACT::show_quit_dialog	if (buttonid == 1) {	upstream	untested
+nact_patton.cpp	56		switch (cmd) {	upstream	untested
+nact_patton.cpp	58		case 3: {	upstream	untested
+nact_patton.cpp	64		case 11:	upstream	untested
+nact_patton.cpp	67		case 13:	upstream	untested
+nact_patton.cpp	70		case 14:	upstream	untested
+nact_patton.cpp	73		case 25:	upstream	untested
+nact_patton.cpp	74		if (0 <= param && param <= 3) {	upstream	untested
+nact_patton.cpp	81		case 26:	upstream	untested
+nact_patton.cpp	82		if (0 <= param && param <= 4)	upstream	untested
+nact_patton.cpp	86		case 50:	upstream	untested
+nact_patton.cpp	89		case 51:	upstream	untested
+nact_patton.cpp	90		case 52:	upstream	untested
+nact_patton.cpp	91		case 53:	upstream	untested
+nact_patton.cpp	94		case 55:	upstream	untested
+nact_patton.cpp	97		case 70:	upstream	untested
+nact_patton.cpp	98		if (param == 1) {	upstream	untested
+nact_patton.cpp	111		case 83:	upstream	untested
+nact_patton.cpp	114		case 84:	upstream	untested
+nact_patton.cpp	117		case 85:	upstream	untested
+nact_patton.cpp	118		case 86:	upstream	untested
+nact_patton.cpp	119		case 87:	upstream	untested
+nact_patton.cpp	120		case 88:	upstream	untested
+nact_patton.cpp	121		case 89:	upstream	untested
+nact_patton.cpp	124		case 111:	upstream	untested
+nact_patton.cpp	129		case 112:	upstream	untested
+nact_patton.cpp	132		case 114:	upstream	untested
+nact_patton.cpp	133		if (param > 0) {	upstream	untested
+nact_patton.cpp	140		case 115:	upstream	untested
+nact_patton.cpp	143		case 116:	upstream	untested
+nact_patton.cpp	146		case 255:	upstream	untested
+nact_patton.cpp	151		case 1:	upstream	untested
+nact_patton.cpp	152		case 2:	upstream	untested
+nact_patton.cpp	153		case 4:	upstream	untested
+nact_patton.cpp	154		case 7:	upstream	untested
+nact_patton.cpp	155		case 8:	upstream	untested
+nact_patton.cpp	156		case 40:	upstream	untested
+nact_patton.cpp	157		case 41:	upstream	untested
+nact_patton.cpp	158		case 42:	upstream	untested
+nact_patton.cpp	159		case 43:	upstream	untested
+nact_patton.cpp	163		default:	upstream	untested
+nact_patton.cpp	175		if (!fio) {	upstream	untested
+nact_patton.cpp	179		if (fio->seek(DIGIT_FONT_OFFSET, SEEK_SET) ||	upstream	untested
+nact_patton.cpp	183		if (fio->seek(ICON_DIGIT_FONT_OFFSET, SEEK_SET) ||	upstream	untested
+nact_patton.cpp	188		if (fio->seek(MOUSE_CURSOR_OFFSET, SEEK_SET) ||	upstream	untested
+nact_patton.cpp	209		while (!terminate && mako->check_pcm())	upstream	untested
+nact_patton.cpp	217		if (slot == 0)	upstream	untested
+nact_patton.cpp	219		if (slot < 1 || slot > static_cast<int>(pcm_page.size())) {	upstream	untested
+nact_patton.cpp	223		if (pcm_page[slot - 1])	upstream	untested
+nact_patton.cpp	230		if (page == 0)	upstream	untested
+nact_patton.cpp	249		if (long_pcm_page) {	upstream	untested
+nact_patton.cpp	304		if (index < 0)	upstream	untested
+nact_patton.cpp	318		if (index < 0)	upstream	untested
+nact_patton.cpp	320		if (map_layer_w[index] != CELL_EMPTY) {	upstream	untested
+nact_patton.cpp	357		if (index >= MAP_CELLS) {	upstream	untested
+nact_patton.cpp	367		if (index < 0)	upstream	untested
+nact_patton.cpp	369		if (map_layer_w[index] != CELL_EMPTY || map_layer_z[index] != CELL_EMPTY)	upstream	untested
+nact_patton.cpp	376		if (value == 254) {	upstream	untested
+nact_patton.cpp	381		if (index < 0)	upstream	untested
+nact_patton.cpp	393		if (data.size() < MAP_CELLS * 2)	upstream	untested
+nact_patton.cpp	395		for (int i = 0; i < MAP_CELLS; i++)	upstream	untested
+nact_patton.cpp	403		if (map_id == 0) {	upstream	untested
+nact_patton.cpp	482		if (direction == 0 || direction == 255) {	upstream	untested
+nact_patton.cpp	488		if ((map_sprite_frame & 1) == 0)	upstream	untested
+nact_patton.cpp	495		if (map_palette_pending && map_palette_page)	upstream	untested
+nact_patton.cpp	501		if (!can_animate_sprite(sprite_step_x, sprite_step_y))	upstream	untested
+nact_patton.cpp	530		for (int row = 0; row < VIEW_ROWS; row++) {	upstream	untested
+nact_patton.cpp	531		for (int col = 0; col < VIEW_COLS; col++) {	upstream	untested
+nact_patton.cpp	544		if (base == CELL_EMPTY) {	upstream	untested
+nact_patton.cpp	550		if (layer_z != CELL_EMPTY)	upstream	untested
+nact_patton.cpp	552		if (layer_w != CELL_EMPTY)	upstream	untested
+nact_patton.cpp	574		for (int frame = 1; frame <= frames && !terminate; frame++) {	upstream	untested
+nact_patton.cpp	576		if (map_sprite_frame != SPRITE_HIDDEN) {	upstream	untested
+nact_patton.cpp	583		if (now < deadline)	upstream	untested
+nact_patton.cpp	589		if (page == 0)	upstream	untested
+nact_patton.cpp	592		if (!cg)	upstream	untested
+nact_patton.cpp	598		if (!map_tile_cg[2]) {	upstream	untested
+nact_patton.cpp	610		if (!cg)	upstream	untested
+nact_patton.cpp	613		if (bank != 2) {	upstream	untested
+nact_patton.cpp	617		if (map_tile_bank_3_slot > 16) {	upstream	untested
+nact_patton.cpp	623		if (map_tile_bank_3_slot == 0) {	upstream	untested
+nact_patton.cpp	640		if (bank >= NR_TILE_BANKS || !map_tile_cg[bank]) {	upstream	untested
+nact_patton.cpp	653		if (frame >= NR_SPRITE_FRAMES || !map_sprite_cg) {	upstream	untested
+nact_patton.cpp	661		if (left >= right || top >= bottom)	upstream	untested
+nact_patton.cpp	671		if (sheet_x + width > cg.width() || sheet_y + height > cg.height()) {	upstream	untested
+nact_patton.cpp	682		if (auto src = sheet_cell(cg, sheet_x, sheet_y, width, height, transparent))	upstream	untested
+nact_patton.cpp	688		if (auto src = sheet_cell(cg, sheet_x, sheet_y, width, height, transparent))	upstream	untested
+nact_patton.cpp	719		if (mode == 0)	upstream	untested
+nact_patton.cpp	721		if (mode < 1 || mode > 3) {	upstream	untested
+nact_patton.cpp	732		if (mode != key_last_mode) {	upstream	untested
+nact_patton.cpp	744		if (menu)	upstream	untested
+nact_patton.cpp	753		if (key_panel_cg)	upstream	untested
+nact_patton.cpp	757		if (!key_panel_cg)	upstream	untested
+nact_patton.cpp	764		while (!terminate) {	upstream	untested
+nact_patton.cpp	765		if (uint8_t hover = hover_direction(true))	upstream	untested
+nact_patton.cpp	769		if (key & 0x0f) {	upstream	untested
+nact_patton.cpp	773		if (key & 0xc0) {	upstream	untested
+nact_patton.cpp	777		if (key & 0x20) {	upstream	untested
+nact_patton.cpp	784		if (key & 0x10) {	upstream	untested
+nact_patton.cpp	788		if ((SDL_GetMouseState(NULL, NULL) & SDL_BUTTON_LMASK) && in_map_view(x, y))	upstream	untested
+nact_patton.cpp	790		if (dir) {	upstream	untested
+nact_patton.cpp	810		if (key_menu_from_click) {	upstream	untested
+nact_patton.cpp	815		while (!terminate) {	upstream	untested
+nact_patton.cpp	816		if (uint8_t hover = hover_direction(false))	upstream	untested
+nact_patton.cpp	819		if (key & 0x20) {	upstream	untested
+nact_patton.cpp	823		if (key & 0x10) {	upstream	untested
+nact_patton.cpp	844		if (abs(dx) < TILE_SIZE / 2 && abs(dy) < TILE_SIZE / 2)	upstream	untested
+nact_patton.cpp	846		if (abs(dx) > abs(dy))	upstream	untested
+nact_patton.cpp	863		if (x == key_hover_x && y == key_hover_y)	upstream	untested
+nact_patton.cpp	867		if (uint8_t dir = key_panel_direction_at(x, y))	upstream	untested
+nact_patton.cpp	869		if (map_view && in_map_view(x, y))	upstream	untested
+nact_patton.cpp	878		if (!dir)	upstream	untested
+nact_patton.cpp	880		if (dir == 1 || dir == 2 || dir == 4 || dir == 8) {	upstream	untested
+nact_patton.cpp	888		switch (other) {	upstream	untested
+nact_patton.cpp	889		case 1: y--; break;	upstream	untested
+nact_patton.cpp	890		case 2: y++; break;	upstream	untested
+nact_patton.cpp	891		case 4: x--; break;	upstream	untested
+nact_patton.cpp	892		case 8: x++; break;	upstream	untested
+nact_patton.cpp	893		default: other = 0; break;	upstream	untested
+nact_patton.cpp	898		if (dir != key_panel_direction) {	upstream	untested
+nact_patton.cpp	910		switch (key_panel_direction) {	upstream	untested
+nact_patton.cpp	911		case 1:	upstream	untested
+nact_patton.cpp	914		case 2:	upstream	untested
+nact_patton.cpp	917		case 4:	upstream	untested
+nact_patton.cpp	920		case 8:	upstream	untested
+nact_patton.cpp	923		default:	upstream	untested
+nact_patton.cpp	944		if (!in_key_panel(x, y))	upstream	untested
+nact_patton.cpp	948		if (u >= v)	upstream	untested
+nact_patton.cpp	964		for (int row = 0; row < DIGIT_HEIGHT; row++) {	upstream	untested
+nact_patton.cpp	966		for (int col = 0; col < DIGIT_WIDTH; col++) {	upstream	untested
+nact_patton.cpp	967		if (bits & (0x80 >> col))	upstream	untested
+nact_patton.cpp	974		if (clear)	upstream	untested
+nact_patton.cpp	984		while (i < 5 && all[i] == 0)	upstream	untested
+nact_patton.cpp	986		if (i == 5)	upstream	untested
+nact_patton.cpp	988		for (; i < 5; i++)	upstream	untested
+nact_patton.cpp	1007		for (size_t i = 0; i < count; i++) {	upstream	untested
+nact_patton.cpp	1020		while (!string.empty())	upstream	untested
+nact_patton.cpp	1028		for (char16_t ch : text) {	upstream	untested
+nact_patton.cpp	1057		if (screen == SCREEN_FRONT)	upstream	untested
+nact_patton.cpp	1062		switch (mode) {	upstream	untested
+nact_patton.cpp	1063		case 3:	upstream	untested
+nact_patton.cpp	1066		case 4:	upstream	untested
+nact_patton.cpp	1069		default:	upstream	untested
+nact_patton.cpp	1089		for (uint16_t* plane : {mouse_cursor.body, mouse_cursor.silhouette}) {	upstream	untested
+nact_patton.cpp	1090		for (int row = 0; row < MOUSE_CURSOR_SIZE; row++, data += 2)	upstream	untested
+nact_patton.cpp	1096		for (int row = 0; row < MOUSE_CURSOR_SIZE; row++) {	upstream	untested
+nact_patton.cpp	1097		for (int col = 0; col < MOUSE_CURSOR_SIZE; col++) {	upstream	untested
+nact_patton.cpp	1099		if (!(mouse_cursor.silhouette[row] & bit))	upstream	untested
+nact_patton.cpp	1125		switch (p1) {	upstream	untested
+nact_patton.cpp	1126		case 1:	upstream	untested
+nact_patton.cpp	1127		if (p3 == 255) {	upstream	untested
+nact_patton.cpp	1133		if (p2 >> 8)	upstream	untested
+nact_patton.cpp	1139		case 2:	upstream	untested
+nact_patton.cpp	1141		for (int i = 0; i < 52; i++) {	upstream	untested
+nact_patton.cpp	1142		if (icon_item_state[i] == 3)	upstream	untested
+nact_patton.cpp	1146		case 3:	upstream	untested
+nact_patton.cpp	1147		if (1 <= p2 && p2 <= static_cast<int>(icon_cg_pages.size()))	upstream	untested
+nact_patton.cpp	1150		default:	upstream	untested
+nact_patton.cpp	1164		if (type == 1) {	upstream	untested
+nact_patton.cpp	1165		for (int i = 0; i < 4; i++)	upstream	untested
+nact_patton.cpp	1167		for (int i = 0; i < 5; i++)	upstream	untested
+nact_patton.cpp	1170		for (int i = 0; i < 6; i++)	upstream	untested
+nact_patton.cpp	1172		for (int i = 0; i < 63; i++)	upstream	untested
+nact_patton.cpp	1175		for (int i = 0; i < 18; i++)	upstream	untested
+nact_patton.cpp	1182		switch (type) {	upstream	untested
+nact_patton.cpp	1183		case 1:	upstream	untested
+nact_patton.cpp	1185		case 3:	upstream	untested
+nact_patton.cpp	1189		case 4:	upstream	untested
+nact_patton.cpp	1193		default:	upstream	untested
+nact_patton.cpp	1201		if (source == 0) {	upstream	untested
+nact_patton.cpp	1202		switch (type) {	upstream	untested
+nact_patton.cpp	1203		case 1: return {0, 304, 624, 95};	upstream	untested
+nact_patton.cpp	1204		case 3: return {0, 0, 216, 96};	upstream	untested
+nact_patton.cpp	1205		default: return {};	upstream	untested
+nact_patton.cpp	1208		if (source == 2 && type == 1)	upstream	untested
+nact_patton.cpp	1210		if (source == 3) {	upstream	untested
+nact_patton.cpp	1211		switch (type) {	upstream	untested
+nact_patton.cpp	1212		case 3: return {368, 8, 264, 288};	upstream	untested
+nact_patton.cpp	1213		case 4: return {376, 8, 248, 288};	upstream	untested
+nact_patton.cpp	1214		default: return {};	upstream	untested
+nact_patton.cpp	1221		if (!page)	upstream	untested
+nact_patton.cpp	1227		if (!cg || region.w <= 0 || region.h <= 0)	upstream	untested
+nact_patton.cpp	1233		if (x1 >= x2 || y1 >= y2)	upstream	untested
+nact_patton.cpp	1249		for (int i = 0; i < static_cast<int>(cells.size()); i++) {	upstream	untested
+nact_patton.cpp	1251		if (r.x <= x && x < r.x + r.w && r.y <= y && y < r.y + r.h)	upstream	untested
+nact_patton.cpp	1259		if (type == 1) {	upstream	untested
+nact_patton.cpp	1260		if (direction == 0 || direction == 2)	upstream	untested
+nact_patton.cpp	1264		if (type == 3) {	upstream	untested
+nact_patton.cpp	1265		if (cell <= 6) {	upstream	untested
+nact_patton.cpp	1267		switch (direction) {	upstream	untested
+nact_patton.cpp	1268		case 0: return cell > 1 ? cell - 1 : 0;	upstream	untested
+nact_patton.cpp	1269		case 1: return cell < 6 ? cell + 1 : 0;	upstream	untested
+nact_patton.cpp	1270		case 2: return left[cell - 1];	upstream	untested
+nact_patton.cpp	1271		default: return 0;	upstream	untested
+nact_patton.cpp	1278		switch (direction) {	upstream	untested
+nact_patton.cpp	1279		case 0: return row > 0 ? cell - 7 : 0;	upstream	untested
+nact_patton.cpp	1280		case 1: return row < 8 ? cell + 7 : 0;	upstream	untested
+nact_patton.cpp	1281		case 2: return col > 0 ? cell - 1 : 0;	upstream	untested
+nact_patton.cpp	1282		default: return col < 6 ? cell + 1 : right[row];	upstream	untested
+nact_patton.cpp	1285		if (type == 4) {	upstream	untested
+nact_patton.cpp	1288		switch (direction) {	upstream	untested
+nact_patton.cpp	1289		case 0: return row > 0 ? cell - 2 : 0;	upstream	untested
+nact_patton.cpp	1290		case 1: return row < 8 ? cell + 2 : 0;	upstream	untested
+nact_patton.cpp	1291		case 2: return col ? cell - 1 : 0;	upstream	untested
+nact_patton.cpp	1292		default: return col ? 0 : cell + 1;	upstream	untested
+nact_patton.cpp	1299		if (!from)	upstream	untested
+nact_patton.cpp	1316		for (char ch : number) {	upstream	untested
+nact_patton.cpp	1318		for (int row = 0; row < ICON_DIGIT_SIZE; row++) {	upstream	untested
+nact_patton.cpp	1319		for (int col = 0; col < ICON_DIGIT_SIZE; col++) {	upstream	untested
+nact_patton.cpp	1320		if (glyph[row] & (0x80 >> col))	upstream	untested
+nact_patton.cpp	1341		for (int n = 0; n < 3; n++)	upstream	untested
+nact_patton.cpp	1343		for (int n = 0; n < 3; n++)	upstream	untested
+nact_patton.cpp	1349		if (cells.empty()) {	upstream	untested
+nact_patton.cpp	1359		if (icon_cg_pages[0]) {	upstream	untested
+nact_patton.cpp	1367		for (const IconCell& cell : cells) {	upstream	untested
+nact_patton.cpp	1371		if (!state && type != 1) {	upstream	untested
+nact_patton.cpp	1377		if (quantity_state >= 11 || ((state & 0x80) && quantity_state >= 10))	upstream	untested
+nact_patton.cpp	1385		if (type == 1)	upstream	untested
+nact_patton.cpp	1389		if (cursor_cell < 1 || cursor_cell > static_cast<int>(cells.size()))	upstream	untested
+nact_patton.cpp	1409		if (!cursor_drawn)	upstream	untested
+nact_patton.cpp	1421		while (!terminate) {	upstream	untested
+nact_patton.cpp	1424		if (cursor_drawn && (mx != seen_x || my != seen_y) &&	upstream	untested
+nact_patton.cpp	1427		if (mx != seen_x || my != seen_y) {	upstream	untested
+nact_patton.cpp	1429		if (hovered)	upstream	untested
+nact_patton.cpp	1436		if (!key) {	upstream	untested
+nact_patton.cpp	1440		if (key & 0x0f) {	upstream	untested
+nact_patton.cpp	1442		if (key & 1) cursor_cell = move_icon_cursor(type, cursor_cell, 0);	upstream	untested
+nact_patton.cpp	1443		if (key & 2) cursor_cell = move_icon_cursor(type, cursor_cell, 1);	upstream	untested
+nact_patton.cpp	1444		if (key & 4) cursor_cell = move_icon_cursor(type, cursor_cell, 2);	upstream	untested
+nact_patton.cpp	1445		if (key & 8) cursor_cell = move_icon_cursor(type, cursor_cell, 3);	upstream	untested
+nact_patton.cpp	1453		if (key & 0x20) {	upstream	untested
+nact_patton.cpp	1459		if ((key & 0x10) && selected_cell) {	upstream	untested
+nact_patton.cpp	1522		if (mode == 1000) {	upstream	untested
+nact_patton.cpp	1534		if (mode == 1000) {	upstream	untested
+nact_patton.cpp	1536		if (save_checkpoint())	upstream	untested
+nact_patton.cpp	1549		for (int i = 0; i < NR_SAVED_VARS; i++)	upstream	untested
+nact_patton.cpp	1553		for (int i = 0; i < MAX_STRVAR; i++) {	upstream	untested
+nact_patton.cpp	1565		if (!fio) {	upstream	untested
+nact_patton.cpp	1569		if (!fio->write(block.data(), block.size()))	upstream	untested
+nact_patton.cpp	1573		for (int i = 0; i < MAP_CELLS; i++)	upstream	untested
+nact_patton.cpp	1577		if (!fio->write(map.data(), map.size()))	upstream	untested
+nact_patton.cpp	1587		if (!fio)	upstream	untested
+nact_patton.cpp	1590		if (!fio->read(data.data(), data.size())) {	upstream	untested
+nact_patton.cpp	1596		for (int i = 0; i < NR_SAVED_VARS; i++)	upstream	untested
+nact_patton.cpp	1600		for (int i = 0; i < MAX_STRVAR; i++) {	upstream	untested
+nact_patton.cpp	1610		for (int i = 0; i < MAP_CELLS; i++)	upstream	untested
+nact_patton.cpp	1627		while (!terminate && mako->check_pcm())	upstream	untested
+nact_patton.cpp	1659		if (!map_tile_cg[2])	upstream	untested
+nact_patton.cpp	1662		for (int tile = 0; tile < TILES_PER_BANK; tile++) {	upstream	untested
+nact_patton.cpp	1665		for (int y = 0; y < TILE_SIZE; y++) {	upstream	untested
+nact_patton.cpp	1667		for (int xb = 0; xb < TILE_SIZE / 8; xb++) {	upstream	untested
+nact_patton.cpp	1668		for (int plane = 0; plane < 4; plane++) {	upstream	untested
+nact_patton.cpp	1670		for (int bit = 0; bit < 8; bit++)	upstream	untested
+nact_patton.cpp	1682		for (int tile = 0; tile < TILES_PER_BANK; tile++) {	upstream	untested
+nact_patton.cpp	1685		for (int y = 0; y < TILE_SIZE; y++) {	upstream	untested
+nact_patton.cpp	1687		for (int xb = 0; xb < TILE_SIZE / 8; xb++) {	upstream	untested
+nact_patton.cpp	1688		for (int bit = 0; bit < 8; bit++) {	upstream	untested
+nact_patton.cpp	1690		for (int plane = 0; plane < 4; plane++)	upstream	untested
+nact_patton.cpp	1702		for (const auto& frame : sco.get_call_stack()) {	upstream	untested
+nact_patton.cpp	1703		if (frame.is_page_call) {	upstream	untested
+nact_patton.cpp	1704		if (pages >= NR_PAGE_FRAMES)	upstream	untested
+nact_patton.cpp	1710		if (labels >= NR_LABEL_FRAMES)	upstream	untested
+nact_patton.cpp	1724		for (int i = 0; i < pages; i++) {	upstream	untested
+nact_patton.cpp	1730		for (int i = 0; i < labels; i++) {	upstream	untested
+nact_sys1.cpp	46		while (!terminate && SDL_GetTicks() < dwTime) {	upstream	untested
+nact_sys1.cpp	53		while (!terminate) {	upstream	untested
+nact_sys1.cpp	54		if (get_key()) {	upstream	untested
+nact_sys1.cpp	55		while (!terminate) {	upstream	untested
+nact_sys1.cpp	56		if (!get_key()) {	upstream	untested
+nact_sys1.cpp	59		if (dwTime <= SDL_GetTicks()) {	upstream	untested
+nact_sys1.cpp	66		if (dwTime <= SDL_GetTicks()) {	upstream	untested
+nact_sys1.cpp	86	void NACT_Sys1::cmd_branch	if(!condition) {	upstream	untested
+nact_sys1.cpp	88	void NACT_Sys1::cmd_branch	for(;;) {	upstream	untested
+nact_sys1.cpp	91	void NACT_Sys1::cmd_branch	if(cmd == '!') {	upstream	untested
+nact_sys1.cpp	93	void NACT_Sys1::cmd_branch	if(!(0x80 <= index && index <= 0xbf)) {	upstream	untested
+nact_sys1.cpp	101	void NACT_Sys1::cmd_branch	if(nest) {	upstream	untested
+nact_sys1.cpp	115	void NACT_Sys1::cmd_branch	if(!set_menu) {	upstream	untested
+nact_sys1.cpp	182	void NACT_Sys1::cmd_open_verb	if (game_id.is(GameId::GAKUEN_SENKI))	upstream	untested
+nact_sys1.cpp	186	void NACT_Sys1::cmd_open_verb	for (const MenuItem& item : menu_items) {	upstream	untested
+nact_sys1.cpp	197	void NACT_Sys1::cmd_open_verb	if(cnt <= menu_max) {	upstream	untested
+nact_sys1.cpp	199	void NACT_Sys1::cmd_open_verb	for(int i = 0; i < MAX_VERB; i++) {	upstream	untested
+nact_sys1.cpp	200	void NACT_Sys1::cmd_open_verb	if(chk[i]) {	upstream	untested
+nact_sys1.cpp	207	void NACT_Sys1::cmd_open_verb	for(int i = page; i < MAX_VERB; i++) {	upstream	untested
+nact_sys1.cpp	208	void NACT_Sys1::cmd_open_verb	if(chk[i]) {	upstream	untested
+nact_sys1.cpp	213	void NACT_Sys1::cmd_open_verb	if(index == menu_max - 1) {	upstream	untested
+nact_sys1.cpp	217	void NACT_Sys1::cmd_open_verb	if(index == 0) {	upstream	untested
+nact_sys1.cpp	228	void NACT_Sys1::cmd_open_verb	if (terminate)	upstream	untested
+nact_sys1.cpp	231	void NACT_Sys1::cmd_open_verb	if(selection == -1) {	upstream	untested
+nact_sys1.cpp	252	void NACT_Sys1::cmd_open_obj	for (const MenuItem& item : menu_items) {	upstream	untested
+nact_sys1.cpp	253	void NACT_Sys1::cmd_open_obj	if (item.verb == verb) {	upstream	untested
+nact_sys1.cpp	260	void NACT_Sys1::cmd_open_obj	if(chk[0] && cnt == 1) {	upstream	untested
+nact_sys1.cpp	274	void NACT_Sys1::cmd_open_obj	if(cnt <= menu_max - 1) {	upstream	untested
+nact_sys1.cpp	276	void NACT_Sys1::cmd_open_obj	for(int i = 0; i < MAX_OBJ; i++) {	upstream	untested
+nact_sys1.cpp	277	void NACT_Sys1::cmd_open_obj	if(chk[i]) {	upstream	untested
+nact_sys1.cpp	287	void NACT_Sys1::cmd_open_obj	for(int i = page; i < MAX_OBJ; i++) {	upstream	untested
+nact_sys1.cpp	288	void NACT_Sys1::cmd_open_obj	if(chk[i]) {	upstream	untested
+nact_sys1.cpp	293	void NACT_Sys1::cmd_open_obj	if(index == menu_max - 2) {	upstream	untested
+nact_sys1.cpp	297	void NACT_Sys1::cmd_open_obj	if(index == 0) {	upstream	untested
+nact_sys1.cpp	312	void NACT_Sys1::cmd_open_obj	if (terminate)	upstream	untested
+nact_sys1.cpp	315	void NACT_Sys1::cmd_open_obj	if(selection == -1) {	upstream	untested
+nact_sys1.cpp	339	void NACT_Sys1::cmd_l	if (1 <= index && index <= 26) {	upstream	untested
+nact_sys1.cpp	370	void NACT_Sys1::cmd_q	if (1 <= index && index <= 26) {	upstream	untested
+nact_sys1.cpp	397	void NACT_Sys1::exec_y	switch(cmd) {	upstream	untested
+nact_sys1.cpp	398	void NACT_Sys1::exec_y	case 0:	upstream	untested
+nact_sys1.cpp	401	void NACT_Sys1::exec_y	case 1:	upstream	untested
+nact_sys1.cpp	415	void NACT_Sys1::exec_y	for(;;) {	upstream	untested
+nact_sys1.cpp	416	void NACT_Sys1::exec_y	if(buf[p] != '0') {	upstream	untested
+nact_sys1.cpp	424	void NACT_Sys1::exec_y	case 2:	upstream	untested
+nact_sys1.cpp	425	void NACT_Sys1::exec_y	for (int i = 0; i <= 16; i++) {	upstream	untested
+nact_sys1.cpp	429	void NACT_Sys1::exec_y	case 3:	upstream	untested
+nact_sys1.cpp	432	void NACT_Sys1::exec_y	case 4:	upstream	untested
+nact_sys1.cpp	435	void NACT_Sys1::exec_y	case 240:	upstream	untested
+nact_sys1.cpp	438	void NACT_Sys1::exec_y	case 253:	upstream	untested
+nact_sys1.cpp	441	void NACT_Sys1::exec_y	case 254:	upstream	untested
+nact_sys1.cpp	444	void NACT_Sys1::exec_y	case 255:	upstream	untested
+nact_sys1.cpp	447	void NACT_Sys1::exec_y	default:	upstream	untested
+nact_sys1.cpp	470	uint16 NACT_Sys1::cali	while(p > 0) {	upstream	untested
+nact_sys1.cpp	474	uint16 NACT_Sys1::cali	if(0x80 <= dat && dat <= 0xbf) {	upstream	untested
+nact_sys1.cpp	484	uint16 NACT_Sys1::cali	if (cali[p - 2] > 65535) {	upstream	untested
+nact_sys1.cpp	490	uint16 NACT_Sys1::cali	if (cali[p - 2] > 65535) {	upstream	untested
+nact_sys1.cpp	495	uint16 NACT_Sys1::cali	if(cali[p - 2] > cali[p - 1]) {	upstream	untested
+nact_sys1.cpp	514	uint16 NACT_Sys1::cali	if(p == 2) {	upstream	untested
+nact_sys1.cpp	520	uint16 NACT_Sys1::cali	if (!ok) {	upstream	untested
+nact_sys1.cpp	565	uint16 NACT_Sys1::cali	if (enable_graphics)	upstream	untested
+nact_sys1.cpp	574	uint16 NACT_Sys1::cali	switch (cmd) {	upstream	untested
+nact_sys1.cpp	575	uint16 NACT_Sys1::cali	case 1:	upstream	untested
+nact_sys1.cpp	578	uint16 NACT_Sys1::cali	case 2:	upstream	untested
+nact_sys1.cpp	580	uint16 NACT_Sys1::cali	for (int i = 0; i <= param; i++) {	upstream	untested
+nact_sys1.cpp	584	uint16 NACT_Sys1::cali	case 3:	upstream	untested
+nact_sys1.cpp	591	uint16 NACT_Sys1::cali	case 4:	upstream	untested
+nact_sys1.cpp	592	uint16 NACT_Sys1::cali	if (param == 0) {	upstream	untested
+nact_sys1.cpp	598	uint16 NACT_Sys1::cali	case 5:	upstream	untested
+nact_sys1.cpp	601	uint16 NACT_Sys1::cali	case 6:	upstream	untested
+nact_sys1.cpp	604	uint16 NACT_Sys1::cali	case 7:	upstream	untested
+nact_sys1.cpp	607	uint16 NACT_Sys1::cali	default:	upstream	untested
+nact_sys1.cpp	618	uint16 NACT_Sys1::cali	if (param != 30 && (param < 34 || param > 46)) {	upstream	untested
+nact_sys1.cpp	619	uint16 NACT_Sys1::cali	if (enable_graphics) {	upstream	untested
+nact_sys1.cpp	629	uint16 NACT_Sys1::cali	else if (param == 46) {	upstream	untested
+nact_sys1.cpp	636	uint16 NACT_Sys1::cali	else if (param == 30) {	upstream	untested
+nact_sys1.cpp	647	uint16 NACT_Sys1::cali	else if (param >= 34 && param <= 39) {	upstream	untested
+nact_sys1.cpp	696	uint16 NACT_Sys1::cali	if (page == 94)	upstream	untested
+nact_sys1.cpp	698	uint16 NACT_Sys1::cali	if (page == 81 || page == 82)	upstream	untested
+nact_sys1.cpp	708	uint16 NACT_Sys1::cali	if (page == 5)	upstream	untested
+nact_sys1.cpp	717	uint16 NACT_Sys1::cali	switch (cmd) {	upstream	untested
+nact_sys1.cpp	718	uint16 NACT_Sys1::cali	case 0:	upstream	untested
+nact_sys1.cpp	721	uint16 NACT_Sys1::cali	case 1:	upstream	untested
+nact_sys1.cpp	722	uint16 NACT_Sys1::cali	if (show_push) {	upstream	untested
+nact_sys1.cpp	725	uint16 NACT_Sys1::cali	for (;;) {	upstream	untested
+nact_sys1.cpp	726	uint16 NACT_Sys1::cali	if (terminate) {	upstream	untested
+nact_sys1.cpp	729	uint16 NACT_Sys1::cali	if (get_key()) {	upstream	untested
+nact_sys1.cpp	738	uint16 NACT_Sys1::cali	case 2:	upstream	untested
+nact_sys1.cpp	739	uint16 NACT_Sys1::cali	if (param == 0) {	upstream	untested
+nact_sys1.cpp	745	uint16 NACT_Sys1::cali	case 3:	upstream	untested
+nact_sys1.cpp	748	uint16 NACT_Sys1::cali	case 255:	upstream	untested
+nact_sys1.cpp	751	uint16 NACT_Sys1::cali	default:	upstream	untested
+nact_sys1.cpp	762	uint16 NACT_Sys1::cali	if (cmd == 1 && 1 <= param && param <= 4) {	upstream	untested
+nact_sys1.cpp	771	uint16 NACT_Sys1::cali	if (map_page) {	upstream	untested
+nact_sys1.cpp	773	uint16 NACT_Sys1::cali	if (paint_x) {	upstream	untested
+nact_sys1.cpp	792	uint16 NACT_Sys1::cali	if (param == 0) {	upstream	untested
+nact_sys1.cpp	804	uint16 NACT_Sys1::cali	if (paint_x) {	upstream	untested
+nact_sys1.cpp	840	uint16 NACT_Sys1::cali	switch (cmd) {	upstream	untested
+nact_sys1.cpp	841	uint16 NACT_Sys1::cali	case 2:	upstream	untested
+nact_sys1.cpp	842	uint16 NACT_Sys1::cali	for (int i = 39; i <= 48; i++) {	upstream	untested
+nact_sys1.cpp	845	uint16 NACT_Sys1::cali	default:	upstream	untested
+nact_sys1.cpp	868	uint16 NACT_Sys1::cali	switch (cmd) {	upstream	untested
+nact_sys1.cpp	869	uint16 NACT_Sys1::cali	case 130:	upstream	untested
+nact_sys1.cpp	889	uint16 NACT_Sys1::cali	for (int i = 12; i <= 57; i++) {	upstream	untested
+nact_sys1.cpp	895	uint16 NACT_Sys1::cali	default:	upstream	untested
+nact_sys1.cpp	907	uint16 NACT_Sys1::cali	switch (cmd) {	upstream	untested
+nact_sys1.cpp	908	uint16 NACT_Sys1::cali	case 10:	upstream	untested
+nact_sys1.cpp	911	uint16 NACT_Sys1::cali	case 20:	upstream	untested
+nact_sys1.cpp	912	uint16 NACT_Sys1::cali	if (param == 20) {	upstream	untested
+nact_sys1.cpp	918	uint16 NACT_Sys1::cali	default:	upstream	untested
+nact_sys1.cpp	946	uint16 NACT_Sys1::cali	switch (cmd) {	upstream	untested
+nact_sys1.cpp	947	uint16 NACT_Sys1::cali	case 2:	upstream	untested
+nact_sys1.cpp	948	uint16 NACT_Sys1::cali	for(int i = 0; i <= 20; i++) {	upstream	untested
+nact_sys1.cpp	952	uint16 NACT_Sys1::cali	case 7:	upstream	untested
+nact_sys1.cpp	953	uint16 NACT_Sys1::cali	if (param == 1) {	upstream	untested
+nact_sys1.cpp	957	uint16 NACT_Sys1::cali	case 255:	upstream	untested
+nact_sys1.cpp	960	uint16 NACT_Sys1::cali	default:	upstream	untested
+nact_sys1.cpp	985	uint16 NACT_Sys1::cali	switch (cmd) {	upstream	untested
+nact_sys1.cpp	986	uint16 NACT_Sys1::cali	case 7:	upstream	untested
+nact_sys1.cpp	987	uint16 NACT_Sys1::cali	if (param == 0) {	upstream	untested
+nact_sys1.cpp	990	uint16 NACT_Sys1::cali	else if (param == 6) {	upstream	untested
+nact_sys1.cpp	993	uint16 NACT_Sys1::cali	else if (param == 7) {	upstream	untested
+nact_sys1.cpp	997	uint16 NACT_Sys1::cali	case 12:	upstream	untested
+nact_sys1.cpp	1002	uint16 NACT_Sys1::cali	case 13:	upstream	untested
+nact_sys1.cpp	1007	uint16 NACT_Sys1::cali	case 20:	upstream	untested
+nact_sys1.cpp	1010	uint16 NACT_Sys1::cali	default:	upstream	untested
+nact_sys1.cpp	1022	uint16 NACT_Sys1::cali	if (last_paint_x != -1)	upstream	untested
+nact_sys1.cpp	1038	NACT* NACT::create_system1	if (game_id.is_system1_dps())	upstream	untested
+nact_sys1.cpp	1040	NACT* NACT::create_system1	switch (game_id.game) {	upstream	untested
+nact_sys1.cpp	1041	NACT* NACT::create_system1	case GameId::LITTLE_VAMPIRE:	upstream	untested
+nact_sys1.cpp	1043	NACT* NACT::create_system1	case GameId::GAKUEN_SENKI:	upstream	untested
+nact_sys1.cpp	1045	NACT* NACT::create_system1	case GameId::INTRUDER:	upstream	untested
+nact_sys1.cpp	1047	NACT* NACT::create_system1	case GameId::CRESCENT:	upstream	untested
+nact_sys1.cpp	1049	NACT* NACT::create_system1	case GameId::TENGU:	upstream	untested
+nact_sys1.cpp	1051	NACT* NACT::create_system1	case GameId::RANCE2:	upstream	untested
+nact_sys1.cpp	1052	NACT* NACT::create_system1	case GameId::RANCE2_HINT:	upstream	untested
+nact_sys1.cpp	1054	NACT* NACT::create_system1	default:	upstream	untested
+nact_sys2.cpp	51		while (!terminate && SDL_GetTicks() < dwTime) {	upstream	untested
+nact_sys2.cpp	58		while (!terminate) {	upstream	untested
+nact_sys2.cpp	59		if (get_key()) {	upstream	untested
+nact_sys2.cpp	60		while (!terminate) {	upstream	untested
+nact_sys2.cpp	61		if (!get_key()) {	upstream	untested
+nact_sys2.cpp	64		if (dwTime <= SDL_GetTicks()) {	upstream	untested
+nact_sys2.cpp	71		if (dwTime <= SDL_GetTicks()) {	upstream	untested
+nact_sys2.cpp	88	NACT_Sys2::NACT_Sys2	if (game_id.is(GameId::SDPS_TONO) || game_id.is(GameId::SDPS_KAIZOKU)) {	upstream	untested
+nact_sys2.cpp	110	void NACT_Sys2::cmd_branch	if(!condition) {	upstream	untested
+nact_sys2.cpp	112	void NACT_Sys2::cmd_branch	for(;;) {	upstream	untested
+nact_sys2.cpp	115	void NACT_Sys2::cmd_branch	if(cmd == '!') {	upstream	untested
+nact_sys2.cpp	117	void NACT_Sys2::cmd_branch	if(!(0x80 <= index && index <= 0xbf)) {	upstream	untested
+nact_sys2.cpp	125	void NACT_Sys2::cmd_branch	if(nest) {	upstream	untested
+nact_sys2.cpp	139	void NACT_Sys2::cmd_branch	if(!set_menu) {	upstream	untested
+nact_sys2.cpp	189	void NACT_Sys2::cmd_branch	if (game_id.is(GameId::RANCE3))	upstream	untested
+nact_sys2.cpp	202	void NACT_Sys2::cmd_branch	"if (val == '\'' || val == '""') {"	upstream	untested
+nact_sys2.cpp	205	void NACT_Sys2::cmd_branch	while (val != ':')	upstream	untested
+nact_sys2.cpp	232	void NACT_Sys2::cmd_branch	for (int i = 0; i < 29; i++)	upstream	untested
+nact_sys2.cpp	270	void NACT_Sys2::cmd_open_verb	for (const MenuItem& item : menu_items) {	upstream	untested
+nact_sys2.cpp	279	void NACT_Sys2::cmd_open_verb	for(int i = 0; i < MAX_VERB; i++) {	upstream	untested
+nact_sys2.cpp	280	void NACT_Sys2::cmd_open_verb	if(chk[i]) {	upstream	untested
+nact_sys2.cpp	287	void NACT_Sys2::cmd_open_verb	if (terminate)	upstream	untested
+nact_sys2.cpp	290	void NACT_Sys2::cmd_open_verb	if(selection == -1) {	upstream	untested
+nact_sys2.cpp	307	void NACT_Sys2::cmd_open_obj	for (const MenuItem& item : menu_items) {	upstream	untested
+nact_sys2.cpp	308	void NACT_Sys2::cmd_open_obj	if (item.verb == verb) {	upstream	untested
+nact_sys2.cpp	314	void NACT_Sys2::cmd_open_obj	if(chk[0]) {	upstream	untested
+nact_sys2.cpp	327	void NACT_Sys2::cmd_open_obj	for(int i = 0; i < MAX_OBJ; i++) {	upstream	untested
+nact_sys2.cpp	328	void NACT_Sys2::cmd_open_obj	if(chk[i]) {	upstream	untested
+nact_sys2.cpp	338	void NACT_Sys2::cmd_open_obj	if (terminate)	upstream	untested
+nact_sys2.cpp	341	void NACT_Sys2::cmd_open_obj	if(selection == -1) {	upstream	untested
+nact_sys2.cpp	360	void NACT_Sys2::cmd_b	switch (cmd) {	upstream	untested
+nact_sys2.cpp	361	void NACT_Sys2::cmd_b	case 1:	upstream	untested
+nact_sys2.cpp	362	void NACT_Sys2::cmd_b	if (game_id.is(GameId::AYUMI_FD) || game_id.is(GameId::AYUMI_HINT) || game_id.is(GameId::DRSTOP)) {	upstream	untested
+nact_sys2.cpp	367	void NACT_Sys2::cmd_b	case 2:	upstream	untested
+nact_sys2.cpp	368	void NACT_Sys2::cmd_b	if (game_id.is(GameId::AYUMI_FD) || game_id.is(GameId::AYUMI_HINT) || game_id.is(GameId::DRSTOP)) {	upstream	untested
+nact_sys2.cpp	377	void NACT_Sys2::cmd_b	case 3:	upstream	untested
+nact_sys2.cpp	380	void NACT_Sys2::cmd_b	case 4:	upstream	untested
+nact_sys2.cpp	381	void NACT_Sys2::cmd_b	if (game_id.is(GameId::AYUMI_FD) || game_id.is(GameId::AYUMI_HINT)) {	upstream	untested
+nact_sys2.cpp	388	void NACT_Sys2::cmd_b	if(p5 == 0) {	upstream	untested
+nact_sys2.cpp	401	void NACT_Sys2::cmd_b	default:	upstream	untested
+nact_sys2.cpp	436	void NACT_Sys2::cmd_g	if (game_id.is(GameId::SDPS_TONO) || game_id.is(GameId::SDPS_KAIZOKU)) {	upstream	untested
+nact_sys2.cpp	437	void NACT_Sys2::cmd_g	if(20 <= page && page <= 100) {	upstream	untested
+nact_sys2.cpp	443	void NACT_Sys2::cmd_g	if (game_id.is(GameId::DALK_HINT)) {	upstream	untested
+nact_sys2.cpp	444	void NACT_Sys2::cmd_g	if(page == 3) {	upstream	untested
+nact_sys2.cpp	448	void NACT_Sys2::cmd_g	if(page == 25) {	upstream	untested
+nact_sys2.cpp	466	void NACT_Sys2::cmd_h	for(int i = 3, ref = 10000; i < 8; i++) {	upstream	untested
+nact_sys2.cpp	471	void NACT_Sys2::cmd_h	for(int i = 0; i < 7; i++) {	upstream	untested
+nact_sys2.cpp	472	void NACT_Sys2::cmd_h	if(tmp[i] != '0')	upstream	untested
+nact_sys2.cpp	480	void NACT_Sys2::cmd_h	if(length == 0) {	upstream	untested
+nact_sys2.cpp	481	void NACT_Sys2::cmd_h	for(int i = 0; i < 8; i++) {	upstream	untested
+nact_sys2.cpp	482	void NACT_Sys2::cmd_h	if(tmp[i] != ' ') {	upstream	untested
+nact_sys2.cpp	487	void NACT_Sys2::cmd_h	for(int i = 8 - length; i < 8; i++) {	upstream	untested
+nact_sys2.cpp	524	void NACT_Sys2::cmd_l	if (1 <= index && index <= 26) {	upstream	untested
+nact_sys2.cpp	526	void NACT_Sys2::cmd_l	if (load(index))	upstream	untested
+nact_sys2.cpp	536	void NACT_Sys2::cmd_m	"if (d == '\'' || d == '""') {"	upstream	untested
+nact_sys2.cpp	541	void NACT_Sys2::cmd_m	while(d != ':') {	upstream	untested
+nact_sys2.cpp	549	void NACT_Sys2::cmd_m	if(1 <= tvar_index && tvar_index <= 10) {	upstream	untested
+nact_sys2.cpp	582	void NACT_Sys2::cmd_p	if (!game_id.is(GameId::YAKATA2) && !game_id.is(GameId::DALK_HINT) && !game_id.is(GameId::RANCE3_HINT)) {	upstream	untested
+nact_sys2.cpp	605	void NACT_Sys2::cmd_q	if (1 <= index && index <= 26) {	upstream	untested
+nact_sys2.cpp	687	void NACT_Sys2::cmd_y	switch(cmd) {	upstream	untested
+nact_sys2.cpp	688	void NACT_Sys2::cmd_y	case 1:	upstream	untested
+nact_sys2.cpp	691	void NACT_Sys2::cmd_y	case 2:	upstream	untested
+nact_sys2.cpp	692	void NACT_Sys2::cmd_y	if(param == 0) {	upstream	untested
+nact_sys2.cpp	693	void NACT_Sys2::cmd_y	for(int i = 1; i <= 20; i++) {	upstream	untested
+nact_sys2.cpp	697	void NACT_Sys2::cmd_y	for(int i = 21; i <= 40; i++) {	upstream	untested
+nact_sys2.cpp	701	void NACT_Sys2::cmd_y	for(int i = 41; i <= 56; i++) {	upstream	untested
+nact_sys2.cpp	706	void NACT_Sys2::cmd_y	case 3:	upstream	untested
+nact_sys2.cpp	709	void NACT_Sys2::cmd_y	for(;;) {	upstream	untested
+nact_sys2.cpp	710	void NACT_Sys2::cmd_y	if(terminate) {	upstream	untested
+nact_sys2.cpp	717	void NACT_Sys2::cmd_y	if(dwTime <= SDL_GetTicks()) {	upstream	untested
+nact_sys2.cpp	724	void NACT_Sys2::cmd_y	case 4:	upstream	untested
+nact_sys2.cpp	727	void NACT_Sys2::cmd_y	case 7:	upstream	untested
+nact_sys2.cpp	728	void NACT_Sys2::cmd_y	if (!game_id.is(GameId::SDPS_MARIA)) {	upstream	untested
+nact_sys2.cpp	732	void NACT_Sys2::cmd_y	case 8:	upstream	untested
+nact_sys2.cpp	735	void NACT_Sys2::cmd_y	case 10:	upstream	untested
+nact_sys2.cpp	738	void NACT_Sys2::cmd_y	case 14:	upstream	untested
+nact_sys2.cpp	741	void NACT_Sys2::cmd_y	case 25:	upstream	untested
+nact_sys2.cpp	744	void NACT_Sys2::cmd_y	case 26:	upstream	untested
+nact_sys2.cpp	747	void NACT_Sys2::cmd_y	case 27:	upstream	untested
+nact_sys2.cpp	756	void NACT_Sys2::cmd_y	case 40:	upstream	untested
+nact_sys2.cpp	757	void NACT_Sys2::cmd_y	case 42:	upstream	untested
+nact_sys2.cpp	760	void NACT_Sys2::cmd_y	case 41:	upstream	untested
+nact_sys2.cpp	761	void NACT_Sys2::cmd_y	case 43:	upstream	untested
+nact_sys2.cpp	764	void NACT_Sys2::cmd_y	case 221:	upstream	untested
+nact_sys2.cpp	765	void NACT_Sys2::cmd_y	case 222:	upstream	untested
+nact_sys2.cpp	766	void NACT_Sys2::cmd_y	case 223:	upstream	untested
+nact_sys2.cpp	767	void NACT_Sys2::cmd_y	case 224:	upstream	untested
+nact_sys2.cpp	768	void NACT_Sys2::cmd_y	case 225:	upstream	untested
+nact_sys2.cpp	769	void NACT_Sys2::cmd_y	case 226:	upstream	untested
+nact_sys2.cpp	770	void NACT_Sys2::cmd_y	case 227:	upstream	untested
+nact_sys2.cpp	771	void NACT_Sys2::cmd_y	case 228:	upstream	untested
+nact_sys2.cpp	772	void NACT_Sys2::cmd_y	case 229:	upstream	untested
+nact_sys2.cpp	773	void NACT_Sys2::cmd_y	if(1 <= param && param <= 10) {	upstream	untested
+nact_sys2.cpp	776	void NACT_Sys2::cmd_y	if (padlen > 0) {	upstream	untested
+nact_sys2.cpp	783	void NACT_Sys2::cmd_y	case 240:	upstream	untested
+nact_sys2.cpp	786	void NACT_Sys2::cmd_y	case 252:	upstream	untested
+nact_sys2.cpp	789	void NACT_Sys2::cmd_y	case 253:	upstream	untested
+nact_sys2.cpp	791	void NACT_Sys2::cmd_y	for(;;) {	upstream	untested
+nact_sys2.cpp	792	void NACT_Sys2::cmd_y	if(terminate) {	upstream	untested
+nact_sys2.cpp	795	void NACT_Sys2::cmd_y	if(get_key()) {	upstream	untested
+nact_sys2.cpp	803	void NACT_Sys2::cmd_y	case 254:	upstream	untested
+nact_sys2.cpp	806	void NACT_Sys2::cmd_y	case 255:	upstream	untested
+nact_sys2.cpp	809	void NACT_Sys2::cmd_y	default:	upstream	untested
+nact_sys2.cpp	853	uint16 NACT_Sys2::cali	while(p > 0) {	upstream	untested
+nact_sys2.cpp	856	uint16 NACT_Sys2::cali	if(0x80 <= dat && dat <= 0xbf) {	upstream	untested
+nact_sys2.cpp	866	uint16 NACT_Sys2::cali	if (cali[p - 2] > 65535) {	upstream	untested
+nact_sys2.cpp	871	uint16 NACT_Sys2::cali	if(cali[p - 1]) {	upstream	untested
+nact_sys2.cpp	879	uint16 NACT_Sys2::cali	if (cali[p - 2] > 65535) {	upstream	untested
+nact_sys2.cpp	884	uint16 NACT_Sys2::cali	if(cali[p - 2] > cali[p - 1]) {	upstream	untested
+nact_sys2.cpp	903	uint16 NACT_Sys2::cali	if(p == 2) {	upstream	untested
+nact_sys2.cpp	909	uint16 NACT_Sys2::cali	if (!ok) {	upstream	untested
+nact_sys2.cpp	974	uint16 NACT_Sys2::cali	if (!condition) {	upstream	untested
+nact_sys2.cpp	976	uint16 NACT_Sys2::cali	for (;;) {	upstream	untested
+nact_sys2.cpp	979	uint16 NACT_Sys2::cali	if (cmd == '!') {	upstream	untested
+nact_sys2.cpp	981	uint16 NACT_Sys2::cali	if (!(0x80 <= index && index <= 0xbf)) {	upstream	untested
+nact_sys2.cpp	989	uint16 NACT_Sys2::cali	if (nest) {	upstream	untested
+nact_sys2.cpp	1003	uint16 NACT_Sys2::cali	if (!set_menu) {	upstream	untested
+nact_sys2.cpp	1051	uint16 NACT_Sys2::cali	"if (val == '\'' || val == '""') {"	upstream	untested
+nact_sys2.cpp	1054	uint16 NACT_Sys2::cali	while (val != ':')	upstream	untested
+nact_sys2.cpp	1113	NACT* NACT::create_system2	switch (game_id.game) {	upstream	untested
+nact_sys2.cpp	1114	NACT* NACT::create_system2	case GameId::RANCE4:	upstream	untested
+nact_sys2.cpp	1115	NACT* NACT::create_system2	case GameId::RANCE4_OPT:	upstream	untested
+nact_sys2.cpp	1117	NACT* NACT::create_system2	default:	upstream	untested
+nact_sys3.cpp	100	void NACT_Sys3::cmd_open_verb	for (const MenuItem& item : menu_items) {	upstream	untested
+nact_sys3.cpp	109	void NACT_Sys3::cmd_open_verb	for(int i = 0; i < MAX_VERB; i++) {	upstream	untested
+nact_sys3.cpp	110	void NACT_Sys3::cmd_open_verb	if(chk[i]) {	upstream	untested
+nact_sys3.cpp	117	void NACT_Sys3::cmd_open_verb	if (terminate)	upstream	untested
+nact_sys3.cpp	120	void NACT_Sys3::cmd_open_verb	if (selection == -1) {	upstream	untested
+nact_sys3.cpp	137	void NACT_Sys3::cmd_open_obj	for (const MenuItem& item : menu_items) {	upstream	untested
+nact_sys3.cpp	138	void NACT_Sys3::cmd_open_obj	if (item.verb == verb) {	upstream	untested
+nact_sys3.cpp	144	void NACT_Sys3::cmd_open_obj	if(chk[0]) {	upstream	untested
+nact_sys3.cpp	157	void NACT_Sys3::cmd_open_obj	for(int i = 0; i < MAX_OBJ; i++) {	upstream	untested
+nact_sys3.cpp	158	void NACT_Sys3::cmd_open_obj	if(chk[i]) {	upstream	untested
+nact_sys3.cpp	168	void NACT_Sys3::cmd_open_obj	if (terminate)	upstream	untested
+nact_sys3.cpp	171	void NACT_Sys3::cmd_open_obj	if (selection == -1) {	upstream	untested
+nact_sys3.cpp	190	void NACT_Sys3::cmd_b	switch (cmd) {	upstream	untested
+nact_sys3.cpp	191	void NACT_Sys3::cmd_b	case 1:	upstream	untested
+nact_sys3.cpp	193	void NACT_Sys3::cmd_b	if (game_id.is(GameId::AYUMI_CD) || game_id.is(GameId::AYUMI_LIVE_256) || game_id.is(GameId::AYUMI_LIVE_FULL)) {	upstream	untested
+nact_sys3.cpp	199	void NACT_Sys3::cmd_b	case 2:	upstream	untested
+nact_sys3.cpp	203	void NACT_Sys3::cmd_b	case 3:	upstream	untested
+nact_sys3.cpp	207	void NACT_Sys3::cmd_b	case 4:	upstream	untested
+nact_sys3.cpp	208	void NACT_Sys3::cmd_b	if(p5 == 0) {	upstream	untested
+nact_sys3.cpp	218	void NACT_Sys3::cmd_b	default:	upstream	untested
+nact_sys3.cpp	235	void NACT_Sys3::cmd_e	if (column) {	upstream	untested
+nact_sys3.cpp	259	void NACT_Sys3::cmd_h	if(length >= 9) {	upstream	untested
+nact_sys3.cpp	268	void NACT_Sys3::cmd_h	for(int i = 3, ref = 10000; i < 8; i++) {	upstream	untested
+nact_sys3.cpp	273	void NACT_Sys3::cmd_h	for(int i = 0; i < 7; i++) {	upstream	untested
+nact_sys3.cpp	274	void NACT_Sys3::cmd_h	if(tmp[i] != '0') {	upstream	untested
+nact_sys3.cpp	283	void NACT_Sys3::cmd_h	if(length == 0) {	upstream	untested
+nact_sys3.cpp	284	void NACT_Sys3::cmd_h	for(int i = 0; i < 8; i++) {	upstream	untested
+nact_sys3.cpp	285	void NACT_Sys3::cmd_h	if(tmp[i] != ' ') {	upstream	untested
+nact_sys3.cpp	290	void NACT_Sys3::cmd_h	for(int i = 8 - length; i < 8; i++) {	upstream	untested
+nact_sys3.cpp	334	void NACT_Sys3::cmd_k	if(cmd == 6) {	upstream	untested
+nact_sys3.cpp	339	void NACT_Sys3::cmd_k	if (cmd == 3) {	upstream	untested
+nact_sys3.cpp	340	void NACT_Sys3::cmd_k	switch (game_id.game) {	upstream	untested
+nact_sys3.cpp	341	void NACT_Sys3::cmd_k	case GameId::YAKATA3_CD:	upstream	untested
+nact_sys3.cpp	342	void NACT_Sys3::cmd_k	if (k3_hack(yakata3cd_k3_hack_table))	upstream	untested
+nact_sys3.cpp	345	void NACT_Sys3::cmd_k	case GameId::YAKATA3_FD:	upstream	untested
+nact_sys3.cpp	346	void NACT_Sys3::cmd_k	if (k3_hack(yakata3fd_k3_hack_table))	upstream	untested
+nact_sys3.cpp	349	void NACT_Sys3::cmd_k	case GameId::ONLYYOU:	upstream	untested
+nact_sys3.cpp	350	void NACT_Sys3::cmd_k	if (k3_hack(onlyyou_k3_hack_table))	upstream	untested
+nact_sys3.cpp	361	void NACT_Sys3::cmd_k	for(;;) {	upstream	untested
+nact_sys3.cpp	362	void NACT_Sys3::cmd_k	if(terminate) {	upstream	untested
+nact_sys3.cpp	365	void NACT_Sys3::cmd_k	if((val = get_key()) != 0) {	upstream	untested
+nact_sys3.cpp	368	void NACT_Sys3::cmd_k	if(1 <= cmd && cmd <= 3) {	upstream	untested
+nact_sys3.cpp	374	void NACT_Sys3::cmd_k	if(dy > dx && my - y >= mouse_sence) {	upstream	untested
+nact_sys3.cpp	377	void NACT_Sys3::cmd_k	if(dy > dx && y - my >= mouse_sence) {	upstream	untested
+nact_sys3.cpp	380	void NACT_Sys3::cmd_k	if(dx > dy && mx - x >= mouse_sence) {	upstream	untested
+nact_sys3.cpp	383	void NACT_Sys3::cmd_k	if(dx > dy && x - mx >= mouse_sence) {	upstream	untested
+nact_sys3.cpp	386	void NACT_Sys3::cmd_k	if(val) {	upstream	untested
+nact_sys3.cpp	393	void NACT_Sys3::cmd_k	if(cmd != 0 && cmd != 4) {	upstream	untested
+nact_sys3.cpp	398	void NACT_Sys3::cmd_k	if(cmd != 1) {	upstream	untested
+nact_sys3.cpp	404	void NACT_Sys3::cmd_k	if(cmd == 0) {	upstream	untested
+nact_sys3.cpp	415	void NACT_Sys3::cmd_l	if (index == 0) {	upstream	untested
+nact_sys3.cpp	418	void NACT_Sys3::cmd_l	if (fio) {	upstream	untested
+nact_sys3.cpp	420	void NACT_Sys3::cmd_l	for(int i = 21; i <= 40; i++) {	upstream	untested
+nact_sys3.cpp	424	void NACT_Sys3::cmd_l	for(int i = 0; i < 10; i++) {	upstream	untested
+nact_sys3.cpp	430	void NACT_Sys3::cmd_l	if (load(index))	upstream	untested
+nact_sys3.cpp	435	void NACT_Sys3::cmd_l	if (fio) {	upstream	untested
+nact_sys3.cpp	449	void NACT_Sys3::cmd_m	"if (d == '\'' || d == '""') {"	upstream	untested
+nact_sys3.cpp	454	void NACT_Sys3::cmd_m	while(d != ':') {	upstream	untested
+nact_sys3.cpp	462	void NACT_Sys3::cmd_m	if (1 <= tvar_index && tvar_index <= 10) {	upstream	untested
+nact_sys3.cpp	489	void NACT_Sys3::cmd_o	if(cmd == 0) {	upstream	untested
+nact_sys3.cpp	545	void NACT_Sys3::cmd_p	if (g_debugger)	upstream	untested
+nact_sys3.cpp	578	void NACT_Sys3::cmd_q	if (index == 0) {	upstream	untested
+nact_sys3.cpp	581	void NACT_Sys3::cmd_q	if (fio) {	upstream	untested
+nact_sys3.cpp	583	void NACT_Sys3::cmd_q	for(int i = 21; i <= 40; i++) {	upstream	untested
+nact_sys3.cpp	587	void NACT_Sys3::cmd_q	for(int i = 0; i < 10; i++) {	upstream	untested
+nact_sys3.cpp	617	void NACT_Sys3::cmd_u	if (game_id.is_rance4x()) {	upstream	untested
+nact_sys3.cpp	630	void NACT_Sys3::cmd_v	if(cmd == 0) {	upstream	untested
+nact_sys3.cpp	631	void NACT_Sys3::cmd_v	for(int i = 0; i < 20; i++) {	upstream	untested
+nact_sys3.cpp	634	void NACT_Sys3::cmd_v	for(int i = 0; i < 10; i++) {	upstream	untested
+nact_sys3.cpp	638	void NACT_Sys3::cmd_v	for(int i = 0; i < 20; i++) {	upstream	untested
+nact_sys3.cpp	641	void NACT_Sys3::cmd_v	for(int i = 0; i< 10; i++) {	upstream	untested
+nact_sys3.cpp	669	void NACT_Sys3::exec_y	switch(cmd) {	upstream	untested
+nact_sys3.cpp	670	void NACT_Sys3::exec_y	case 1:	upstream	untested
+nact_sys3.cpp	673	void NACT_Sys3::exec_y	case 2:	upstream	untested
+nact_sys3.cpp	674	void NACT_Sys3::exec_y	if(param == 0) {	upstream	untested
+nact_sys3.cpp	675	void NACT_Sys3::exec_y	for(int i = 1; i <= 20; i++) {	upstream	untested
+nact_sys3.cpp	679	void NACT_Sys3::exec_y	for(int i = 21; i <= 40; i++) {	upstream	untested
+nact_sys3.cpp	683	void NACT_Sys3::exec_y	for(int i = 41; i <= 56; i++) {	upstream	untested
+nact_sys3.cpp	688	void NACT_Sys3::exec_y	case 3:	upstream	untested
+nact_sys3.cpp	689	void NACT_Sys3::exec_y	if(param == 10000) {	upstream	untested
+nact_sys3.cpp	695	void NACT_Sys3::exec_y	for(;;) {	upstream	untested
+nact_sys3.cpp	696	void NACT_Sys3::exec_y	if(terminate) {	upstream	untested
+nact_sys3.cpp	700	void NACT_Sys3::exec_y	if(RND && wait_keydown) {	upstream	untested
+nact_sys3.cpp	703	void NACT_Sys3::exec_y	if(dwTime <= SDL_GetTicks()) {	upstream	untested
+nact_sys3.cpp	710	void NACT_Sys3::exec_y	case 4:	upstream	untested
+nact_sys3.cpp	713	void NACT_Sys3::exec_y	case 5:	upstream	untested
+nact_sys3.cpp	715	void NACT_Sys3::exec_y	case 6:	upstream	untested
+nact_sys3.cpp	717	void NACT_Sys3::exec_y	case 7:	upstream	untested
+nact_sys3.cpp	720	void NACT_Sys3::exec_y	case 8:	upstream	untested
+nact_sys3.cpp	723	void NACT_Sys3::exec_y	case 10:	upstream	untested
+nact_sys3.cpp	726	void NACT_Sys3::exec_y	case 13:	upstream	untested
+nact_sys3.cpp	727	void NACT_Sys3::exec_y	if(param == 0 || param == 1) {	upstream	untested
+nact_sys3.cpp	733	void NACT_Sys3::exec_y	case 14:	upstream	untested
+nact_sys3.cpp	734	void NACT_Sys3::exec_y	if (param == 2) {	upstream	untested
+nact_sys3.cpp	740	void NACT_Sys3::exec_y	case 15:	upstream	untested
+nact_sys3.cpp	742	void NACT_Sys3::exec_y	case 16:	upstream	untested
+nact_sys3.cpp	745	void NACT_Sys3::exec_y	case 17:	upstream	untested
+nact_sys3.cpp	746	void NACT_Sys3::exec_y	if(param == 0) {	upstream	untested
+nact_sys3.cpp	752	void NACT_Sys3::exec_y	case 18:	upstream	untested
+nact_sys3.cpp	760	void NACT_Sys3::exec_y	case 19:	upstream	untested
+nact_sys3.cpp	763	void NACT_Sys3::exec_y	case 21:	upstream	untested
+nact_sys3.cpp	765	void NACT_Sys3::exec_y	case 22:	upstream	untested
+nact_sys3.cpp	767	void NACT_Sys3::exec_y	case 23:	upstream	untested
+nact_sys3.cpp	769	void NACT_Sys3::exec_y	case 24:	upstream	untested
+nact_sys3.cpp	771	void NACT_Sys3::exec_y	case 25:	upstream	untested
+nact_sys3.cpp	774	void NACT_Sys3::exec_y	case 26:	upstream	untested
+nact_sys3.cpp	777	void NACT_Sys3::exec_y	case 27:	upstream	untested
+nact_sys3.cpp	781	void NACT_Sys3::exec_y	case 28:	upstream	untested
+nact_sys3.cpp	784	void NACT_Sys3::exec_y	case 30:	upstream	untested
+nact_sys3.cpp	787	void NACT_Sys3::exec_y	case 31:	upstream	untested
+nact_sys3.cpp	790	void NACT_Sys3::exec_y	case 32:	upstream	untested
+nact_sys3.cpp	793	void NACT_Sys3::exec_y	case 33:	upstream	untested
+nact_sys3.cpp	795	void NACT_Sys3::exec_y	case 40:	upstream	untested
+nact_sys3.cpp	796	void NACT_Sys3::exec_y	case 42:	upstream	untested
+nact_sys3.cpp	799	void NACT_Sys3::exec_y	case 41:	upstream	untested
+nact_sys3.cpp	800	void NACT_Sys3::exec_y	case 43:	upstream	untested
+nact_sys3.cpp	803	void NACT_Sys3::exec_y	case 45:	upstream	untested
+nact_sys3.cpp	804	void NACT_Sys3::exec_y	if (param) {	upstream	untested
+nact_sys3.cpp	810	void NACT_Sys3::exec_y	case 46:	upstream	untested
+nact_sys3.cpp	813	void NACT_Sys3::exec_y	case 60:	upstream	untested
+nact_sys3.cpp	816	void NACT_Sys3::exec_y	case 61:	upstream	untested
+nact_sys3.cpp	819	void NACT_Sys3::exec_y	if (param)	upstream	untested
+nact_sys3.cpp	825	void NACT_Sys3::exec_y	case 70:	upstream	untested
+nact_sys3.cpp	826	void NACT_Sys3::exec_y	if(param == 2) {	upstream	untested
+nact_sys3.cpp	831	void NACT_Sys3::exec_y	if((RND = get_key())) {	upstream	untested
+nact_sys3.cpp	838	void NACT_Sys3::exec_y	case 71:	upstream	untested
+nact_sys3.cpp	841	void NACT_Sys3::exec_y	case 72:	upstream	untested
+nact_sys3.cpp	844	void NACT_Sys3::exec_y	case 73:	upstream	untested
+nact_sys3.cpp	848	void NACT_Sys3::exec_y	case 80:	upstream	untested
+nact_sys3.cpp	849	void NACT_Sys3::exec_y	if(param == 0) {	upstream	untested
+nact_sys3.cpp	855	void NACT_Sys3::exec_y	case 81:	upstream	untested
+nact_sys3.cpp	856	void NACT_Sys3::exec_y	if(param == 0) {	upstream	untested
+nact_sys3.cpp	862	void NACT_Sys3::exec_y	case 82:	upstream	untested
+nact_sys3.cpp	863	void NACT_Sys3::exec_y	if(param == 0) {	upstream	untested
+nact_sys3.cpp	869	void NACT_Sys3::exec_y	case 100:	upstream	untested
+nact_sys3.cpp	872	void NACT_Sys3::exec_y	case 101:	upstream	untested
+nact_sys3.cpp	875	void NACT_Sys3::exec_y	case 102:	upstream	untested
+nact_sys3.cpp	876	void NACT_Sys3::exec_y	if(pcm_index < MAX_PCM) {	upstream	untested
+nact_sys3.cpp	880	void NACT_Sys3::exec_y	case 103:	upstream	untested
+nact_sys3.cpp	881	void NACT_Sys3::exec_y	if(pcm_index < MAX_PCM) {	upstream	untested
+nact_sys3.cpp	885	void NACT_Sys3::exec_y	case 104:	upstream	untested
+nact_sys3.cpp	888	void NACT_Sys3::exec_y	case 105:	upstream	untested
+nact_sys3.cpp	891	void NACT_Sys3::exec_y	case 106:	upstream	untested
+nact_sys3.cpp	895	void NACT_Sys3::exec_y	case 221:	upstream	untested
+nact_sys3.cpp	896	void NACT_Sys3::exec_y	case 222:	upstream	untested
+nact_sys3.cpp	897	void NACT_Sys3::exec_y	case 223:	upstream	untested
+nact_sys3.cpp	898	void NACT_Sys3::exec_y	case 224:	upstream	untested
+nact_sys3.cpp	899	void NACT_Sys3::exec_y	case 225:	upstream	untested
+nact_sys3.cpp	900	void NACT_Sys3::exec_y	case 226:	upstream	untested
+nact_sys3.cpp	901	void NACT_Sys3::exec_y	case 227:	upstream	untested
+nact_sys3.cpp	902	void NACT_Sys3::exec_y	case 228:	upstream	untested
+nact_sys3.cpp	903	void NACT_Sys3::exec_y	case 229:	upstream	untested
+nact_sys3.cpp	907	void NACT_Sys3::exec_y	if (padlen > 0) {	upstream	untested
+nact_sys3.cpp	914	void NACT_Sys3::exec_y	case 230:	upstream	untested
+nact_sys3.cpp	917	void NACT_Sys3::exec_y	case 231:	upstream	untested
+nact_sys3.cpp	922	void NACT_Sys3::exec_y	case 232:	upstream	untested
+nact_sys3.cpp	923	void NACT_Sys3::exec_y	if(ags->screen_height != (param ? 480 : 400)) {	upstream	untested
+nact_sys3.cpp	929	void NACT_Sys3::exec_y	case 233:	upstream	untested
+nact_sys3.cpp	931	void NACT_Sys3::exec_y	case 234:	upstream	untested
+nact_sys3.cpp	934	void NACT_Sys3::exec_y	case 235:	upstream	untested
+nact_sys3.cpp	936	void NACT_Sys3::exec_y	case 236:	upstream	untested
+nact_sys3.cpp	939	void NACT_Sys3::exec_y	case 237:	upstream	untested
+nact_sys3.cpp	941	void NACT_Sys3::exec_y	case 238:	upstream	untested
+nact_sys3.cpp	955	void NACT_Sys3::exec_y	case 239:	upstream	untested
+nact_sys3.cpp	956	void NACT_Sys3::exec_y	if(1 <= param && param <= 26) {	upstream	untested
+nact_sys3.cpp	958	void NACT_Sys3::exec_y	if (FILEIO::stat_save(param, &statbuf) != -1) {	upstream	untested
+nact_sys3.cpp	974	void NACT_Sys3::exec_y	case 240:	upstream	untested
+nact_sys3.cpp	977	void NACT_Sys3::exec_y	case 241:	upstream	untested
+nact_sys3.cpp	979	void NACT_Sys3::exec_y	case 250:	upstream	untested
+nact_sys3.cpp	981	void NACT_Sys3::exec_y	if(FILEIO::GetRootPath()[1] == ':') {	upstream	untested
+nact_sys3.cpp	1000	void NACT_Sys3::exec_y	case 251:	upstream	untested
+nact_sys3.cpp	1003	void NACT_Sys3::exec_y	case 252:	upstream	untested
+nact_sys3.cpp	1006	void NACT_Sys3::exec_y	case 253:	upstream	untested
+nact_sys3.cpp	1009	void NACT_Sys3::exec_y	case 254:	upstream	untested
+nact_sys3.cpp	1012	void NACT_Sys3::exec_y	case 255:	upstream	untested
+nact_sys3.cpp	1015	void NACT_Sys3::exec_y	default:	upstream	untested
+nact_sys3.cpp	1028	void NACT_Sys3::cmd_z	if(cmd == 0) {	upstream	untested
+nact_sys3.cpp	1056	uint16 NACT_Sys3::cali	while(p > 0) {	upstream	untested
+nact_sys3.cpp	1059	uint16 NACT_Sys3::cali	if(0x80 <= dat && dat <= 0xbf) {	upstream	untested
+nact_sys3.cpp	1069	uint16 NACT_Sys3::cali	if (cali[p - 2] > 65535) {	upstream	untested
+nact_sys3.cpp	1074	uint16 NACT_Sys3::cali	if(cali[p - 1]) {	upstream	untested
+nact_sys3.cpp	1082	uint16 NACT_Sys3::cali	if (cali[p - 2] > 65535) {	upstream	untested
+nact_sys3.cpp	1087	uint16 NACT_Sys3::cali	if(cali[p - 2] > cali[p - 1]) {	upstream	untested
+nact_sys3.cpp	1106	uint16 NACT_Sys3::cali	if(p == 2) {	upstream	untested
+nact_sys3.cpp	1112	uint16 NACT_Sys3::cali	if (!ok) {	upstream	untested
+nact_sys3.cpp	1123	uint16 NACT_Sys3::cali2	if(0x80 <= dat && dat <= 0xbf) {	upstream	untested
+nact_sys3.cpp	1130	uint16 NACT_Sys3::cali2	if (sco.getd() != 0x7f) {	upstream	untested
+nact_sys3.cpp	1179	bool NACT_Sys3::k3_hack	for (info = info_table; info->page >= 0; info++) {	upstream	untested
+nact_sys3.cpp	1180	bool NACT_Sys3::k3_hack	if (sco.page() == info->page)	upstream	untested
+nact_sys3.cpp	1183	bool NACT_Sys3::k3_hack	if (info->page < 0)	upstream	untested
+nact_sys3.cpp	1186	bool NACT_Sys3::k3_hack	if (info->draw_window) {	upstream	untested
+nact_sys3.cpp	1206	bool NACT_Sys3::k3_hack	while (!terminate) {	upstream	untested
+nact_sys3.cpp	1209	bool NACT_Sys3::k3_hack	if (info->left <= mx && mx < info->left + info->w * info->cols &&	upstream	untested
+nact_sys3.cpp	1216	bool NACT_Sys3::k3_hack	if (row_first) {	upstream	untested
+nact_sys3.cpp	1217	bool NACT_Sys3::k3_hack	if (target_row < current_row) {	upstream	untested
+nact_sys3.cpp	1221	bool NACT_Sys3::k3_hack	if (target_row > current_row) {	upstream	untested
+nact_sys3.cpp	1226	bool NACT_Sys3::k3_hack	if (target_col < current_col) {	upstream	untested
+nact_sys3.cpp	1230	bool NACT_Sys3::k3_hack	if (target_col > current_col) {	upstream	untested
+nact_sys3.cpp	1234	bool NACT_Sys3::k3_hack	if (!row_first) {	upstream	untested
+nact_sys3.cpp	1235	bool NACT_Sys3::k3_hack	if (target_row < current_row) {	upstream	untested
+nact_sys3.cpp	1239	bool NACT_Sys3::k3_hack	if (target_row > current_row) {	upstream	untested
+nact_sys3.cpp	1246	bool NACT_Sys3::k3_hack	if (key) {	upstream	untested
+nact_sys3.cpp	1254	bool NACT_Sys3::k3_hack	if (info->draw_window) {	upstream	untested
+nact_sys3.cpp	1315	NACT_Sys3* NACT_Sys3::create	switch (game_id.game) {	upstream	untested
+nact_sys3.cpp	1316	NACT_Sys3* NACT_Sys3::create	case GameId::TOUSHIN2:	upstream	untested
+nact_sys3.cpp	1318	NACT_Sys3* NACT_Sys3::create	case GameId::NISE_NAGURI:	upstream	untested
+nact_sys3.cpp	1320	NACT_Sys3* NACT_Sys3::create	case GameId::GAKUEN_KING:	upstream	untested
+nact_sys3.cpp	1322	NACT_Sys3* NACT_Sys3::create	default:	upstream	untested
+nact_text.cpp	17		switch(code) {	upstream	untested
+nact_text.cpp	18		case u' ': return u'　';	upstream	untested
+nact_text.cpp	19		case u'!': return u'！';	upstream	untested
+nact_text.cpp	20		"case u'""': return u'”';"	upstream	untested
+nact_text.cpp	21		case u'#': return u'＃';	upstream	untested
+nact_text.cpp	22		case u'$': return u'＄';	upstream	untested
+nact_text.cpp	23		case u'%': return u'％';	upstream	untested
+nact_text.cpp	24		case u'&': return u'＆';	upstream	untested
+nact_text.cpp	25		case u'\'': return u'’';	upstream	untested
+nact_text.cpp	26		case u'(': return u'（';	upstream	untested
+nact_text.cpp	27		case u')': return u'）';	upstream	untested
+nact_text.cpp	28		case u'*': return u'＊';	upstream	untested
+nact_text.cpp	29		case u'+': return u'＋';	upstream	untested
+nact_text.cpp	30		case u',': return u'，';	upstream	untested
+nact_text.cpp	31		case u'-': return u'－';	upstream	untested
+nact_text.cpp	32		case u'.': return u'．';	upstream	untested
+nact_text.cpp	33		case u'/': return u'／';	upstream	untested
+nact_text.cpp	34		case u'0': return u'０';	upstream	untested
+nact_text.cpp	35		case u'1': return u'１';	upstream	untested
+nact_text.cpp	36		case u'2': return u'２';	upstream	untested
+nact_text.cpp	37		case u'3': return u'３';	upstream	untested
+nact_text.cpp	38		case u'4': return u'４';	upstream	untested
+nact_text.cpp	39		case u'5': return u'５';	upstream	untested
+nact_text.cpp	40		case u'6': return u'６';	upstream	untested
+nact_text.cpp	41		case u'7': return u'７';	upstream	untested
+nact_text.cpp	42		case u'8': return u'８';	upstream	untested
+nact_text.cpp	43		case u'9': return u'９';	upstream	untested
+nact_text.cpp	44		case u':': return u'：';	upstream	untested
+nact_text.cpp	45		case u';': return u'；';	upstream	untested
+nact_text.cpp	46		case u'<': return u'＜';	upstream	untested
+nact_text.cpp	47		case u'=': return u'＝';	upstream	untested
+nact_text.cpp	48		case u'>': return u'＞';	upstream	untested
+nact_text.cpp	49		case u'?': return u'？';	upstream	untested
+nact_text.cpp	50		case u'@': return u'＠';	upstream	untested
+nact_text.cpp	51		case u'A': return u'Ａ';	upstream	untested
+nact_text.cpp	52		case u'B': return u'Ｂ';	upstream	untested
+nact_text.cpp	53		case u'C': return u'Ｃ';	upstream	untested
+nact_text.cpp	54		case u'D': return u'Ｄ';	upstream	untested
+nact_text.cpp	55		case u'E': return u'Ｅ';	upstream	untested
+nact_text.cpp	56		case u'F': return u'Ｆ';	upstream	untested
+nact_text.cpp	57		case u'G': return u'Ｇ';	upstream	untested
+nact_text.cpp	58		case u'H': return u'Ｈ';	upstream	untested
+nact_text.cpp	59		case u'I': return u'Ｉ';	upstream	untested
+nact_text.cpp	60		case u'J': return u'Ｊ';	upstream	untested
+nact_text.cpp	61		case u'K': return u'Ｋ';	upstream	untested
+nact_text.cpp	62		case u'L': return u'Ｌ';	upstream	untested
+nact_text.cpp	63		case u'M': return u'Ｍ';	upstream	untested
+nact_text.cpp	64		case u'N': return u'Ｎ';	upstream	untested
+nact_text.cpp	65		case u'O': return u'Ｏ';	upstream	untested
+nact_text.cpp	66		case u'P': return u'Ｐ';	upstream	untested
+nact_text.cpp	67		case u'Q': return u'Ｑ';	upstream	untested
+nact_text.cpp	68		case u'R': return u'Ｒ';	upstream	untested
+nact_text.cpp	69		case u'S': return u'Ｓ';	upstream	untested
+nact_text.cpp	70		case u'T': return u'Ｔ';	upstream	untested
+nact_text.cpp	71		case u'U': return u'Ｕ';	upstream	untested
+nact_text.cpp	72		case u'V': return u'Ｖ';	upstream	untested
+nact_text.cpp	73		case u'W': return u'Ｗ';	upstream	untested
+nact_text.cpp	74		case u'X': return u'Ｘ';	upstream	untested
+nact_text.cpp	75		case u'Y': return u'Ｙ';	upstream	untested
+nact_text.cpp	76		case u'Z': return u'Ｚ';	upstream	untested
+nact_text.cpp	77		case u'[': return u'［';	upstream	untested
+nact_text.cpp	78		case u'\\': return u'￥';	upstream	untested
+nact_text.cpp	79		case u']': return u'］';	upstream	untested
+nact_text.cpp	80		case u'^': return u'＾';	upstream	untested
+nact_text.cpp	81		case u'_': return u'＿';	upstream	untested
+nact_text.cpp	82		case u'`': return u'‘';	upstream	untested
+nact_text.cpp	83		case u'a': return u'ａ';	upstream	untested
+nact_text.cpp	84		case u'b': return u'ｂ';	upstream	untested
+nact_text.cpp	85		case u'c': return u'ｃ';	upstream	untested
+nact_text.cpp	86		case u'd': return u'ｄ';	upstream	untested
+nact_text.cpp	87		case u'e': return u'ｅ';	upstream	untested
+nact_text.cpp	88		case u'f': return u'ｆ';	upstream	untested
+nact_text.cpp	89		case u'g': return u'ｇ';	upstream	untested
+nact_text.cpp	90		case u'h': return u'ｈ';	upstream	untested
+nact_text.cpp	91		case u'i': return u'ｉ';	upstream	untested
+nact_text.cpp	92		case u'j': return u'ｊ';	upstream	untested
+nact_text.cpp	93		case u'k': return u'ｋ';	upstream	untested
+nact_text.cpp	94		case u'l': return u'ｌ';	upstream	untested
+nact_text.cpp	95		case u'm': return u'ｍ';	upstream	untested
+nact_text.cpp	96		case u'n': return u'ｎ';	upstream	untested
+nact_text.cpp	97		case u'o': return u'ｏ';	upstream	untested
+nact_text.cpp	98		case u'p': return u'ｐ';	upstream	untested
+nact_text.cpp	99		case u'q': return u'ｑ';	upstream	untested
+nact_text.cpp	100		case u'r': return u'ｒ';	upstream	untested
+nact_text.cpp	101		case u's': return u'ｓ';	upstream	untested
+nact_text.cpp	102		case u't': return u'ｔ';	upstream	untested
+nact_text.cpp	103		case u'u': return u'ｕ';	upstream	untested
+nact_text.cpp	104		case u'v': return u'ｖ';	upstream	untested
+nact_text.cpp	105		case u'w': return u'ｗ';	upstream	untested
+nact_text.cpp	106		case u'x': return u'ｘ';	upstream	untested
+nact_text.cpp	107		case u'y': return u'ｙ';	upstream	untested
+nact_text.cpp	108		case u'z': return u'ｚ';	upstream	untested
+nact_text.cpp	109		case u'{': return u'｛';	upstream	untested
+nact_text.cpp	110		case u'|': return u'｜';	upstream	untested
+nact_text.cpp	111		case u'}': return u'｝';	upstream	untested
+nact_text.cpp	112		case u'~': return u'～';	upstream	untested
+nact_text.cpp	113		case u'｡': return u'。';	upstream	untested
+nact_text.cpp	114		case u'｢': return u'「';	upstream	untested
+nact_text.cpp	115		case u'｣': return u'」';	upstream	untested
+nact_text.cpp	116		case u'､': return u'、';	upstream	untested
+nact_text.cpp	117		case u'･': return u'・';	upstream	untested
+nact_text.cpp	118		case u'ｦ': return u'を';	upstream	untested
+nact_text.cpp	119		case u'ｧ': return u'ぁ';	upstream	untested
+nact_text.cpp	120		case u'ｨ': return u'ぃ';	upstream	untested
+nact_text.cpp	121		case u'ｩ': return u'ぅ';	upstream	untested
+nact_text.cpp	122		case u'ｪ': return u'ぇ';	upstream	untested
+nact_text.cpp	123		case u'ｫ': return u'ぉ';	upstream	untested
+nact_text.cpp	124		case u'ｬ': return u'ゃ';	upstream	untested
+nact_text.cpp	125		case u'ｭ': return u'ゅ';	upstream	untested
+nact_text.cpp	126		case u'ｮ': return u'ょ';	upstream	untested
+nact_text.cpp	127		case u'ｯ': return u'っ';	upstream	untested
+nact_text.cpp	128		case u'ｰ': return u'ー';	upstream	untested
+nact_text.cpp	129		case u'ｱ': return u'あ';	upstream	untested
+nact_text.cpp	130		case u'ｲ': return u'い';	upstream	untested
+nact_text.cpp	131		case u'ｳ': return u'う';	upstream	untested
+nact_text.cpp	132		case u'ｴ': return u'え';	upstream	untested
+nact_text.cpp	133		case u'ｵ': return u'お';	upstream	untested
+nact_text.cpp	134		case u'ｶ': return u'か';	upstream	untested
+nact_text.cpp	135		case u'ｷ': return u'き';	upstream	untested
+nact_text.cpp	136		case u'ｸ': return u'く';	upstream	untested
+nact_text.cpp	137		case u'ｹ': return u'け';	upstream	untested
+nact_text.cpp	138		case u'ｺ': return u'こ';	upstream	untested
+nact_text.cpp	139		case u'ｻ': return u'さ';	upstream	untested
+nact_text.cpp	140		case u'ｼ': return u'し';	upstream	untested
+nact_text.cpp	141		case u'ｽ': return u'す';	upstream	untested
+nact_text.cpp	142		case u'ｾ': return u'せ';	upstream	untested
+nact_text.cpp	143		case u'ｿ': return u'そ';	upstream	untested
+nact_text.cpp	144		case u'ﾀ': return u'た';	upstream	untested
+nact_text.cpp	145		case u'ﾁ': return u'ち';	upstream	untested
+nact_text.cpp	146		case u'ﾂ': return u'つ';	upstream	untested
+nact_text.cpp	147		case u'ﾃ': return u'て';	upstream	untested
+nact_text.cpp	148		case u'ﾄ': return u'と';	upstream	untested
+nact_text.cpp	149		case u'ﾅ': return u'な';	upstream	untested
+nact_text.cpp	150		case u'ﾆ': return u'に';	upstream	untested
+nact_text.cpp	151		case u'ﾇ': return u'ぬ';	upstream	untested
+nact_text.cpp	152		case u'ﾈ': return u'ね';	upstream	untested
+nact_text.cpp	153		case u'ﾉ': return u'の';	upstream	untested
+nact_text.cpp	154		case u'ﾊ': return u'は';	upstream	untested
+nact_text.cpp	155		case u'ﾋ': return u'ひ';	upstream	untested
+nact_text.cpp	156		case u'ﾌ': return u'ふ';	upstream	untested
+nact_text.cpp	157		case u'ﾍ': return u'へ';	upstream	untested
+nact_text.cpp	158		case u'ﾎ': return u'ほ';	upstream	untested
+nact_text.cpp	159		case u'ﾏ': return u'ま';	upstream	untested
+nact_text.cpp	160		case u'ﾐ': return u'み';	upstream	untested
+nact_text.cpp	161		case u'ﾑ': return u'む';	upstream	untested
+nact_text.cpp	162		case u'ﾒ': return u'め';	upstream	untested
+nact_text.cpp	163		case u'ﾓ': return u'も';	upstream	untested
+nact_text.cpp	164		case u'ﾔ': return u'や';	upstream	untested
+nact_text.cpp	165		case u'ﾕ': return u'ゆ';	upstream	untested
+nact_text.cpp	166		case u'ﾖ': return u'よ';	upstream	untested
+nact_text.cpp	167		case u'ﾗ': return u'ら';	upstream	untested
+nact_text.cpp	168		case u'ﾘ': return u'り';	upstream	untested
+nact_text.cpp	169		case u'ﾙ': return u'る';	upstream	untested
+nact_text.cpp	170		case u'ﾚ': return u'れ';	upstream	untested
+nact_text.cpp	171		case u'ﾛ': return u'ろ';	upstream	untested
+nact_text.cpp	172		case u'ﾜ': return u'わ';	upstream	untested
+nact_text.cpp	173		case u'ﾝ': return u'ん';	upstream	untested
+nact_text.cpp	174		case u'ﾞ': return u'゛';	upstream	untested
+nact_text.cpp	175		case u'ﾟ': return u'゜';	upstream	untested
+nact_text.cpp	182		switch(code) {	upstream	untested
+nact_text.cpp	183		case u'　': return u' ';	upstream	untested
+nact_text.cpp	184		case u'！': return u'!';	upstream	untested
+nact_text.cpp	185		"case u'”': return u'""';"	upstream	untested
+nact_text.cpp	186		case u'＃': return u'#';	upstream	untested
+nact_text.cpp	187		case u'＄': return u'$';	upstream	untested
+nact_text.cpp	188		case u'％': return u'%';	upstream	untested
+nact_text.cpp	189		case u'＆': return u'&';	upstream	untested
+nact_text.cpp	190		case u'’': return u'\'';	upstream	untested
+nact_text.cpp	191		case u'（': return u'(';	upstream	untested
+nact_text.cpp	192		case u'）': return u')';	upstream	untested
+nact_text.cpp	193		case u'＊': return u'*';	upstream	untested
+nact_text.cpp	194		case u'＋': return u'+';	upstream	untested
+nact_text.cpp	195		case u'，': return u',';	upstream	untested
+nact_text.cpp	196		case u'－': return u'-';	upstream	untested
+nact_text.cpp	197		case u'．': return u'.';	upstream	untested
+nact_text.cpp	198		case u'／': return u'/';	upstream	untested
+nact_text.cpp	199		case u'０': return u'0';	upstream	untested
+nact_text.cpp	200		case u'１': return u'1';	upstream	untested
+nact_text.cpp	201		case u'２': return u'2';	upstream	untested
+nact_text.cpp	202		case u'３': return u'3';	upstream	untested
+nact_text.cpp	203		case u'４': return u'4';	upstream	untested
+nact_text.cpp	204		case u'５': return u'5';	upstream	untested
+nact_text.cpp	205		case u'６': return u'6';	upstream	untested
+nact_text.cpp	206		case u'７': return u'7';	upstream	untested
+nact_text.cpp	207		case u'８': return u'8';	upstream	untested
+nact_text.cpp	208		case u'９': return u'9';	upstream	untested
+nact_text.cpp	209		case u'：': return u':';	upstream	untested
+nact_text.cpp	210		case u'；': return u';';	upstream	untested
+nact_text.cpp	211		case u'＜': return u'<';	upstream	untested
+nact_text.cpp	212		case u'＝': return u'=';	upstream	untested
+nact_text.cpp	213		case u'＞': return u'>';	upstream	untested
+nact_text.cpp	214		case u'？': return u'?';	upstream	untested
+nact_text.cpp	215		case u'＠': return u'@';	upstream	untested
+nact_text.cpp	216		case u'Ａ': return u'A';	upstream	untested
+nact_text.cpp	217		case u'Ｂ': return u'B';	upstream	untested
+nact_text.cpp	218		case u'Ｃ': return u'C';	upstream	untested
+nact_text.cpp	219		case u'Ｄ': return u'D';	upstream	untested
+nact_text.cpp	220		case u'Ｅ': return u'E';	upstream	untested
+nact_text.cpp	221		case u'Ｆ': return u'F';	upstream	untested
+nact_text.cpp	222		case u'Ｇ': return u'G';	upstream	untested
+nact_text.cpp	223		case u'Ｈ': return u'H';	upstream	untested
+nact_text.cpp	224		case u'Ｉ': return u'I';	upstream	untested
+nact_text.cpp	225		case u'Ｊ': return u'J';	upstream	untested
+nact_text.cpp	226		case u'Ｋ': return u'K';	upstream	untested
+nact_text.cpp	227		case u'Ｌ': return u'L';	upstream	untested
+nact_text.cpp	228		case u'Ｍ': return u'M';	upstream	untested
+nact_text.cpp	229		case u'Ｎ': return u'N';	upstream	untested
+nact_text.cpp	230		case u'Ｏ': return u'O';	upstream	untested
+nact_text.cpp	231		case u'Ｐ': return u'P';	upstream	untested
+nact_text.cpp	232		case u'Ｑ': return u'Q';	upstream	untested
+nact_text.cpp	233		case u'Ｒ': return u'R';	upstream	untested
+nact_text.cpp	234		case u'Ｓ': return u'S';	upstream	untested
+nact_text.cpp	235		case u'Ｔ': return u'T';	upstream	untested
+nact_text.cpp	236		case u'Ｕ': return u'U';	upstream	untested
+nact_text.cpp	237		case u'Ｖ': return u'V';	upstream	untested
+nact_text.cpp	238		case u'Ｗ': return u'W';	upstream	untested
+nact_text.cpp	239		case u'Ｘ': return u'X';	upstream	untested
+nact_text.cpp	240		case u'Ｙ': return u'Y';	upstream	untested
+nact_text.cpp	241		case u'Ｚ': return u'Z';	upstream	untested
+nact_text.cpp	242		case u'［': return u'[';	upstream	untested
+nact_text.cpp	243		case u'￥': return u'\\';	upstream	untested
+nact_text.cpp	244		case u'］': return u']';	upstream	untested
+nact_text.cpp	245		case u'＾': return u'^';	upstream	untested
+nact_text.cpp	246		case u'＿': return u'_';	upstream	untested
+nact_text.cpp	247		case u'‘': return u'`';	upstream	untested
+nact_text.cpp	248		case u'ａ': return u'a';	upstream	untested
+nact_text.cpp	249		case u'ｂ': return u'b';	upstream	untested
+nact_text.cpp	250		case u'ｃ': return u'c';	upstream	untested
+nact_text.cpp	251		case u'ｄ': return u'd';	upstream	untested
+nact_text.cpp	252		case u'ｅ': return u'e';	upstream	untested
+nact_text.cpp	253		case u'ｆ': return u'f';	upstream	untested
+nact_text.cpp	254		case u'ｇ': return u'g';	upstream	untested
+nact_text.cpp	255		case u'ｈ': return u'h';	upstream	untested
+nact_text.cpp	256		case u'ｉ': return u'i';	upstream	untested
+nact_text.cpp	257		case u'ｊ': return u'j';	upstream	untested
+nact_text.cpp	258		case u'ｋ': return u'k';	upstream	untested
+nact_text.cpp	259		case u'ｌ': return u'l';	upstream	untested
+nact_text.cpp	260		case u'ｍ': return u'm';	upstream	untested
+nact_text.cpp	261		case u'ｎ': return u'n';	upstream	untested
+nact_text.cpp	262		case u'ｏ': return u'o';	upstream	untested
+nact_text.cpp	263		case u'ｐ': return u'p';	upstream	untested
+nact_text.cpp	264		case u'ｑ': return u'q';	upstream	untested
+nact_text.cpp	265		case u'ｒ': return u'r';	upstream	untested
+nact_text.cpp	266		case u'ｓ': return u's';	upstream	untested
+nact_text.cpp	267		case u'ｔ': return u't';	upstream	untested
+nact_text.cpp	268		case u'ｕ': return u'u';	upstream	untested
+nact_text.cpp	269		case u'ｖ': return u'v';	upstream	untested
+nact_text.cpp	270		case u'ｗ': return u'w';	upstream	untested
+nact_text.cpp	271		case u'ｘ': return u'x';	upstream	untested
+nact_text.cpp	272		case u'ｙ': return u'y';	upstream	untested
+nact_text.cpp	273		case u'ｚ': return u'z';	upstream	untested
+nact_text.cpp	274		case u'｛': return u'{';	upstream	untested
+nact_text.cpp	275		case u'｜': return u'|';	upstream	untested
+nact_text.cpp	276		case u'｝': return u'}';	upstream	untested
+nact_text.cpp	277		case u'~': return u'～';	upstream	untested
+nact_text.cpp	278		case u'｡': return u'。';	upstream	untested
+nact_text.cpp	279		case u'｢': return u'「';	upstream	untested
+nact_text.cpp	280		case u'｣': return u'」';	upstream	untested
+nact_text.cpp	281		case u'､': return u'、';	upstream	untested
+nact_text.cpp	282		case u'･': return u'・';	upstream	untested
+nact_text.cpp	283		case u'ｦ': return u'を';	upstream	untested
+nact_text.cpp	284		case u'ｧ': return u'ぁ';	upstream	untested
+nact_text.cpp	285		case u'ｨ': return u'ぃ';	upstream	untested
+nact_text.cpp	286		case u'ｩ': return u'ぅ';	upstream	untested
+nact_text.cpp	287		case u'ｪ': return u'ぇ';	upstream	untested
+nact_text.cpp	288		case u'ｫ': return u'ぉ';	upstream	untested
+nact_text.cpp	289		case u'ｬ': return u'ゃ';	upstream	untested
+nact_text.cpp	290		case u'ｭ': return u'ゅ';	upstream	untested
+nact_text.cpp	291		case u'ｮ': return u'ょ';	upstream	untested
+nact_text.cpp	292		case u'ｯ': return u'っ';	upstream	untested
+nact_text.cpp	293		case u'ｰ': return u'ー';	upstream	untested
+nact_text.cpp	294		case u'ｱ': return u'あ';	upstream	untested
+nact_text.cpp	295		case u'ｲ': return u'い';	upstream	untested
+nact_text.cpp	296		case u'ｳ': return u'う';	upstream	untested
+nact_text.cpp	297		case u'ｴ': return u'え';	upstream	untested
+nact_text.cpp	298		case u'ｵ': return u'お';	upstream	untested
+nact_text.cpp	299		case u'ｶ': return u'か';	upstream	untested
+nact_text.cpp	300		case u'ｷ': return u'き';	upstream	untested
+nact_text.cpp	301		case u'ｸ': return u'く';	upstream	untested
+nact_text.cpp	302		case u'ｹ': return u'け';	upstream	untested
+nact_text.cpp	303		case u'ｺ': return u'こ';	upstream	untested
+nact_text.cpp	304		case u'ｻ': return u'さ';	upstream	untested
+nact_text.cpp	305		case u'ｼ': return u'し';	upstream	untested
+nact_text.cpp	306		case u'ｽ': return u'す';	upstream	untested
+nact_text.cpp	307		case u'ｾ': return u'せ';	upstream	untested
+nact_text.cpp	308		case u'ｿ': return u'そ';	upstream	untested
+nact_text.cpp	309		case u'ﾀ': return u'た';	upstream	untested
+nact_text.cpp	310		case u'ﾁ': return u'ち';	upstream	untested
+nact_text.cpp	311		case u'ﾂ': return u'つ';	upstream	untested
+nact_text.cpp	312		case u'ﾃ': return u'て';	upstream	untested
+nact_text.cpp	313		case u'ﾄ': return u'と';	upstream	untested
+nact_text.cpp	314		case u'ﾅ': return u'な';	upstream	untested
+nact_text.cpp	315		case u'ﾆ': return u'に';	upstream	untested
+nact_text.cpp	316		case u'ﾇ': return u'ぬ';	upstream	untested
+nact_text.cpp	317		case u'ﾈ': return u'ね';	upstream	untested
+nact_text.cpp	318		case u'ﾉ': return u'の';	upstream	untested
+nact_text.cpp	319		case u'ﾊ': return u'は';	upstream	untested
+nact_text.cpp	320		case u'ﾋ': return u'ひ';	upstream	untested
+nact_text.cpp	321		case u'ﾌ': return u'ふ';	upstream	untested
+nact_text.cpp	322		case u'ﾍ': return u'へ';	upstream	untested
+nact_text.cpp	323		case u'ﾎ': return u'ほ';	upstream	untested
+nact_text.cpp	324		case u'ﾏ': return u'ま';	upstream	untested
+nact_text.cpp	325		case u'ﾐ': return u'み';	upstream	untested
+nact_text.cpp	326		case u'ﾑ': return u'む';	upstream	untested
+nact_text.cpp	327		case u'ﾒ': return u'め';	upstream	untested
+nact_text.cpp	328		case u'ﾓ': return u'も';	upstream	untested
+nact_text.cpp	329		case u'ﾔ': return u'や';	upstream	untested
+nact_text.cpp	330		case u'ﾕ': return u'ゆ';	upstream	untested
+nact_text.cpp	331		case u'ﾖ': return u'よ';	upstream	untested
+nact_text.cpp	332		case u'ﾗ': return u'ら';	upstream	untested
+nact_text.cpp	333		case u'ﾘ': return u'り';	upstream	untested
+nact_text.cpp	334		case u'ﾙ': return u'る';	upstream	untested
+nact_text.cpp	335		case u'ﾚ': return u'れ';	upstream	untested
+nact_text.cpp	336		case u'ﾛ': return u'ろ';	upstream	untested
+nact_text.cpp	337		case u'ﾜ': return u'わ';	upstream	untested
+nact_text.cpp	338		case u'ﾝ': return u'ん';	upstream	untested
+nact_text.cpp	339		case u'ﾞ': return u'゛';	upstream	untested
+nact_text.cpp	340		case u'ﾟ': return u'゜';	upstream	untested
+nact_text.cpp	352	void NACT::init_text	if (game_id.sys_ver == 1) {	upstream	untested
+nact_text.cpp	364	void NACT::init_text	if (game_id.sys_ver == 1) {	upstream	untested
+nact_text.cpp	378	std::u16string NACT::decode_text	while (!string.empty()) {	upstream	untested
+nact_text.cpp	380	std::u16string NACT::decode_text	if (draw_hankaku) {	upstream	untested
+nact_text.cpp	397	void NACT::draw_text	if (string.empty())	upstream	untested
+nact_text.cpp	402	void NACT::draw_text	if (defining_menu_item()) {	upstream	untested
+nact_text.cpp	407	void NACT::draw_text	for (char16_t code : codes) {	upstream	untested
+nact_text.cpp	408	void NACT::draw_text	if (!(GAIJI_FIRST <= code && code <= GAIJI_LAST))	upstream	untested
+nact_text.cpp	413	void NACT::draw_text	if (text_line_height < text_style.font_size)	upstream	untested
+nact_text.cpp	416	void NACT::draw_text	if (!wait) {	upstream	untested
+nact_text.cpp	423	void NACT::draw_text	for (;;) {	upstream	untested
+nact_text.cpp	425	void NACT::draw_text	if (next_nonspace == std::u16string_view::npos)	upstream	untested
+nact_text.cpp	432	void NACT::draw_text	if (!rest.empty())	upstream	untested
+nact_window.cpp	28	void NACT::init_windows	for (int i = 0; i < 10; i++) {	upstream	untested
+nact_window.cpp	30	void NACT::init_windows	switch (game_id.game) {	upstream	untested
+nact_window.cpp	31	void NACT::init_windows	case GameId::BUNKASAI:	upstream	untested
+nact_window.cpp	35	void NACT::init_windows	case GameId::CRESCENT:	upstream	untested
+nact_window.cpp	40	void NACT::init_windows	case GameId::RANCE2:	upstream	untested
+nact_window.cpp	41	void NACT::init_windows	case GameId::RANCE2_HINT:	upstream	untested
+nact_window.cpp	45	void NACT::init_windows	case GameId::DPS:	upstream	untested
+nact_window.cpp	46	void NACT::init_windows	case GameId::DPS_SG_FAHREN:	upstream	untested
+nact_window.cpp	47	void NACT::init_windows	case GameId::DPS_SG_KATEI:	upstream	untested
+nact_window.cpp	48	void NACT::init_windows	case GameId::DPS_SG_NOBUNAGA:	upstream	untested
+nact_window.cpp	49	void NACT::init_windows	case GameId::DPS_SG2_ANTIQUE:	upstream	untested
+nact_window.cpp	50	void NACT::init_windows	case GameId::DPS_SG2_IKENAI:	upstream	untested
+nact_window.cpp	51	void NACT::init_windows	case GameId::DPS_SG2_AKAI:	upstream	untested
+nact_window.cpp	52	void NACT::init_windows	case GameId::DPS_SG3_RABBIT:	upstream	untested
+nact_window.cpp	53	void NACT::init_windows	case GameId::DPS_SG3_SHINKON:	upstream	untested
+nact_window.cpp	54	void NACT::init_windows	case GameId::DPS_SG3_SOTSUGYOU:	upstream	untested
+nact_window.cpp	59	void NACT::init_windows	case GameId::FUKEI:	upstream	untested
+nact_window.cpp	63	void NACT::init_windows	case GameId::INTRUDER:	upstream	untested
+nact_window.cpp	67	void NACT::init_windows	case GameId::TENGU:	upstream	untested
+nact_window.cpp	71	void NACT::init_windows	case GameId::TOUSHIN_HINT:	upstream	untested
+nact_window.cpp	75	void NACT::init_windows	case GameId::LITTLE_VAMPIRE:	upstream	untested
+nact_window.cpp	79	void NACT::init_windows	case GameId::YAKATA:	upstream	untested
+nact_window.cpp	83	void NACT::init_windows	case GameId::DALK_HINT:	upstream	untested
+nact_window.cpp	87	void NACT::init_windows	case GameId::RANCE3_HINT:	upstream	untested
+nact_window.cpp	91	void NACT::init_windows	case GameId::YAKATA2:	upstream	untested
+nact_window.cpp	95	void NACT::init_windows	case GameId::GAKUEN_SENKI:	upstream	untested
+nact_window.cpp	97	void NACT::init_windows	if (i == 1) {	upstream	untested
+nact_window.cpp	103	void NACT::init_windows	case GameId::NISE_NAGURI:	upstream	untested
+nact_window.cpp	104	void NACT::init_windows	switch (i) {	upstream	untested
+nact_window.cpp	105	void NACT::init_windows	default:	upstream	untested
+nact_window.cpp	106	void NACT::init_windows	case 0: text_w[i].reset(112, 310, 624, 388, false, false); break;	upstream	untested
+nact_window.cpp	107	void NACT::init_windows	case 1: text_w[i].reset(48, 308, 592, 397, false, false); break;	upstream	untested
+nact_window.cpp	108	void NACT::init_windows	case 2: text_w[i].reset(0, 0, 639, 399, false, false); break;	upstream	untested
+nact_window.cpp	109	void NACT::init_windows	case 3: text_w[i].reset(48, 350, 592, 397, false, false); break;	upstream	untested
+nact_window.cpp	111	void NACT::init_windows	switch (i) {	upstream	untested
+nact_window.cpp	112	void NACT::init_windows	default:	upstream	untested
+nact_window.cpp	113	void NACT::init_windows	case 0: menu_w[i].reset(416, 24, 592, 248, true, true); break;	upstream	untested
+nact_window.cpp	114	void NACT::init_windows	case 1: menu_w[i].reset(32, 16, 192, 216, true, true); break;	upstream	untested
+nact_window.cpp	115	void NACT::init_windows	case 2: menu_w[i].reset(448, 16, 608, 216, true, true); break;	upstream	untested
+nact_window.cpp	116	void NACT::init_windows	case 3: menu_w[i].reset(32, 256, 192, 400, true, true); break;	upstream	untested
+nact_window.cpp	117	void NACT::init_windows	case 4: menu_w[i].reset(448, 256, 608, 400, true, true); break;	upstream	untested
+nact_window.cpp	120	void NACT::init_windows	case GameId::GAKUEN_KING:	upstream	untested
+nact_window.cpp	121	void NACT::init_windows	switch (i) {	upstream	untested
+nact_window.cpp	122	void NACT::init_windows	default:	upstream	untested
+nact_window.cpp	123	void NACT::init_windows	case 0: text_w[i].reset(112, 310, 623, 391, false, false); break;	upstream	untested
+nact_window.cpp	124	void NACT::init_windows	case 1: text_w[i].reset(48, 310, 591, 391, false, false); break;	upstream	untested
+nact_window.cpp	125	void NACT::init_windows	case 2: text_w[i].reset(0, 0, 639, 391, false, false); break;	upstream	untested
+nact_window.cpp	126	void NACT::init_windows	case 3: text_w[i].reset(24, 310, 183, 391, false, false); break;	upstream	untested
+nact_window.cpp	127	void NACT::init_windows	case 4: text_w[i].reset(464, 310, 623, 391, false, false); break;	upstream	untested
+nact_window.cpp	129	void NACT::init_windows	switch (i) {	upstream	untested
+nact_window.cpp	130	void NACT::init_windows	default:	upstream	untested
+nact_window.cpp	131	void NACT::init_windows	case 0: menu_w[i].reset(416, 24, 591, 248, true, true); break;	upstream	untested
+nact_window.cpp	132	void NACT::init_windows	case 1: menu_w[i].reset(32, 16, 191, 216, true, true); break;	upstream	untested
+nact_window.cpp	133	void NACT::init_windows	case 2: menu_w[i].reset(448, 16, 607, 216, true, true); break;	upstream	untested
+nact_window.cpp	134	void NACT::init_windows	case 3: menu_w[i].reset(32, 223, 191, 383, true, true); break;	upstream	untested
+nact_window.cpp	135	void NACT::init_windows	case 4: menu_w[i].reset(448, 223, 607, 383, true, true); break;	upstream	untested
+nact_window.cpp	138	void NACT::init_windows	default:	upstream	untested
+nact_window.cpp	150	void NACT::clear_text_window	if (erase) {	upstream	untested
+nact_window.cpp	151	void NACT::clear_text_window	if (w.frame && ags->is_faded()) {	upstream	untested
+nact_window.cpp	194	void NACT::open_text_window	if (game_id.is(GameId::PROG_CD) && !erase) {	upstream	untested
+nact_window.cpp	200	void NACT::open_text_window	if (w.save) {	upstream	untested
+nact_window.cpp	204	void NACT::open_text_window	if (erase) {	upstream	untested
+nact_window.cpp	223	void NACT::close_text_window	if (w.save) {	upstream	untested
+nact_window.cpp	227	void NACT::close_text_window	if (w.save && w.screen) {	upstream	untested
+nact_window.cpp	231	void NACT::close_text_window	if (update) {	upstream	untested
+nact_window.cpp	247	void NACT::draw_menu_lines	for (const std::u16string& line : menu_lines) {	upstream	untested
+nact_window.cpp	256	int NACT::menu_window_bottom	if (menu_fix)	upstream	untested
+nact_window.cpp	275	void NACT::open_menu_window	if (w.save) {	upstream	untested
+nact_window.cpp	304	void NACT::close_menu_window	if (w.save && w.screen) {	upstream	untested
+nact_window.cpp	312	void NACT::get_menu_window_rect	if (sx) *sx = w.sx;	upstream	untested
+nact_window.cpp	313	void NACT::get_menu_window_rect	if (sy) *sy = w.sy;	upstream	untested
+nact_window.cpp	314	void NACT::get_menu_window_rect	if (ex) *ex = w.ex;	upstream	untested
+nact_window.cpp	315	void NACT::get_menu_window_rect	if (ey) *ey = w.ey;	upstream	untested
+nact_window.cpp	320	int NACT::calculate_menu_max	if (game_id.is(GameId::INTRUDER))	upstream	untested
+nact_window.cpp	322	int NACT::calculate_menu_max	if (game_id.is(GameId::GAKUEN_SENKI))	upstream	untested
+nact_window.cpp	332	void NACT::load_display_state	if (!ags->palette_bank) {	upstream	untested
+nact_window.cpp	341	void NACT::load_display_state	for (int i = 0; i < 10; i++) {	upstream	untested
+nact_window.cpp	352	void NACT::load_display_state	for (int i = 0; i < 10; i++) {	upstream	untested
+nact_window.cpp	376	void NACT::save_display_state	for (int i = 0; i < 10; i++) {	upstream	untested
+nact_window.cpp	386	void NACT::save_display_state	for (int i = 0; i < 10; i++) {	upstream	untested
+nact_window.cpp	400	void NACT::draw_box	if (index == 0) {	upstream	untested
+nact_window.cpp	407	void NACT::draw_box	if (1 <= index && index <= 10) {	upstream	untested
