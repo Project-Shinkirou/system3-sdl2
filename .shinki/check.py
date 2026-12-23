@@ -1,9 +1,12 @@
 """No game or VM session. Inspect a staged Windows package."""
 import ctypes as c
 from pathlib import Path
-import json, os, hashlib
-root=Path('.local/package').resolve()
+import json, os, hashlib, zipfile
+root=Path('.local/windows-x64').resolve()
 manifest=json.loads((root/'core.json').read_bytes())
+with zipfile.ZipFile('.local/system3-sdl2.zip') as z:
+    assert sorted(z.namelist())==sorted(['core.json']+[i['path'] for i in manifest['files']])
+    assert all(z.read(n)==(root/n).read_bytes() for n in z.namelist())
 for item in manifest['files']:
     assert hashlib.sha256((root/item['path']).read_bytes()).hexdigest()==item['sha256']
 class B(c.Structure):

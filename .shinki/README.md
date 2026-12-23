@@ -26,3 +26,9 @@ branches.txt indexes upstream NACT dispatch and conditional statements by source
 Initialize deps/ymfm. Put the pinned CoreKit checkout in .local/kit. Extract upstream CMake's SDL2 2.32.10 and SDL2_ttf 2.24.0 VC archives under .local/deps. Configure with cmake -S .shinki -B .local/build -A x64 and set CMAKE_PREFIX_PATH to the two extracted package roots. Build cmake --build .local/build --config Release -j2 while holding the shared workspace build lock. Run python .shinki/package.py from a clean commit and python .shinki/check.py. Use Manager headless with --audio-device nullaudiodevice and an isolated user profile for any future test.
 
 Web cross build uses emcmake cmake -S .shinki -B .local/web followed by cmake --build .local/web -j1. Pass core.js and core_bg.wasm from that directory to Manager Platforms/Web/web.py package_core with .shinki/web.json. Check real Worker load and save reopen before distributing. No CI or release authorization.
+
+## Windows checkpoint
+
+MSVC 19.52 x64 Release built with the workspace lock and -j2. The original compiled library is .local/build/Release/system3.dll. Packaging gives it the mandatory shinki_emu_ prefix. The artifact is .local/system3-sdl2.zip and the unpacked manifest is .local/windows-x64/core.json. Verify with .shinki/check.py.
+
+The independent shinki-emu-headless run command with --audio-device nullaudiodevice reached DLL open and returned status 8 (NO_MATCH) for an empty directory. Manager 0.7.0 headless rejects the same directory before loading the plugin (SHINKI_EMU_GAME_ENGINE_UNRECOGNIZED). Manager needs shared detection and family metadata. No game, audio playback or rendered-frame claim. Private candidate only, no organization fork identity or release receipt.
