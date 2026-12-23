@@ -2,7 +2,7 @@
 
 Base [kichikuou/system3-sdl2](https://github.com/kichikuou/system3-sdl2) 2a2c6f836709345894d16ae1cca1caa0460de9e0 (1.9.0), ymfm 10c72f79bea3e0ab66af32d4295519aa17e6ea0. CoreKit c727bf162d479431254d859184dfad5d27778a6a, generated shinki_emu.h v4 layout 53484b4900040002. Manager source cac5153548799df73fe255dc852dc4f1f67525a4. Use ABI-v4.md and the header over the older v3 English page.
 
-The original COPYING.txt contains GPL v2. readme.txt mentions GPL. Do not assume a later-version grant. The default MTLc3m font carries Apache 2.0 terms. Review compatibility and font redistribution before publication. SDL2 and SDL2_ttf include separate license files. Keep ymfm BSD notices, dr_mp3 and stb_vorbis notices and review transitive FreeType and other binary terms and corresponding source. This candidate is private. No MDA banks, games or original saves are packaged.
+The original COPYING.txt contains GPL v2. readme.txt mentions GPL. Do not assume a later-version grant. The upstream font stays in the original source tree. Adapter builds require independent font resources. See AUDIT.md. SDL2 and SDL2_ttf include separate license files. Keep ymfm BSD notices, dr_mp3 and stb_vorbis notices and review transitive FreeType and other binary terms and corresponding source. This candidate is private. No MDA banks, games or original saves are packaged.
 
 ## Recognition and coverage
 
@@ -16,10 +16,10 @@ branches.txt indexes upstream NACT dispatch and conditional statements by source
 | Graphics | Original AGS decoders, palette, scrolling, scanline and fade via SDL2 software renderer, RGBA8 frame leases | CPU only. Default 640x400 or 582x424, no GPU scene |
 | Input | CoreKit physical/logical keys, mouse buttons, cursor, wheel, focus and pointer cancellation | Host maps touch. Standalone gamepad and platform menus remain outside plugin |
 | Text | Original Shift_JIS/Unicode and system3.ini font selection, TTF, optional UTF-8 caption v1 | No translation writeback |
-| Audio | Original MAKO FM via ymfm, PCM and playlist MP3/Ogg/WAV, conversion 44.1 kHz S16 to 48 kHz stereo f32, CoreKit audio_output | Physical RtMidi remains standalone. No external device in plugin |
+| Audio | Original MAKO FM via ymfm, PCM and playlist MP3/Ogg/WAV, conversion 44.1 kHz S16 to 48 kHz stereo f32, CoreKit audio_output | Interactive desktop builds can opt into original RtMidi. Default builds use only CoreKit audio and warn on MIDI fallback |
 | Files | Read game relative data. Save ASLEEP, PSLEEP and skip data under host data/system3-sdl2/id or LOCALAPPDATA/ShinkiEMU/system3-sdl2/id, HOME/.local/share equivalent on Unix | ini cannot override save location. Same release ID shares a save namespace across installations |
-| Worker | CoreKit session.cpp, bindings.js, portable.js, Asyncify fibers, synchronous bounded reads, save/ grant and 48 kHz audio feedback | Emscripten unavailable, uncompiled. Upstream standalone Web shell retained |
-| Native platforms | Windows MSVC SDL2 build. CMake Unix path needs SDL2 and SDL2_ttf config packages and a deployable font path | No Linux, macOS, iOS, Android, Switch, ARM or SDL3 plugin build evidence. Original standalone targets retained |
+| Worker | CoreKit session.cpp, bindings.js, portable.js, Asyncify fibers, synchronous bounded reads, save/ grant and 48 kHz audio feedback | See AUDIT.md for the private build status. Upstream standalone Web shell retained |
+| Native platforms | Windows MSVC SDL2 build. CMake Unix path needs SDL2 and SDL2_ttf config packages and an installed or user-supplied Japanese font | No Linux, macOS, iOS, Android, Switch, ARM or SDL3 plugin build evidence. Original standalone targets retained |
 
 ## Local builds from repository root
 
@@ -27,7 +27,7 @@ Initialize deps/ymfm. Put the pinned CoreKit checkout in .local/kit. Extract ups
 
 Web cross build uses emcmake cmake -S .shinki -B .local/web followed by cmake --build .local/web -j1. Pass core.js and core_bg.wasm from that directory to Manager Platforms/Web/web.py package_core with .shinki/web.json. Check real Worker load and save reopen before distributing. No CI or release authorization.
 
-## Windows checkpoint
+## Initial Windows checkpoint (dafc5ff5, superseded font policy)
 
 MSVC 19.52 x64 Release built with the workspace lock and -j2. The original compiled library is .local/build/Release/system3.dll. Packaging gives it the mandatory shinki_emu_ prefix. The artifact is .local/system3-sdl2.zip and the unpacked manifest is .local/windows-x64/core.json. Verify with .shinki/check.py.
 

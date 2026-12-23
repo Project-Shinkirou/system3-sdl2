@@ -23,7 +23,6 @@
 #undef ERROR
 #include <windows.h>
 #undef ERROR
-extern "C" IMAGE_DOS_HEADER __ImageBase;
 #define EXPORT __declspec(dllexport)
 #else
 #define EXPORT __attribute__((visibility("default")))
@@ -54,14 +53,14 @@ static fs::path path(B x){
 static fs::path scoped(const fs::path& root,const char* name){
     auto rel=fs::u8path(name);
 #ifdef _WIN32
-    for(auto& part:rel){
+    for(const auto& part:rel){
         auto& text=part.native();
         if(!text.empty()&&part!="."&&(text.back()==L'.'||text.back()==L' '))return {};
     }
 #endif
     if(rel.empty()||rel.has_root_path()||strchr(name,':')) return {};
     auto p=root;
-    for(auto& part:rel){
+    for(const auto& part:rel){
         if(part=="..") return {};
         p/=part;
         std::error_code ec;
@@ -246,16 +245,33 @@ FILE* core_file(const char* name,const char* mode,bool save){
 }
 sdl::IOStream* open_file(const char* name){return SDL_RWFromFile(core_path(name).c_str(),"rb");}
 sdl::IOStream* open_resource(const char* name,const char* type){
+    // Only the original engine's fixed resource names enter this path.
+    if(!strcmp(type,"mda"))return open_file((std::string("mda/")+name).c_str());
     if(strcmp(type,"fonts")||strcmp(name,FONT_RESOURCE_NAME))return nullptr;
+    if(auto file=open_file("fonts/" FONT_RESOURCE_NAME))return file;
+    if(auto file=open_file(FONT_RESOURCE_NAME))return file;
+#ifndef __EMSCRIPTEN__
+    auto supplied=current->save.parent_path()/"fonts"/FONT_RESOURCE_NAME;
+    if(fs::is_regular_file(supplied))return SDL_RWFromFile(supplied.u8string().c_str(),"rb");
 #ifdef _WIN32
-
-    auto module=(HMODULE)&__ImageBase;
-    auto res=FindResourceA(module,MAKEINTRESOURCEA(101),MAKEINTRESOURCEA(10));
-    if(!res)return nullptr;
-    return SDL_RWFromConstMem(LockResource(LoadResource(module,res)),SizeofResource(module,res));
+    wchar_t windows[MAX_PATH];
+    auto n=GetWindowsDirectoryW(windows,MAX_PATH);
+    if(n&&n<MAX_PATH){
+        for(auto file:{"msgothic.ttc","meiryo.ttc","YuGothM.ttc","msyh.ttc"}){
+            auto installed=fs::path(windows)/"Fonts"/file;
+            if(auto stream=SDL_RWFromFile(installed.u8string().c_str(),"rb"))return stream;
+        }
+    }
+#elif defined(__APPLE__)
+    if(auto file=SDL_RWFromFile("/System/Library/Fonts/ヒラギノ角ゴシック W3.ttc","rb"))return file;
 #else
-    return SDL_RWFromFile(SYSTEM3_FONT,"rb");
+    for(auto file:{"/system/fonts/NotoSansCJK-Regular.ttc",
+                   "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+                   "/usr/share/fonts/truetype/takao-gothic/TakaoPGothic.ttf"})
+        if(auto stream=SDL_RWFromFile(file,"rb"))return stream;
 #endif
+#endif
+    sys_error("Supply a Japanese font via system3.ini fontfile or fonts/" FONT_RESOURCE_NAME);
 }
 [[noreturn]] void sys_error(const char* fmt,...){
     char buf[512];va_list args;va_start(args,fmt);vsnprintf(buf,sizeof buf,fmt,args);va_end(args);
@@ -272,6 +288,9 @@ static void run(Runtime* r){
         FILEIO::set_savedir(r->save.u8string());
         Config config(0,nullptr);
         config.game_id=r->id;
+#ifndef USE_MIDI
+        if(!config.use_fm)sys_warning("Physical MIDI unavailable in this CoreKit build. Using upstream YMFM.");
+#endif
         texthook_set_suppression_list(config.texthook_suppressions.c_str());
         GameId game(config);
         r->screen=SDL_CreateRGBSurfaceWithFormat(0,size.width,size.height,32,SDL_PIXELFORMAT_RGBA32);
@@ -288,6 +307,11 @@ static void run(Runtime* r){
         }while(code==NACT_RESTART);
         r->audio.flush(r->audio.context);
     } catch(Cancelled&) {
+    } catch(const std::exception& error) {
+        memcpy(r->error.code,"system3.vm",10);r->error.code_len=10;
+        r->error.message_len=std::min(strlen(error.what()),sizeof r->error.message);
+        memcpy(r->error.message,error.what(),r->error.message_len);
+        r->state=ShinkiEmuSESSION_FAILED;
     } catch(...) {
         memcpy(r->error.code,"system3.vm",10);r->error.code_len=10;
         memcpy(r->error.message,"System3 execution failed",24);r->error.message_len=24;

@@ -633,10 +633,21 @@ struct MAKOMidi::Command {
 
 MAKOMidi::MAKOMidi(int device)
 {
-	initialize_midi(device);
+#ifdef SHINKI
+    // Explicit device only. Never auto-open port zero in a plugin.
+    if(device>=0)initialize_midi(device);
+    else WARNING("Physical MIDI requires explicit mididevice. Using YMFM.");
+#else
+    initialize_midi(device);
+#endif
 	if (midiout) {
-		thread = SDL_CreateThread(thread_main, "MAKOMidi", this);
 		queue_mutex = SDL_CreateMutex();
+        if(queue_mutex)thread = SDL_CreateThread(thread_main, "MAKOMidi", this);
+        if(!thread){
+            if(queue_mutex)SDL_DestroyMutex(queue_mutex);
+            queue_mutex=nullptr;
+            release_midi();
+        }
 	}
 	sdl::SetAtomicInt(&current_seq, 0);
 	sdl::SetAtomicInt(&current_loop, 0);

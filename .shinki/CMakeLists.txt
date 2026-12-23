@@ -13,9 +13,7 @@ if(EMSCRIPTEN)
  target_link_options(system3 PRIVATE --no-entry -sUSE_SDL=2 -sUSE_SDL_TTF=2
   -sASYNCIFY=1 -fexceptions -sALLOW_MEMORY_GROWTH=1 -sMODULARIZE=1 -sEXPORT_ES6=1
   -sEXPORT_NAME=createCore -sSTACK_SIZE=4194304 -sEXPORTED_RUNTIME_METHODS=FS,HEAPU8,UTF8ToString
-  -sEXPORTED_FUNCTIONS=_malloc,_free,_shinki_emu_query
-  --embed-file "${root}/resources/fonts/MTLc3m.ttf@/MTLc3m.ttf")
- target_compile_definitions(system3 PRIVATE SYSTEM3_FONT="/MTLc3m.ttf")
+  -sEXPORTED_FUNCTIONS=_malloc,_free,_shinki_emu_query)
  find_package(Python3 COMPONENTS Interpreter REQUIRED)
  add_custom_command(TARGET system3 POST_BUILD COMMAND "${Python3_EXECUTABLE}"
   "${CMAKE_CURRENT_SOURCE_DIR}/glue.py" "$<TARGET_FILE:system3>" "${bridge}")
@@ -36,10 +34,18 @@ find_package(SDL2_ttf CONFIG REQUIRED)
 target_link_libraries(system3 PRIVATE SDL2::SDL2 SDL2_ttf::SDL2_ttf)
 endif()
 
-if(WIN32)
- enable_language(RC)
- file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/font.rc" "101 RCDATA \"${root}/resources/fonts/MTLc3m.ttf\"\n")
- target_sources(system3 PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/font.rc")
-elseif(NOT EMSCRIPTEN)
- target_compile_definitions(system3 PRIVATE SYSTEM3_FONT="${root}/resources/fonts/MTLc3m.ttf")
+
+option(SYSTEM3_EXTERNAL_MIDI "Native interactive build with physical RtMidi output" OFF)
+if(SYSTEM3_EXTERNAL_MIDI)
+ if(EMSCRIPTEN OR ANDROID OR IOS)
+  message(FATAL_ERROR "External MIDI requires an interactive native desktop")
+ endif()
+ find_package(RtMidi CONFIG REQUIRED)
+ target_sources(system3 PRIVATE ${root}/src/sys/mako_midi.cpp)
+ target_compile_definitions(system3 PRIVATE USE_MIDI)
+ if(TARGET RtMidi::rtmidi)
+  target_link_libraries(system3 PRIVATE RtMidi::rtmidi)
+ else()
+  target_link_libraries(system3 PRIVATE rtmidi)
+ endif()
 endif()

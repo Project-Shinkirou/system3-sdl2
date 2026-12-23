@@ -1,11 +1,16 @@
 {
-  "plugin_id":"system3-sdl2",
-  "family_id":"alice-system123",
-  "display_name":"System3-sdl2",
-  "version":"0.1.0",
-  "target":"wasm32-unknown-emscripten",
-  "abi_layout":"53484b4900040002",
-  "license":"GPL-2.0",
-  "licenses":["COPYING.txt","deps/ymfm/LICENSE","resources/fonts/MTLc3m.ttf.license"],
-  "userFiles":["save/"]
+  "plugin_id": "system3-sdl2",
+  "family_id": "alice-system123",
+  "display_name": "System3-sdl2",
+  "version": "0.1.0",
+  "target": "wasm32-unknown-emscripten",
+  "abi_layout": "53484b4900040002",
+  "license": "GPL-2.0",
+  "licenses": [
+    "COPYING.txt",
+    "deps/ymfm/LICENSE"
+  ],
+  "userFiles": [
+    "save/"
+  ]
 }
