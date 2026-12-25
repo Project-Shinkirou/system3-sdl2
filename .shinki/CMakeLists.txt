@@ -19,6 +19,11 @@ if(EMSCRIPTEN)
   "${CMAKE_CURRENT_SOURCE_DIR}/glue.py" "$<TARGET_FILE:system3>" "${bridge}")
 else()
  add_library(system3 SHARED)
+ if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+  set_target_properties(system3 PROPERTIES
+    OUTPUT_NAME shinki_emu_system3_sdl2
+    LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/core")
+ endif()
 endif()
 target_sources(system3 PRIVATE adapter.cpp ${vm} ${ym}/ymfm_opn.cpp ${ym}/ymfm_adpcm.cpp ${ym}/ymfm_ssg.cpp
  ${root}/src/generic/nact_generic.cpp ${root}/src/generic/mako.cpp ${root}/src/config.cpp ${root}/src/fileio.cpp ${root}/src/encoding.cpp ${root}/src/texthook.cpp)
