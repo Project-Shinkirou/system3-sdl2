@@ -10,7 +10,7 @@ if(EMSCRIPTEN)
  add_executable(system3 "${bridge}/session.cpp")
  set_target_properties(system3 PROPERTIES SUFFIX ".mjs")
  target_compile_options(system3 PRIVATE -sUSE_SDL=2 -sUSE_SDL_TTF=2 -fexceptions)
- target_link_options(system3 PRIVATE --no-entry -sUSE_SDL=2 -sUSE_SDL_TTF=2
+ target_link_options(system3 PRIVATE --no-entry -lexports.js -sUSE_SDL=2 -sUSE_SDL_TTF=2
   -sASYNCIFY=1 -fexceptions -sALLOW_MEMORY_GROWTH=1 -sMODULARIZE=1 -sEXPORT_ES6=1
   -sEXPORT_NAME=createCore -sSTACK_SIZE=4194304 -sEXPORTED_RUNTIME_METHODS=FS,HEAPU8,UTF8ToString
   -sEXPORTED_FUNCTIONS=_malloc,_free,_shinki_emu_query)
