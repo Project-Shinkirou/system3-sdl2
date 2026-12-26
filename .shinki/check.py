@@ -16,7 +16,7 @@ class Api(c.Structure):
     _fields_=[('size',c.c_uint),('version',c.c_uint),('layout',c.c_uint64)]+[
         (k,c.c_void_p) for k in 'describe open input state cancel close extension'.split()]
 class Descriptor(c.Structure):
-    _fields_=[('header',c.c_uint64),('family',B),('plugin',B),('version',B),('rest',c.c_uint64*64)]
+    _fields_=[('header',c.c_uint64),('family',B),('plugin',B),('version',B),('behavior',c.c_void_p),('rest',c.c_uint64*64)]
 P=c.c_void_p
 with os.add_dll_directory(str(root)):
     dll=c.CDLL(str(root/manifest['library']))
@@ -29,6 +29,13 @@ d=Descriptor()
 assert c.CFUNCTYPE(c.c_int,P,P)(a.describe)(c.byref(d),None)==0
 assert manifest['runtime']['implementations']==[dict(plugin_id=d.plugin.read(),family_id=d.family.read())]
 assert manifest['version']==d.version.read()
+behavior = c.CFUNCTYPE(c.c_int, B, c.c_uint)(d.behavior)
+for key, version, expected in [(b'shinki.emu.cpu_surface', 1, 0),
+                               (b'shinki.emu.caption_output', 1, 0),
+                               (b'shinki.emu.caption_output', 2, 11),
+                               (b'shinki.emu.text_hook', 1, 1)]:
+    raw = c.create_string_buffer(key)
+    assert behavior(B(c.addressof(raw), len(key)), version) == expected
 ext=c.CFUNCTYPE(c.c_int,B,c.c_uint,P)(a.extension)
 def lookup(name,v,rc):
     raw=c.create_string_buffer(name)

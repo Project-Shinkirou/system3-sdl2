@@ -346,11 +346,16 @@ static int advance(S s,uint64_t tick,ShinkiEmuFrameIdentity* id,E*){
     return r.state==ShinkiEmuSESSION_FAILED?6:0;
 }
 #endif
+static int behavior(B name, uint32_t version) {
+    if (version && view(name) == "shinki.emu.caption_output")
+        return version == 1 ? ShinkiEmuOK : ShinkiEmuINCOMPATIBLE;
+    return shinki_cpu_behavior(name, version);
+}
 static int describe(ShinkiEmuDescriptor* d,E*){
     if(!d)return 2;
     static B format=bytes("adisk");
     *d={{sizeof(*d),4},bytes("alice-system123"),bytes("system3-sdl2"),bytes("0.1.0"),
-        shinki_cpu_behavior,&format,1,nullptr,0,bytes("System3-sdl2"),bytes("AliceSoft System 1/2/3"),{}};
+        behavior,&format,1,nullptr,0,bytes("System3-sdl2"),bytes("AliceSoft System 1/2/3"),{}};
     return 0;
 }
 static int probe(B directory,ShinkiEmuProbeResult* out,E*){
