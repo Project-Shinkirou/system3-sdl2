@@ -26,6 +26,10 @@ fn main() {
             .display()
     );
     for input in [
+        "COPYING.txt",
+        ".shinki/DISTRIBUTION.md",
+        ".shinki/source.json",
+        ".shinki/licenses",
         "src",
         "deps",
         ".shinki/adapter.cpp",
@@ -62,6 +66,11 @@ fn main() {
         "plugin_id":"system3-sdl2", "target":target,"artifact_kind":"native-shared","native_library":library,
         "resources":[],
         "licenses":[asset(root.join("COPYING.txt"),"licenses/COPYING.txt"),
+            asset(root.join(".shinki/DISTRIBUTION.md"),"licenses/DISTRIBUTION.md"),
+            asset(root.join(".shinki/source.json"),"licenses/source.json"),
+            asset(root.join(".shinki/licenses/CoreKit-MIT.txt"),"licenses/CoreKit-MIT.txt"),
+            asset(root.join(".shinki/licenses/CoreKit-APACHE.txt"),"licenses/CoreKit-APACHE.txt"),
+            asset(root.join(".shinki/licenses/CoreKit-GPL-3.0.txt"),"licenses/CoreKit-GPL-3.0.txt"),
             asset(root.join("deps/ymfm/LICENSE"),"licenses/ymfm/LICENSE"),
             asset(root.join("deps/dr_libs/dr_mp3.h"),"licenses/dr_libs/dr_mp3.h"),
             asset(root.join("deps/stb/stb_vorbis.h"),"licenses/stb/stb_vorbis.h")]

@@ -205,3 +205,7 @@ See [android/README.md](android/README.md).
 ### Nintendo Switch
 
 See [switch/README.md](switch/README.md).
+
+## ShinkiEMU distribution
+
+The upstream C++ engine is GPL-2.0-or-later. See the [license record and source requirements](.shinki/DISTRIBUTION.md).

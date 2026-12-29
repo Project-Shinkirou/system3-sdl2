@@ -2,7 +2,7 @@
 
 Base [kichikuou/system3-sdl2](https://github.com/kichikuou/system3-sdl2) 2a2c6f836709345894d16ae1cca1caa0460de9e0 (1.9.0), ymfm 10c72f79bea3e0ab66af32d4295519aa17e6ea0. Historical local baseline used CoreKit c727bf162d479431254d859184dfad5d27778a6a, generated shinki_emu.h v4 layout 53484b4900040002. Manager source cac5153548799df73fe255dc852dc4f1f67525a4. Use ABI-v4.md and the header over the older v3 English page.
 
-The original COPYING.txt contains GPL v2. readme.txt mentions GPL. Do not assume a later-version grant. The upstream font stays in the original source tree. Adapter builds require independent font resources. See AUDIT.md. SDL2 and SDL2_ttf include separate license files. Keep ymfm BSD notices, dr_mp3 and stb_vorbis notices and review transitive FreeType and other binary terms and corresponding source. The candidate job does not distribute a binary. No MDA banks, games or original saves are packaged.
+[Upstream confirmation](https://github.com/kichikuou/system3-sdl2/issues/39#issuecomment-8132768966) establishes GPL-2.0-or-later for the C++ engine. See [DISTRIBUTION.md](DISTRIBUTION.md) for the combined build, dependency notices and corresponding source requirements. No fonts, games, MDA banks or saves are distributed.
 
 ## Recognition and coverage
 
@@ -28,7 +28,11 @@ core-ci.yml in candidate-only mode. The Linux x86-64 job checks the
 native ABI v4 descriptor and the dependency and license closure. It
 does not stage a release, upload binaries, create tags or update a catalog.
 Cargo version 0.0.0 identifies the unpublished build helper. The adapter
-still reports its own 0.1.0 version.
+still reports its own 0.1.0 version. This is a private test identifier.
+The upstream version is 1.9.0. A first external release would use
+1.9.0-shinki-1 if sequence 1 is approved and remains unused. Bind the
+reviewed attribution to the final commit with CoreKit before staging.
+No sequence is allocated by this document.
 
 On Ubuntu 24.04 install CMake, Ninja, GCC, Rust, Python 3, pax-utils,
 python3-pyelftools, libsdl2-dev and libsdl2-ttf-dev.
@@ -54,4 +58,4 @@ Web cross build uses emcmake cmake -S .shinki -B .local/web followed by cmake --
 
 MSVC 19.52 x64 Release built with the workspace lock and -j2. The original compiled library is .local/build/Release/system3.dll. Packaging gives it the mandatory shinki_emu_ prefix. The artifact is .local/system3-sdl2.zip and the unpacked manifest is .local/windows-x64/core.json. Verify with .shinki/check.py.
 
-The independent shinki-emu-headless run command with --audio-device nullaudiodevice reached DLL open and returned status 8 (NO_MATCH) for an empty directory. Manager 0.7.0 headless rejects the same directory before loading the plugin (SHINKI_EMU_GAME_ENGINE_UNRECOGNIZED). Manager 0.8.1 added shared detection. No game, audio playback or rendered-frame claim. Private candidate only, no organization fork identity or release receipt.
+The independent shinki-emu-headless run command with --audio-device nullaudiodevice reached DLL open and returned status 8 (NO_MATCH) for an empty directory. Manager 0.7.0 headless rejects the same directory before loading the plugin (SHINKI_EMU_GAME_ENGINE_UNRECOGNIZED). Manager 0.8.0 includes shared detection for alice-system123. No game, audio playback or rendered-frame claim. Private candidate only, no organization fork identity or release receipt.

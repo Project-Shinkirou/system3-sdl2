@@ -5,12 +5,32 @@
   "version": "0.1.0",
   "target": "wasm32-unknown-emscripten",
   "abi_layout": "53484b4900040002",
-  "license": "GPL-2.0",
+  "license": "GPL-3.0-only",
   "licenses": [
     "COPYING.txt",
-    "deps/ymfm/LICENSE"
+    "deps/ymfm/LICENSE",
+    "deps/dr_libs/dr_mp3.h",
+    "deps/stb/stb_vorbis.h",
+    ".shinki/DISTRIBUTION.md",
+    ".shinki/source.json",
+    ".shinki/licenses/CoreKit-MIT.txt",
+    ".shinki/licenses/CoreKit-APACHE.txt",
+    ".shinki/licenses/CoreKit-GPL-3.0.txt",
+    ".shinki/licenses/web-FTL.txt",
+    ".shinki/licenses/web-SDL2.txt",
+    ".shinki/licenses/web-SDL2_ttf.txt",
+    ".shinki/licenses/web-compiler-rt.txt",
+    ".shinki/licenses/web-emscripten.txt",
+    ".shinki/licenses/web-harfbuzz.txt",
+    ".shinki/licenses/web-libcxx.txt",
+    ".shinki/licenses/web-libcxxabi.txt",
+    ".shinki/licenses/web-libunwind.txt",
+    ".shinki/licenses/web-llvm-libc.txt",
+    ".shinki/licenses/web-musl.txt",
+    ".shinki/licenses/web-zlib.txt"
   ],
   "userFiles": [
     "save/"
-  ]
+  ],
+  "engine_license": "GPL-2.0-or-later"
 }

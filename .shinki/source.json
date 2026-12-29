@@ -1,0 +1,13 @@
+{
+  "plugin_id": "system3-sdl2",
+  "upstream_identity": {
+    "repo": "https://github.com/kichikuou/system3-sdl2",
+    "ref_kind": "tag",
+    "ref_name": "v1.9.0",
+    "commit": "2a2c6f836709345894d16ae1cca1caa0460de9e0"
+  },
+  "engine_license": "GPL-2.0-or-later",
+  "authority": "https://github.com/kichikuou/system3-sdl2/issues/39#issuecomment-8132768966",
+  "corekit_revision": "75a344142dff795d7978b09b820eb8bed7922f78",
+  "source_requirements": "DISTRIBUTION.md"
+}

@@ -20,9 +20,16 @@ out = work / 'windows-x64'
 out.mkdir(exist_ok=True)
 sources = {
     'shinki_emu_system3_sdl2.dll': work/'build/Release/system3.dll',
+    'dr_mp3.h': Path('deps/dr_libs/dr_mp3.h'),
+    'stb_vorbis.h': Path('deps/stb/stb_vorbis.h'),
+    'DISTRIBUTION.md': Path('.shinki/DISTRIBUTION.md'),
+    'source.json': Path('.shinki/source.json'),
     'COPYING.txt': Path('COPYING.txt'),
     'ymfm-license.txt': Path('deps/ymfm/LICENSE'),
 }
+for name in ('CoreKit-GPL-3.0.txt', 'CoreKit-APACHE.txt', 'CoreKit-MIT.txt',
+             'win-FTL.txt', 'win-harfbuzz.txt'):
+    sources[name] = Path('.shinki/licenses')/name
 for dep,version in [('SDL2','2.32.10'),('SDL2_ttf','2.24.0')]:
     root = work/'deps'/f'{dep}-{version}'
     sources[dep+'.dll'] = root/'lib/x64'/f'{dep}.dll'

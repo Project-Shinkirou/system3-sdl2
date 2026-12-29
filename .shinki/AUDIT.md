@@ -2,7 +2,7 @@
 
 ## Rights and font handling
 
-Upstream 2a2c6f836709345894d16ae1cca1caa0460de9e0 supplies the June 1991 GPL v2 text in COPYING.txt. readme.txt line 1 asks for GPL treatment without naming a version. A search of src/ found no explicit only or later election for this C++ implementation. The sample notice in COPYING.txt is template text. Android GameActivity.kt and Launcher.kt explicitly say version 2 or later. Neither header applies that choice to every C++ contributor. Do not relabel the project or infer permission to publish. Keep the original files intact and obtain clarification before release.
+[Upstream confirmation](https://github.com/kichikuou/system3-sdl2/issues/39#issuecomment-8132768966) establishes GPL-2.0-or-later for the C++ engine. See [DISTRIBUTION.md](DISTRIBUTION.md) for the combined build, dependency notices and corresponding source requirements. No fonts, games, MDA banks or saves are distributed.
 
 The upstream resources/fonts/MTLc3m.ttf SHA-256 is b9e87fd7e4e5112b7bcc8c3486c19a23379e4520b36b5c049ecfd40731556a51. The sfnt name records identify MotoyaLCedar 1.01, Copyright(C)2010 MOTOYA CO.,LTD., Apache License 2.0. Its adjacent notice lists the Android Open Source Project 2005–2008 and includes Apache 2.0. These records do not independently establish the complete provenance chain. Original src/win/resource.rc includes it as a font resource. The old candidate linked RCDATA 101 into the DLL and requested --embed-file in Emscripten. These were data resources read by SDL_ttf. [ASF compatibility guidance](https://www.apache.org/licenses/GPL-compatibility.html) raises GPLv2 concerns for combined works. No conclusion about aggregation or derivative status is necessary to remove both embedding steps.
 
@@ -14,7 +14,7 @@ The desktop interactive CMake option SYSTEM3_EXTERNAL_MIDI=ON requires a separat
 
 CoreKit c727bf16 has PCM audio_output but no hardware MIDI endpoint. For consistent VM output with null audio, browser and mobile, request optional host MIDI synthesis with reset, timestamped short messages and SysEx, explicit device/patch selection, rendered 48 kHz stereo blocks for the existing mixer, pause/cancel and a clock shared with PCM. Alternatively require a separately consented physical MIDI service for desktop only. Physical hardware cannot be inferred from the PCM callback. The original MIDI timing thread is unsuitable for a single-threaded Worker without scheduling adaptation.
 
-Windows x64 uses the existing MSVC project and interactive MIDI is untested without RtMidi. Linux and macOS have SDL2 config-package source paths only. Android upstream uses SDL3 and JNI. The candidate uses SDL2 and has no validated Android loader, asset integration or package. There is no tested iOS static registration, sandboxed storage path, framework or signing build. No Web, native mobile, or rendering acceptance follows from CMake configuration. No ADISK.DAT in E:/Games, no game or surrogate execution.
+Windows x64 uses the existing MSVC project and interactive MIDI is untested without RtMidi. Linux x86-64 has a separate candidate check. macOS has an untested SDL2 config-package path. Android upstream uses SDL3 and JNI. The candidate uses SDL2 and has no validated Android loader, asset integration or package. There is no tested iOS static registration, sandboxed storage path, framework or signing build. No Web, native mobile, or rendering acceptance follows from CMake configuration. No ADISK.DAT in E:/Games, no game or surrogate execution.
 
 ## Web build
 
