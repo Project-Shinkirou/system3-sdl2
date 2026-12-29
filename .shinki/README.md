@@ -28,11 +28,10 @@ core-ci.yml in candidate-only mode. The Linux x86-64 job checks the
 native ABI v4 descriptor and the dependency and license closure. It
 does not stage a release, upload binaries, create tags or update a catalog.
 Cargo version 0.0.0 identifies the unpublished build helper. The adapter
-still reports its own 0.1.0 version. This is a private test identifier.
-The upstream version is 1.9.0. A first external release would use
-1.9.0-shinki-1 if sequence 1 is approved and remains unused. Bind the
-reviewed attribution to the final commit with CoreKit before staging.
-No sequence is allocated by this document.
+reports 1.9.0-shinki-1. CoreKit binds both release packages to the same
+upstream tag, adapter Git revision and sequence in .shinki/attribution.json.
+The release build uses the locked Cargo producer for Windows x64 and
+the Manager Web packager for Emscripten. Linux remains candidate-only.
 
 On Ubuntu 24.04 install CMake, Ninja, GCC, Rust, Python 3, pax-utils,
 python3-pyelftools, libsdl2-dev and libsdl2-ttf-dev.

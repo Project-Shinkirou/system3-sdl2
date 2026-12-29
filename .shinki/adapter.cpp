@@ -354,7 +354,7 @@ static int behavior(B name, uint32_t version) {
 static int describe(ShinkiEmuDescriptor* d,E*){
     if(!d)return 2;
     static B format=bytes("adisk");
-    *d={{sizeof(*d),4},bytes("alice-system123"),bytes("system3-sdl2"),bytes("0.1.0"),
+    *d={{sizeof(*d),4},bytes("alice-system123"),bytes("system3-sdl2"),bytes("1.9.0-shinki-1"),
         behavior,&format,1,nullptr,0,bytes("System3-sdl2"),bytes("AliceSoft System 1/2/3"),{}};
     return 0;
 }

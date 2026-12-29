@@ -18,7 +18,7 @@ The engine remains available under GPL-2.0-or-later separately.
 ## Inputs and notices
 
 * https://github.com/Project-Shinkirou/ShinkiEMU-CoreKit at
-  75a344142dff795d7978b09b820eb8bed7922f78 supplies the ABI and browser SDK.
+  df6b96652c9a7f23f2545df878a3d6420396ad05 supplies the ABI and browser SDK.
 * https://github.com/aaronsgiles/ymfm at 10c72f79bea3e0ab66af32d4295519aa17e6ea0f
   carries BSD-3-Clause. The bundled dr_mp3.h (including minimp3) and
   stb_vorbis.h retain their complete license alternatives in the headers.

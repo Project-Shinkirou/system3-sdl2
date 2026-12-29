@@ -1,5 +1,10 @@
-"""Read-only Linux build. CoreKit consumes the Cargo log and validates closure."""
+"""System3-sdl2 producer. CoreKit consumes the Cargo log and validates closure."""
 import argparse
+import hashlib
+import shutil
+import sys
+import urllib.request
+import zipfile
 import json
 import os
 from pathlib import Path
@@ -9,13 +14,63 @@ ROOT = Path(__file__).resolve().parents[1]
 TARGET = "x86_64-unknown-linux-gnu"
 
 
+WINDOWS = "x86_64-pc-windows-msvc"
+WEB = "wasm32-unknown-emscripten"
+SDL = {
+    "SDL2-2.32.10": "af347939395a58b365846aaea27391e69f9ec9d4dd650d6ac40802159b418a6e",
+    "SDL2_ttf-2.24.0": "2dea8ea01e04756ead27e196a681034ed71342562a75b512ea279fcdfde83307",
+}
+
+
+def prepare_windows(out):
+    bases, runtime, licenses = [], [], []
+    for package, digest in SDL.items():
+        name, version = package.split("-")
+        filename = f"{name}-devel-{version}-VC.zip"
+        archive = out / filename
+        if not archive.exists():
+            repo = name.replace("2", "")
+            url = f"https://github.com/libsdl-org/{repo}/releases/download/release-{version}/{filename}"
+            urllib.request.urlretrieve(url, archive)
+        if hashlib.sha256(archive.read_bytes()).hexdigest() != digest:
+            raise ValueError(filename)
+        with zipfile.ZipFile(archive) as z:
+            z.extractall(out)
+        base = out / package
+        bases.append(base.as_posix())
+        runtime.append(str(base / "lib/x64" / (name + ".dll")))
+        licenses.append(dict(source=str(base / "LICENSE.txt"), dest=f"licenses/{name}.txt"))
+    for notice in ("win-FTL.txt", "win-harfbuzz.txt"):
+        licenses.append(dict(source=str(ROOT / ".shinki/licenses" / notice), dest="licenses/" + notice))
+    os.environ["SYSTEM3_SDL_PREFIX"] = ";".join(bases)
+    return dict(runtime=runtime, licenses=licenses, package_files=[], ndk_openmp=False)
+
+
+def build_web(out):
+    sys.path.insert(0, str(Path(os.environ["SHINKI_WEB_MANAGER"]) / "Platforms/Web"))
+    import web
+    build = out / "wasm"
+    subprocess.run(["emcmake", "cmake", "-G", "Ninja", "-S", ".shinki", "-B", build,
+                    "-Dkit=" + os.environ["SHINKI_COREKIT_ROOT"], "-DCMAKE_BUILD_TYPE=Release",
+                    "-DCMAKE_CXX_FLAGS_RELEASE=-O1 -DNDEBUG"], check=True)
+    subprocess.run(["cmake", "--build", build, "-j2"], check=True)
+    web.package_core(ROOT, ROOT / ".shinki/web.json", build, out, "https://localhost")
+    shutil.copyfile(out / "v2/system3-sdl2-web.zip", out / "core.zip")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--target", required=True, choices=[TARGET])
+    parser.add_argument("--target", required=True, choices=[TARGET, WINDOWS, WEB])
     parser.add_argument("--mode", required=True, choices=["standalone"])
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
-    if os.environ.get("GITHUB_ACTIONS") == "true":
+    args.out = args.out.resolve()
+    args.out.mkdir(parents=True, exist_ok=True)
+    if args.target == WEB:
+        return build_web(args.out)
+    if args.target == WINDOWS:
+        inputs = prepare_windows(args.out)
+    elif os.environ.get("GITHUB_ACTIONS") == "true":
         subprocess.run(["sudo", "apt-get", "install", "-y", "--no-install-recommends",
                         "pax-utils", "python3-pyelftools", "libsdl2-dev",
                         "libsdl2-ttf-dev"], check=True)
@@ -34,6 +89,9 @@ def main():
                and (Path(msg["out_dir"]) / "core-build.json").is_file()]
     report, = reports
     manifest = json.loads(report.read_bytes())
+    if args.target == WINDOWS:
+        report.with_name("native-inputs.json").write_text(json.dumps(inputs), encoding="utf-8")
+        return
     library = Path(manifest["native_library"])
     # Match the complete native descriptor against the reviewed candidate.
     runtime = json.loads((ROOT / ".shinki/runtime.json").read_bytes())
@@ -42,7 +100,7 @@ def main():
     subprocess.run(["cc", "-std=c11", "-I", kit / "Source/FamilyApi/shinki-emu-abi/include",
                     kit / "tools/core-ci/describe_core.c", "-ldl", "-o", describe], check=True)
     subprocess.run([describe, library, implementation["plugin_id"], implementation["family_id"],
-                    runtime["display_name"], "0.1.0"], check=True)
+                    runtime["display_name"], "1.9.0-shinki-1"], check=True)
     # Only offer ELF dependencies to CoreKit. Its resolver decides the final closure.
     deps = set()
     for image in [library]:

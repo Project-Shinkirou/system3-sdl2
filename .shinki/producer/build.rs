@@ -10,14 +10,16 @@ fn run(cmd: &mut Command) {
 
 fn main() {
     let target = env::var("TARGET").unwrap();
-    assert_eq!(target, "x86_64-unknown-linux-gnu");
+    let win = target == "x86_64-pc-windows-msvc";
+    assert!(win || target == "x86_64-unknown-linux-gnu");
     let root = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .join("../..")
-        .canonicalize()
-        .unwrap();
+        .ancestors()
+        .nth(2)
+        .unwrap()
+        .to_owned();
     let kit = PathBuf::from(env::var_os("SHINKI_COREKIT").expect("use .shinki/core-ci.py"));
     let out = PathBuf::from(env::var_os("OUT_DIR").unwrap());
-    let build = out.join("cmake");
+    let build = out.join("native");
     println!("cargo:rerun-if-env-changed=SHINKI_COREKIT");
     println!("cargo:rerun-if-changed=build.rs");
     println!(
@@ -38,30 +40,44 @@ fn main() {
     ] {
         println!("cargo:rerun-if-changed={}", root.join(input).display());
     }
-    run(Command::new("cmake")
+    let mut config = Command::new("cmake");
+    config
         .arg("-S")
         .arg(root.join(".shinki"))
         .arg("-B")
         .arg(&build)
-        .args([
-            "-G",
-            "Ninja",
-            "-DCMAKE_BUILD_TYPE=Release",
-            "-DCMAKE_CXX_STANDARD=17",
-        ])
-        .arg(format!("-Dkit={}", kit.display())));
+        .arg(format!("-Dkit={}", kit.display()));
+    if win {
+        println!("cargo:rerun-if-env-changed=SYSTEM3_SDL_PREFIX");
+        config.args(["-A", "x64"]).arg(format!(
+            "-DCMAKE_PREFIX_PATH={}",
+            env::var("SYSTEM3_SDL_PREFIX").unwrap()
+        ));
+    } else {
+        config.args(["-G", "Ninja", "-DCMAKE_BUILD_TYPE=Release"]);
+    }
+    run(&mut config);
     run(Command::new("cmake").arg("--build").arg(&build).args([
+        "--config",
+        "Release",
         "--parallel",
         "2",
         "--target",
         "system3",
     ]));
-    let asset =
-        |src: PathBuf, dest: &str| json!({"source":src.canonicalize().unwrap(),"dest":dest});
-    let library = build
-        .join("core/libshinki_emu_system3_sdl2.so")
-        .canonicalize()
-        .unwrap();
+    let asset = |src: PathBuf, dest: &str| json!({"source":src,"dest":dest});
+    let library = build.join(if win {
+        "Release/system3.dll"
+    } else {
+        "core/libshinki_emu_system3_sdl2.so"
+    });
+    let library = if win {
+        let dll = out.join("shinki_emu_system3_sdl2.dll");
+        fs::copy(&library, &dll).unwrap();
+        dll
+    } else {
+        library
+    };
     let report = json!({
         "plugin_id":"system3-sdl2", "target":target,"artifact_kind":"native-shared","native_library":library,
         "resources":[],

@@ -39,7 +39,7 @@ font = Path("resources/fonts/MTLc3m.ttf").read_bytes()
 if any(font in data for data in contents.values()):
     raise ValueError("Stale embedded font. Rebuild the private adapter before staging.")
 contents['source-commit.txt'] = commit
-manifest = dict(schema=SCHEMA_V2,plugin_id='system3-sdl2',version='0.1.0',
+manifest = dict(schema=SCHEMA_V2,plugin_id='system3-sdl2',version='1.9.0-shinki-1',
                 library='shinki_emu_system3_sdl2.dll',abi='shinki.emu.native.c.v4',runtime=runtime,
                 files=[dict(path=k,sha256=hashlib.sha256(v).hexdigest())
                        for k,v in sorted(contents.items())])

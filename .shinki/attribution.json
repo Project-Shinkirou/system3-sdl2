@@ -1,0 +1,10 @@
+{
+  "adapter_branch": "shinki",
+  "release_sequence": 1,
+  "upstream_identity": {
+    "repo": "https://github.com/kichikuou/system3-sdl2",
+    "ref_kind": "tag",
+    "ref_name": "v1.9.0",
+    "commit": "2a2c6f836709345894d16ae1cca1caa0460de9e0"
+  }
+}

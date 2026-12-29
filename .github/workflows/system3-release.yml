@@ -1,0 +1,35 @@
+name: Stage System3 release
+on:
+  workflow_dispatch:
+    inputs:
+      release:
+        type: choice
+        options: ['1.9.0-shinki-1']
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/shinki' && inputs.release == '1.9.0-shinki-1'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: x86_64-pc-windows-msvc
+            runner: windows-2022
+          - target: wasm32-unknown-emscripten
+            runner: ubuntu-24.04
+    uses: Project-Shinkirou/ShinkiEMU-CoreKit/.github/workflows/core-ci.yml@df6b96652c9a7f23f2545df878a3d6420396ad05
+    with:
+      corekit-rev: df6b96652c9a7f23f2545df878a3d6420396ad05
+      attribution: .shinki/attribution.json
+      upload: true
+      platform-setup: true
+      submodules: 'true'
+      runner: ${{ matrix.runner }}
+      target: ${{ matrix.target }}
+      mode: standalone
+      producer: system3-sdl2-producer
+      plugin-id: system3-sdl2
