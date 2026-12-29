@@ -1,3 +1,4 @@
 # GitHub release snapshots must not redistribute upstream runtime assets.
 resources/fonts/MTLc3m.ttf export-ignore
 resources/mda export-ignore
+test/scenario export-ignore
