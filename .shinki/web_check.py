@@ -14,7 +14,7 @@ def digest(data):
 subprocess.run(['git','diff','--exit-code','HEAD'], check=True)
 out = root/'.local/web-private'
 out.mkdir(exist_ok=True)
-entry = manager.package_core(root, root/'.shinki/web.json', root/'.local/web', out, 'https://localhost')
+entry = manager.package_core(root, root/'.shinki/web/web.json', root/'.local/web', out, 'https://localhost')
 archive = out/'v2/system3-sdl2-web.zip'
 assert digest(archive.read_bytes()) == entry['sha256']
 with zipfile.ZipFile(archive) as z:

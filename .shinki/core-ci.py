@@ -54,7 +54,7 @@ def build_web(out):
                     "-Dkit=" + os.environ["SHINKI_COREKIT_ROOT"], "-DCMAKE_BUILD_TYPE=Release",
                     "-DCMAKE_CXX_FLAGS_RELEASE=-O1 -DNDEBUG"], check=True)
     subprocess.run(["cmake", "--build", build, "-j2"], check=True)
-    web.package_core(ROOT, ROOT / ".shinki/web.json", build, out, "https://localhost")
+    web.package_core(ROOT, ROOT / ".shinki/web/web.json", build, out, "https://localhost")
     shutil.copyfile(out / "v2/system3-sdl2-web.zip", out / "core.zip")
 
 
