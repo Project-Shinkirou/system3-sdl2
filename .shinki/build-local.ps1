@@ -1,20 +1,22 @@
 # Run in a new PowerShell process in the candidate root. No SDK installation.
 param([ValidateSet('web','windows')][string]$Target='web',
-      [string]$Sdk='D:\Scoop\User\apps\emscripten\current')
+      [string]$Sdk=$env:EMSDK)
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path "$PSScriptRoot\..").Path
 Set-Location $root
-$lock=[IO.File]::Open((Join-Path (Split-Path $root) 'shinki-new-build.lock'),'OpenOrCreate','ReadWrite','None')
+New-Item -ItemType Directory -Force "$root/.local" | Out-Null
+$lock=[IO.File]::Open((Join-Path $root '.local/build.lock'),'OpenOrCreate','ReadWrite','None')
 try {
     if($Target -eq 'windows'){
-        cmake --build .local/build --config Release -j1
-        if($LASTEXITCODE){throw 'Windows build failed'}
-        python .shinki/package.py
-        if($LASTEXITCODE){throw 'Native staging failed'}
-        python .shinki/check.py
+        $kit = if ($env:SHINKI_COREKIT_ROOT) { $env:SHINKI_COREKIT_ROOT } else { "$root/.local/kit" }
+        $dest = Join-Path $root ('.local/candidate-' + [guid]::NewGuid().ToString('N'))
+        python -B .shinki/local-native.py $kit x86_64-pc-windows-msvc $dest
+        if($LASTEXITCODE){throw 'CoreKit staging failed'}
+        python -B .shinki/check.py "$dest/artifact"
         if($LASTEXITCODE){throw 'Native ABI failed'}
         return
     }
+    if (!$Sdk) { throw 'Set EMSDK or supply -Sdk for a Web build' }
     $em="$Sdk\upstream\emscripten"
     $env:EMSDK=$Sdk
     $env:EMSDK_PYTHON=(Get-Command python).Source

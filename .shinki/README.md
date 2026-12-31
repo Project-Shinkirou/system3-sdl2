@@ -49,7 +49,7 @@ Do not use them for publishing.
 
 ## Historical local builds from repository root
 
-Initialize deps/ymfm. Put the pinned CoreKit checkout in .local/kit. Extract upstream CMake's SDL2 2.32.10 and SDL2_ttf 2.24.0 VC archives under .local/deps. Configure with cmake -S .shinki -B .local/build -A x64 and set CMAKE_PREFIX_PATH to the two extracted package roots. Build cmake --build .local/build --config Release -j2 while holding the shared workspace build lock. Run python .shinki/package.py from a clean commit and python .shinki/check.py. Use Manager headless with --audio-device nullaudiodevice and an isolated user profile for any future test.
+Initialize deps/ymfm. Put the pinned CoreKit checkout in .local/kit. Extract upstream CMake's SDL2 2.32.10 and SDL2_ttf 2.24.0 VC archives under .local/deps. Configure with cmake -S .shinki -B .local/build -A x64 and set CMAKE_PREFIX_PATH to the two extracted package roots. Build cmake --build .local/build --config Release -j2 while holding the shared workspace build lock. Run the read-only System3 release workflow on the desired target for CoreKit staging and verification. Use Manager headless with --audio-device nullaudiodevice and an isolated user profile for any future test.
 
 Web cross build uses emcmake cmake -S .shinki -B .local/web followed by cmake --build .local/web -j1. Pass core.js and core_bg.wasm from that directory to Manager Platforms/Web/web.py package_core with .shinki/web/web.json. Check real Worker load and save reopen before distributing. The Linux candidate check does not authorize distribution.
 

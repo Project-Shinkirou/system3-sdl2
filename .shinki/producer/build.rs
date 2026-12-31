@@ -34,6 +34,7 @@ fn main() {
         ".shinki/licenses",
         "src",
         "deps",
+        ".shinki/web/web.json",
         ".shinki/adapter.cpp",
         ".shinki/CMakeLists.txt",
         ".shinki/hooks.h",

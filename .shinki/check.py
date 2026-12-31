@@ -2,9 +2,15 @@
 import ctypes as c
 from pathlib import Path
 import json, os, hashlib, zipfile
-root=Path('.local/windows-x64').resolve()
+import sys
+stage = Path(sys.argv[1]).resolve()
+archive, = stage.glob("*.zip")
+root = stage.parent / "windows-x64"
+root.mkdir()
+with zipfile.ZipFile(archive) as z:
+    z.extractall(root)
 manifest=json.loads((root/'core.json').read_bytes())
-with zipfile.ZipFile('.local/system3-sdl2.zip') as z:
+with zipfile.ZipFile(archive) as z:
     assert sorted(z.namelist())==sorted(['core.json']+[i['path'] for i in manifest['files']])
     assert all(z.read(n)==(root/n).read_bytes() for n in z.namelist())
 for item in manifest['files']:
@@ -28,7 +34,7 @@ assert (a.size,a.version,a.layout)==(c.sizeof(Api),4,0x53484b4900040002)
 d=Descriptor()
 assert c.CFUNCTYPE(c.c_int,P,P)(a.describe)(c.byref(d),None)==0
 assert manifest['runtime']['implementations']==[dict(plugin_id=d.plugin.read(),family_id=d.family.read())]
-assert manifest['version']==d.version.read()
+assert d.version.read() == json.loads(Path(".shinki/web/web.json").read_bytes())["version"]
 behavior = c.CFUNCTYPE(c.c_int, B, c.c_uint)(d.behavior)
 for key, version, expected in [(b'shinki.emu.cpu_surface', 1, 0),
                                (b'shinki.emu.caption_output', 1, 0),

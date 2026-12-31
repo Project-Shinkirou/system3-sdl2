@@ -2,7 +2,7 @@
   "plugin_id": "system3-sdl2",
   "family_id": "alice-system123",
   "display_name": "System3-sdl2",
-  "version": "1.9.0-shinki-1",
+  "version": "1.9.0-shinki-2",
   "target": "wasm32-unknown-emscripten",
   "abi_layout": "53484b4900040002",
   "license": "GPL-3.0-only",
