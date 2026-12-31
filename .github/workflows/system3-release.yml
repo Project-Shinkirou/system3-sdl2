@@ -1,31 +1,50 @@
-name: Stage System3 release
+name: CoreKit verification and release
+
 on:
+  push:
+    tags: ['*-shinki-*']
   workflow_dispatch:
     inputs:
-      release:
-        type: choice
-        options: ['1.9.0-shinki-1']
-        required: true
+      target:
+        description: Single target triple for a read-only check (defaults to the first reviewed target)
+        type: string
+        required: false
 
 permissions:
   contents: read
 
+concurrency:
+  group: corekit-${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
-  stage:
-    if: github.ref == 'refs/heads/shinki' && inputs.release == '1.9.0-shinki-1'
+  plan:
+    if: github.repository == 'Project-Shinkirou/system3-sdl2' && (github.event_name != 'push' || (github.event.created && !github.event.deleted && github.ref_type == 'tag'))
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.targets.outputs.matrix }}
+      targets: ${{ steps.targets.outputs.targets }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - id: targets
+        env:
+          TARGET: ${{ inputs.target }}
+          RUNNERS: ${{ vars.SHINKI_BUILD_RUNNERS }}
+        run: python3 -B .shinki/plan.py
+
+  build:
+    needs: plan
     strategy:
       fail-fast: false
-      matrix:
-        include:
-          - target: x86_64-pc-windows-msvc
-            runner: windows-2022
-          - target: wasm32-unknown-emscripten
-            runner: ubuntu-24.04
-    uses: Project-Shinkirou/ShinkiEMU-CoreKit/.github/workflows/core-ci.yml@df6b96652c9a7f23f2545df878a3d6420396ad05
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    uses: Project-Shinkirou/ShinkiEMU-CoreKit/.github/workflows/core-ci.yml@0799e98441e2d7ae71405dd9f212df2a72a4225e
     with:
-      corekit-rev: df6b96652c9a7f23f2545df878a3d6420396ad05
+      corekit-rev: 0799e98441e2d7ae71405dd9f212df2a72a4225e
       attribution: .shinki/attribution.json
-      upload: true
+      upload: ${{ github.event_name == 'push' && github.ref_type == 'tag' && github.event.created }}
       platform-setup: true
       submodules: 'true'
       runner: ${{ matrix.runner }}
@@ -33,3 +52,18 @@ jobs:
       mode: standalone
       producer: system3-sdl2-producer
       plugin-id: system3-sdl2
+
+
+  publish:
+    if: github.event_name == 'push' && github.ref_type == 'tag' && github.event.created
+    needs: [plan, build]
+    permissions:
+      contents: write
+      actions: read
+    uses: Project-Shinkirou/ShinkiEMU-CoreKit/.github/workflows/core-publish.yml@0799e98441e2d7ae71405dd9f212df2a72a4225e
+    with:
+      corekit-rev: 0799e98441e2d7ae71405dd9f212df2a72a4225e
+      plugin-id: system3-sdl2
+      attribution: .shinki/attribution.json
+      targets: ${{ needs.plan.outputs.targets }}
+      artifact-pattern: 'standalone-system3-sdl2-*'

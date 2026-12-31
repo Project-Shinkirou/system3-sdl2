@@ -14,9 +14,9 @@ concurrency:
 
 jobs:
   candidate:
-    uses: Project-Shinkirou/ShinkiEMU-CoreKit/.github/workflows/core-ci.yml@df6b96652c9a7f23f2545df878a3d6420396ad05
+    uses: Project-Shinkirou/ShinkiEMU-CoreKit/.github/workflows/core-ci.yml@0799e98441e2d7ae71405dd9f212df2a72a4225e
     with:
-      corekit-rev: df6b96652c9a7f23f2545df878a3d6420396ad05
+      corekit-rev: 0799e98441e2d7ae71405dd9f212df2a72a4225e
       candidate-only: true
       platform-setup: true
       runner: ubuntu-24.04

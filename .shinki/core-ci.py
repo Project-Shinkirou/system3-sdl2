@@ -100,7 +100,7 @@ def main():
     subprocess.run(["cc", "-std=c11", "-I", kit / "Source/FamilyApi/shinki-emu-abi/include",
                     kit / "tools/core-ci/describe_core.c", "-ldl", "-o", describe], check=True)
     subprocess.run([describe, library, implementation["plugin_id"], implementation["family_id"],
-                    runtime["display_name"], "1.9.0-shinki-1"], check=True)
+                    runtime["display_name"], json.loads((ROOT / ".shinki/web/web.json").read_bytes())["version"]], check=True)
     # Only offer ELF dependencies to CoreKit. Its resolver decides the final closure.
     deps = set()
     for image in [library]:

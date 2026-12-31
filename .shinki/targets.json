@@ -1,0 +1,10 @@
+[
+  {
+    "target": "x86_64-pc-windows-msvc",
+    "runner": "windows-2022"
+  },
+  {
+    "target": "wasm32-unknown-emscripten",
+    "runner": "ubuntu-24.04"
+  }
+]
